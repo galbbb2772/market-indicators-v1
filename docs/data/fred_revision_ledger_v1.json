@@ -17354,7 +17354,35 @@
       "old_value": 203000.0,
       "new_value": 202000.0,
       "detected_at": "2026-11-25T14:14:12.859271+00:00"
+    },
+    {
+      "source_id": "LOANINV",
+      "observation_date": "2026-07-01",
+      "old_value": 19746.4339,
+      "new_value": 19746.4335,
+      "detected_at": "2026-11-28T12:55:27.150042+00:00"
+    },
+    {
+      "source_id": "LOANINV",
+      "observation_date": "2026-08-01",
+      "old_value": 19832.9472,
+      "new_value": 19835.1247,
+      "detected_at": "2026-11-28T12:55:27.150042+00:00"
+    },
+    {
+      "source_id": "LOANINV",
+      "observation_date": "2026-09-01",
+      "old_value": 19899.1583,
+      "new_value": 19905.1853,
+      "detected_at": "2026-11-28T12:55:27.150042+00:00"
+    },
+    {
+      "source_id": "LOANINV",
+      "observation_date": "2026-10-01",
+      "old_value": 20002.6316,
+      "new_value": 20004.1853,
+      "detected_at": "2026-11-28T12:55:27.150042+00:00"
     }
   ],
-  "updated_at": "2026-11-27T13:47:11.607253+00:00"
+  "updated_at": "2026-11-28T12:55:27.150042+00:00"
 }
