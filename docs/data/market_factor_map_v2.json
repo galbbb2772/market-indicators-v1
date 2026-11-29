@@ -1,6 +1,6 @@
 {
   "schema": "MARKET-FACTOR-MAP-V2",
-  "generated_at": "2026-11-28T12:57:04.461002+00:00",
+  "generated_at": "2026-11-29T13:18:11.550371+00:00",
   "research_only": true,
   "diagnostic_only": true,
   "production_effect": "none",
@@ -500,7 +500,7 @@
       "canonical_phase_same_sign_pct10": 100.0,
       "canonical_loyo_univariate_improvement_pct": -1.41,
       "canonical_loyo_ablation_delta_pct": -0.279,
-      "canonical_snapshot_generated_at": "2026-11-28T12:55:27.150042+00:00",
+      "canonical_snapshot_generated_at": "2026-11-29T13:16:37.158509+00:00",
       "source_stability": "official_canonical_snapshot",
       "interpretation": "Official-source readiness removes source uncertainty, but evidence status is still determined by robustness/LOYO rather than by source availability alone."
     },
@@ -514,13 +514,13 @@
       "canonical_evidence_available": true,
       "readiness_status": "ready",
       "canonical_ic10": 0.0285,
-      "canonical_ic10_2022_present": 0.008,
+      "canonical_ic10_2022_present": 0.0081,
       "canonical_partial_ic10": -0.03,
       "canonical_partial_ic10_2022_present": -0.0041,
       "canonical_phase_same_sign_pct10": 90.0,
       "canonical_loyo_univariate_improvement_pct": -0.623,
-      "canonical_loyo_ablation_delta_pct": -0.513,
-      "canonical_snapshot_generated_at": "2026-11-28T12:55:27.150042+00:00",
+      "canonical_loyo_ablation_delta_pct": -0.512,
+      "canonical_snapshot_generated_at": "2026-11-29T13:16:37.158509+00:00",
       "source_stability": "official_canonical_snapshot",
       "interpretation": "Official-source readiness removes source uncertainty, but evidence status is still determined by robustness/LOYO rather than by source availability alone."
     }
@@ -542,7 +542,7 @@
     "canonical_factor_map_available": true,
     "configured_count": 17,
     "canonical_nonempty_count": 17,
-    "canonical_snapshot_generated_at": "2026-11-28T12:55:27.150042+00:00"
+    "canonical_snapshot_generated_at": "2026-11-29T13:16:37.158509+00:00"
   },
   "status_counts": {
     "regime_or_descriptive": 21,
