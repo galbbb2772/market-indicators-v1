@@ -1,6 +1,6 @@
 {
   "schema": "FRED-CANONICAL-V1",
-  "generated_at": "2026-11-29T13:16:37.158509+00:00",
+  "generated_at": "2026-11-30T15:16:33.001520+00:00",
   "research_only": true,
   "archive_start_note": "Point-in-time revision reconstruction is only supported from the first V1 archive onward.",
   "series_transport": {
@@ -116570,6 +116570,18 @@
       ],
       [
         "2026-11-27",
+        2.5
+      ],
+      [
+        "2026-11-28",
+        2.5
+      ],
+      [
+        "2026-11-29",
+        2.5
+      ],
+      [
+        "2026-11-30",
         2.5
       ]
     ],

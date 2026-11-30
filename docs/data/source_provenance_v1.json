@@ -1,6 +1,6 @@
 {
   "schema": "SOURCE-PROVENANCE-V1",
-  "generated_at": "2026-11-29T13:16:37.158509+00:00",
+  "generated_at": "2026-11-30T15:16:33.001520+00:00",
   "research_only": true,
   "diagnostic_only": true,
   "production_effect": "none",
@@ -199,11 +199,11 @@
       },
       "ECBDFR": {
         "available": true,
-        "observations": 4349,
+        "observations": 4352,
         "start": "2015-01-01",
-        "end": "2026-11-27",
+        "end": "2026-11-30",
         "latest_value": 2.5,
-        "sha256": "505bbe3f0507388e92ffc3f21c1265c888735ba1d8438fda6115a0abc1546db0",
+        "sha256": "95ec6817e67a48afcebd318ce0c70c9b3ee4aa35866d25f58c8ed038dbafb55c",
         "transport": "fred_api",
         "recovered_by_single_series_retry": false
       },
