@@ -21176,7 +21176,280 @@
       "old_value": 20004.1853,
       "new_value": 20004.3014,
       "detected_at": "2026-12-05T13:15:00.884371+00:00"
+    },
+    {
+      "source_id": "NFCI",
+      "observation_date": "2016-04-29",
+      "old_value": -0.382,
+      "new_value": -0.383,
+      "detected_at": "2026-12-09T17:51:48.555261+00:00"
+    },
+    {
+      "source_id": "NFCI",
+      "observation_date": "2016-09-16",
+      "old_value": -0.333,
+      "new_value": -0.334,
+      "detected_at": "2026-12-09T17:51:48.555261+00:00"
+    },
+    {
+      "source_id": "NFCI",
+      "observation_date": "2016-10-07",
+      "old_value": -0.342,
+      "new_value": -0.343,
+      "detected_at": "2026-12-09T17:51:48.555261+00:00"
+    },
+    {
+      "source_id": "NFCI",
+      "observation_date": "2016-12-30",
+      "old_value": -0.463,
+      "new_value": -0.464,
+      "detected_at": "2026-12-09T17:51:48.555261+00:00"
+    },
+    {
+      "source_id": "NFCI",
+      "observation_date": "2017-05-05",
+      "old_value": -0.514,
+      "new_value": -0.515,
+      "detected_at": "2026-12-09T17:51:48.555261+00:00"
+    },
+    {
+      "source_id": "NFCI",
+      "observation_date": "2018-05-11",
+      "old_value": -0.558,
+      "new_value": -0.559,
+      "detected_at": "2026-12-09T17:51:48.555261+00:00"
+    },
+    {
+      "source_id": "NFCI",
+      "observation_date": "2018-06-22",
+      "old_value": -0.54,
+      "new_value": -0.541,
+      "detected_at": "2026-12-09T17:51:48.555261+00:00"
+    },
+    {
+      "source_id": "NFCI",
+      "observation_date": "2020-01-03",
+      "old_value": -0.566,
+      "new_value": -0.567,
+      "detected_at": "2026-12-09T17:51:48.555261+00:00"
+    },
+    {
+      "source_id": "NFCI",
+      "observation_date": "2020-03-20",
+      "old_value": 0.174,
+      "new_value": 0.173,
+      "detected_at": "2026-12-09T17:51:48.555261+00:00"
+    },
+    {
+      "source_id": "NFCI",
+      "observation_date": "2021-10-08",
+      "old_value": -0.651,
+      "new_value": -0.652,
+      "detected_at": "2026-12-09T17:51:48.555261+00:00"
+    },
+    {
+      "source_id": "NFCI",
+      "observation_date": "2023-10-27",
+      "old_value": -0.286,
+      "new_value": -0.285,
+      "detected_at": "2026-12-09T17:51:48.555261+00:00"
+    },
+    {
+      "source_id": "NFCI",
+      "observation_date": "2024-06-07",
+      "old_value": -0.405,
+      "new_value": -0.404,
+      "detected_at": "2026-12-09T17:51:48.555261+00:00"
+    },
+    {
+      "source_id": "NFCI",
+      "observation_date": "2024-07-19",
+      "old_value": -0.366,
+      "new_value": -0.365,
+      "detected_at": "2026-12-09T17:51:48.555261+00:00"
+    },
+    {
+      "source_id": "NFCI",
+      "observation_date": "2024-08-02",
+      "old_value": -0.361,
+      "new_value": -0.36,
+      "detected_at": "2026-12-09T17:51:48.555261+00:00"
+    },
+    {
+      "source_id": "NFCI",
+      "observation_date": "2024-08-16",
+      "old_value": -0.371,
+      "new_value": -0.37,
+      "detected_at": "2026-12-09T17:51:48.555261+00:00"
+    },
+    {
+      "source_id": "NFCI",
+      "observation_date": "2024-09-27",
+      "old_value": -0.429,
+      "new_value": -0.428,
+      "detected_at": "2026-12-09T17:51:48.555261+00:00"
+    },
+    {
+      "source_id": "NFCI",
+      "observation_date": "2025-01-24",
+      "old_value": -0.507,
+      "new_value": -0.506,
+      "detected_at": "2026-12-09T17:51:48.555261+00:00"
+    },
+    {
+      "source_id": "NFCI",
+      "observation_date": "2025-05-30",
+      "old_value": -0.467,
+      "new_value": -0.466,
+      "detected_at": "2026-12-09T17:51:48.555261+00:00"
+    },
+    {
+      "source_id": "NFCI",
+      "observation_date": "2025-06-27",
+      "old_value": -0.497,
+      "new_value": -0.496,
+      "detected_at": "2026-12-09T17:51:48.555261+00:00"
+    },
+    {
+      "source_id": "NFCI",
+      "observation_date": "2025-08-29",
+      "old_value": -0.527,
+      "new_value": -0.526,
+      "detected_at": "2026-12-09T17:51:48.555261+00:00"
+    },
+    {
+      "source_id": "NFCI",
+      "observation_date": "2025-12-19",
+      "old_value": -0.525,
+      "new_value": -0.526,
+      "detected_at": "2026-12-09T17:51:48.555261+00:00"
+    },
+    {
+      "source_id": "NFCI",
+      "observation_date": "2026-02-27",
+      "old_value": -0.507,
+      "new_value": -0.508,
+      "detected_at": "2026-12-09T17:51:48.555261+00:00"
+    },
+    {
+      "source_id": "NFCI",
+      "observation_date": "2026-04-17",
+      "old_value": -0.486,
+      "new_value": -0.485,
+      "detected_at": "2026-12-09T17:51:48.555261+00:00"
+    },
+    {
+      "source_id": "NFCI",
+      "observation_date": "2026-05-08",
+      "old_value": -0.508,
+      "new_value": -0.507,
+      "detected_at": "2026-12-09T17:51:48.555261+00:00"
+    },
+    {
+      "source_id": "NFCI",
+      "observation_date": "2026-05-15",
+      "old_value": -0.509,
+      "new_value": -0.508,
+      "detected_at": "2026-12-09T17:51:48.555261+00:00"
+    },
+    {
+      "source_id": "NFCI",
+      "observation_date": "2026-06-19",
+      "old_value": -0.505,
+      "new_value": -0.506,
+      "detected_at": "2026-12-09T17:51:48.555261+00:00"
+    },
+    {
+      "source_id": "NFCI",
+      "observation_date": "2026-08-07",
+      "old_value": -0.542,
+      "new_value": -0.541,
+      "detected_at": "2026-12-09T17:51:48.555261+00:00"
+    },
+    {
+      "source_id": "NFCI",
+      "observation_date": "2026-08-14",
+      "old_value": -0.545,
+      "new_value": -0.544,
+      "detected_at": "2026-12-09T17:51:48.555261+00:00"
+    },
+    {
+      "source_id": "NFCI",
+      "observation_date": "2026-09-04",
+      "old_value": -0.537,
+      "new_value": -0.538,
+      "detected_at": "2026-12-09T17:51:48.555261+00:00"
+    },
+    {
+      "source_id": "NFCI",
+      "observation_date": "2026-09-11",
+      "old_value": -0.529,
+      "new_value": -0.53,
+      "detected_at": "2026-12-09T17:51:48.555261+00:00"
+    },
+    {
+      "source_id": "NFCI",
+      "observation_date": "2026-09-18",
+      "old_value": -0.519,
+      "new_value": -0.52,
+      "detected_at": "2026-12-09T17:51:48.555261+00:00"
+    },
+    {
+      "source_id": "NFCI",
+      "observation_date": "2026-10-02",
+      "old_value": -0.496,
+      "new_value": -0.495,
+      "detected_at": "2026-12-09T17:51:48.555261+00:00"
+    },
+    {
+      "source_id": "NFCI",
+      "observation_date": "2026-10-09",
+      "old_value": -0.486,
+      "new_value": -0.484,
+      "detected_at": "2026-12-09T17:51:48.555261+00:00"
+    },
+    {
+      "source_id": "NFCI",
+      "observation_date": "2026-10-16",
+      "old_value": -0.476,
+      "new_value": -0.472,
+      "detected_at": "2026-12-09T17:51:48.555261+00:00"
+    },
+    {
+      "source_id": "NFCI",
+      "observation_date": "2026-10-23",
+      "old_value": -0.466,
+      "new_value": -0.461,
+      "detected_at": "2026-12-09T17:51:48.555261+00:00"
+    },
+    {
+      "source_id": "NFCI",
+      "observation_date": "2026-10-30",
+      "old_value": -0.456,
+      "new_value": -0.45,
+      "detected_at": "2026-12-09T17:51:48.555261+00:00"
+    },
+    {
+      "source_id": "NFCI",
+      "observation_date": "2026-11-06",
+      "old_value": -0.446,
+      "new_value": -0.441,
+      "detected_at": "2026-12-09T17:51:48.555261+00:00"
+    },
+    {
+      "source_id": "NFCI",
+      "observation_date": "2026-11-20",
+      "old_value": -0.42,
+      "new_value": -0.427,
+      "detected_at": "2026-12-09T17:51:48.555261+00:00"
+    },
+    {
+      "source_id": "NFCI",
+      "observation_date": "2026-11-27",
+      "old_value": -0.407,
+      "new_value": -0.423,
+      "detected_at": "2026-12-09T17:51:48.555261+00:00"
     }
   ],
-  "updated_at": "2026-12-08T15:26:17.767972+00:00"
+  "updated_at": "2026-12-09T17:51:48.555261+00:00"
 }
