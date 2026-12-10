@@ -1,6 +1,6 @@
 {
   "schema": "SOURCE-PROVENANCE-V1",
-  "generated_at": "2026-12-09T17:51:48.555261+00:00",
+  "generated_at": "2026-12-10T19:34:15.704573+00:00",
   "research_only": true,
   "diagnostic_only": true,
   "production_effect": "none",
@@ -69,51 +69,51 @@
       },
       "BAMLH0A0HYM2": {
         "available": true,
-        "observations": 785,
+        "observations": 786,
         "start": "2023-12-11",
-        "end": "2026-12-08",
-        "latest_value": 3.6,
-        "sha256": "21da61a417175ef1ead4f68bb3a5509a4939f2f88119aa595d30dbc87d961c3c",
+        "end": "2026-12-09",
+        "latest_value": 3.65,
+        "sha256": "3d1a219deabbdf39a6cfdbf0cdeb906c4644f54ef666f5a118b9bf74dbe2e7e7",
         "transport": "fred_api",
         "recovered_by_single_series_retry": false
       },
       "T10Y2Y": {
         "available": true,
-        "observations": 2984,
+        "observations": 2985,
         "start": "2015-01-02",
-        "end": "2026-12-08",
-        "latest_value": 0.18,
-        "sha256": "e3ca5891553f8180c2deec778af86e984812f559f0d43edbe209ad99de632596",
+        "end": "2026-12-09",
+        "latest_value": 0.14,
+        "sha256": "d87bc1a0886188630c817661070cdd4abda09c7aa29fd6ecc3e5bf93e2475c9c",
         "transport": "fred_api",
         "recovered_by_single_series_retry": false
       },
       "T10Y3M": {
         "available": true,
-        "observations": 2984,
+        "observations": 2985,
         "start": "2015-01-02",
-        "end": "2026-12-08",
-        "latest_value": 0.64,
-        "sha256": "ac87349e85c300349f723ab26243ea1664e96b452a1a4a8c988ba6adf208195f",
+        "end": "2026-12-09",
+        "latest_value": 0.54,
+        "sha256": "11215d8d1da1d30b6638137b48d5e5808d73190787acac1c539627709c80e816",
         "transport": "fred_api",
         "recovered_by_single_series_retry": false
       },
       "DGS2": {
         "available": true,
-        "observations": 2983,
+        "observations": 2984,
         "start": "2015-01-02",
-        "end": "2026-12-07",
-        "latest_value": 4.79,
-        "sha256": "d0662c12c81dc2cbf2122cca5d1d2f5d62e91f7b9d02cf8524043217901e42b7",
+        "end": "2026-12-08",
+        "latest_value": 4.83,
+        "sha256": "f6c3e2f476f564e8560ecf4b21e4ec349c4f61493bc44a9618a03825a2380e77",
         "transport": "fred_api",
         "recovered_by_single_series_retry": false
       },
       "DGS10": {
         "available": true,
-        "observations": 2983,
+        "observations": 2984,
         "start": "2015-01-02",
-        "end": "2026-12-07",
+        "end": "2026-12-08",
         "latest_value": 5.01,
-        "sha256": "183623f690133c591ec7fb5092d1b90c04143b755be2eb52bac0da2e0ba425d8",
+        "sha256": "528556fc098ede0bdb0c290055aa62ea8f1febcf4b17533d58bef8c28a1ce9d7",
         "transport": "fred_api",
         "recovered_by_single_series_retry": false
       },
@@ -129,11 +129,11 @@
       },
       "BAA10Y": {
         "available": true,
-        "observations": 2978,
+        "observations": 2979,
         "start": "2015-01-02",
-        "end": "2026-12-07",
-        "latest_value": 1.56,
-        "sha256": "49e3befbccaf242455f44aeee52ba5a74f6b580b1d0e0258806bdabaa1f04614",
+        "end": "2026-12-08",
+        "latest_value": 1.55,
+        "sha256": "1bee75adfc1fc8ea6c4505b82f368cb2d60728ab66b62d65f54f20ac25297acf",
         "transport": "fred_api",
         "recovered_by_single_series_retry": false
       },
@@ -179,31 +179,31 @@
       },
       "ICSA": {
         "available": true,
-        "observations": 622,
+        "observations": 623,
         "start": "2015-01-03",
-        "end": "2026-11-28",
-        "latest_value": 181000.0,
-        "sha256": "e9e34b055ecf42864b79055607d8ef1b89408a0091d79d7680d3cf96587d78f7",
+        "end": "2026-12-05",
+        "latest_value": 193000.0,
+        "sha256": "e57fdee3df4aa606a68371dbba472dab235241787341d785e24d2f537929ffab",
         "transport": "fred_api",
         "recovered_by_single_series_retry": false
       },
       "DFF": {
         "available": true,
-        "observations": 4359,
+        "observations": 4360,
         "start": "2015-01-01",
-        "end": "2026-12-07",
+        "end": "2026-12-08",
         "latest_value": 3.89,
-        "sha256": "fea1e2b1645f7e4c351aa5a3ae326b4ea3413110f7c9b1e1f854c314fa47bf3f",
+        "sha256": "8167167787e677bbbeeaa91615756fa20d7d56018ddda1295eefa9aa0960fd24",
         "transport": "fred_api",
         "recovered_by_single_series_retry": false
       },
       "ECBDFR": {
         "available": true,
-        "observations": 4361,
+        "observations": 4362,
         "start": "2015-01-01",
-        "end": "2026-12-09",
+        "end": "2026-12-10",
         "latest_value": 2.5,
-        "sha256": "3dfc15c35368b103f0bd4ac865e74148eb27d38276d110a83d450726068df386",
+        "sha256": "76d0cb9f9a8694a3112b7696228a40a9ffc956262c7da9c33f0a4d46306108f4",
         "transport": "fred_api",
         "recovered_by_single_series_retry": false
       },
@@ -228,7 +228,7 @@
         "recovered_by_single_series_retry": false
       }
     },
-    "new_revision_count": 39
+    "new_revision_count": 0
   },
   "formula_modes": {
     "global_cb_rhythm": "fred_direct",
