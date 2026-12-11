@@ -1,6 +1,6 @@
 {
   "schema": "MARKET-FACTOR-MAP-V2-SUMMARY",
-  "generated_at": "2026-12-10T19:35:54.937529+00:00",
+  "generated_at": "2026-12-11T20:48:35.608228+00:00",
   "research_only": true,
   "frozen_through_market_date": "2026-10-02",
   "design": "evidence_registry_not_weighted_score",
@@ -17,7 +17,7 @@
     "canonical_factor_map_available": true,
     "configured_count": 17,
     "canonical_nonempty_count": 17,
-    "canonical_snapshot_generated_at": "2026-12-10T19:34:15.704573+00:00"
+    "canonical_snapshot_generated_at": "2026-12-11T20:46:55.041467+00:00"
   },
   "forward_oos_representatives": [
     {
@@ -38,8 +38,8 @@
       "q5_minus_q1_10d_pp": -0.8318,
       "screening_gate_pass_count": 7,
       "source_stability": "source_invariant",
-      "forward_observation_count": 47,
-      "matured_10d_count": 37,
+      "forward_observation_count": 48,
+      "matured_10d_count": 38,
       "discrepancy_count": 0,
       "role": "prospective_return_factor_candidate"
     },
@@ -61,8 +61,8 @@
       "q5_minus_q1_10d_pp": -0.814,
       "screening_gate_pass_count": 7,
       "source_stability": "source_invariant",
-      "forward_observation_count": 47,
-      "matured_10d_count": 37,
+      "forward_observation_count": 48,
+      "matured_10d_count": 38,
       "discrepancy_count": 0,
       "role": "prospective_return_factor_candidate"
     },
@@ -84,8 +84,8 @@
       "q5_minus_q1_10d_pp": -0.5812,
       "screening_gate_pass_count": 7,
       "source_stability": "source_invariant",
-      "forward_observation_count": 47,
-      "matured_10d_count": 37,
+      "forward_observation_count": 48,
+      "matured_10d_count": 38,
       "discrepancy_count": 33,
       "role": "prospective_return_factor_candidate"
     }
@@ -505,14 +505,14 @@
       "official_source_ready": true,
       "canonical_evidence_available": true,
       "readiness_status": "ready",
-      "canonical_ic10": -0.1879,
-      "canonical_ic10_2022_present": -0.1949,
-      "canonical_partial_ic10": -0.1808,
-      "canonical_partial_ic10_2022_present": -0.182,
+      "canonical_ic10": -0.1872,
+      "canonical_ic10_2022_present": -0.1932,
+      "canonical_partial_ic10": -0.1799,
+      "canonical_partial_ic10_2022_present": -0.1804,
       "canonical_phase_same_sign_pct10": 100.0,
-      "canonical_loyo_univariate_improvement_pct": -1.485,
-      "canonical_loyo_ablation_delta_pct": -0.117,
-      "canonical_snapshot_generated_at": "2026-12-10T19:34:15.704573+00:00",
+      "canonical_loyo_univariate_improvement_pct": -1.48,
+      "canonical_loyo_ablation_delta_pct": -0.115,
+      "canonical_snapshot_generated_at": "2026-12-11T20:46:55.041467+00:00",
       "source_stability": "official_canonical_snapshot",
       "interpretation": "Official-source readiness removes source uncertainty, but evidence status is still determined by robustness/LOYO rather than by source availability alone."
     },
@@ -525,14 +525,14 @@
       "official_source_ready": true,
       "canonical_evidence_available": true,
       "readiness_status": "ready",
-      "canonical_ic10": 0.0346,
-      "canonical_ic10_2022_present": 0.0077,
-      "canonical_partial_ic10": -0.0278,
+      "canonical_ic10": 0.0352,
+      "canonical_ic10_2022_present": 0.0085,
+      "canonical_partial_ic10": -0.0268,
       "canonical_partial_ic10_2022_present": -0.0065,
       "canonical_phase_same_sign_pct10": 90.0,
-      "canonical_loyo_univariate_improvement_pct": -0.623,
-      "canonical_loyo_ablation_delta_pct": -0.496,
-      "canonical_snapshot_generated_at": "2026-12-10T19:34:15.704573+00:00",
+      "canonical_loyo_univariate_improvement_pct": -0.62,
+      "canonical_loyo_ablation_delta_pct": -0.494,
+      "canonical_snapshot_generated_at": "2026-12-11T20:46:55.041467+00:00",
       "source_stability": "official_canonical_snapshot",
       "interpretation": "Official-source readiness removes source uncertainty, but evidence status is still determined by robustness/LOYO rather than by source availability alone."
     }
