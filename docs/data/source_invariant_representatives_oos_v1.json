@@ -1,6 +1,6 @@
 {
   "schema": "SOURCE-INVARIANT-REPRESENTATIVES-OOS-V1",
-  "generated_at": "2026-12-10T11:24:24.344024+00:00",
+  "generated_at": "2026-12-11T12:11:16.136591+00:00",
   "research_only": true,
   "observation_only": true,
   "production_effect": "none",
@@ -501,11 +501,11 @@
           "score": 74.86772486772486,
           "impact_polarity": -1,
           "spy_close_first_seen": 716.7000122070312,
-          "outcome_10d_pct": null,
-          "maturity_market_date": null,
-          "outcome_matured_at": null,
-          "entry_close_at_maturity": null,
-          "exit_close_at_maturity": null
+          "outcome_10d_pct": -1.8417764730298658,
+          "maturity_market_date": "2026-12-10",
+          "outcome_matured_at": "2026-12-11T12:11:16.136591+00:00",
+          "entry_close_at_maturity": 716.7000122070312,
+          "exit_close_at_maturity": 703.5
         },
         {
           "market_date": "2026-11-27",
@@ -618,6 +618,19 @@
           "score": 83.86243386243386,
           "impact_polarity": -1,
           "spy_close_first_seen": 724.75,
+          "outcome_10d_pct": null,
+          "maturity_market_date": null,
+          "outcome_matured_at": null,
+          "entry_close_at_maturity": null,
+          "exit_close_at_maturity": null
+        },
+        {
+          "market_date": "2026-12-10",
+          "first_seen_at": "2026-12-11T12:11:16.136591+00:00",
+          "first_seen_market_date": "2026-12-10",
+          "score": 62.43386243386244,
+          "impact_polarity": -1,
+          "spy_close_first_seen": 703.5,
           "outcome_10d_pct": null,
           "maturity_market_date": null,
           "outcome_matured_at": null,
@@ -1121,11 +1134,11 @@
           "score": 4.761904761904773,
           "impact_polarity": -1,
           "spy_close_first_seen": 716.7000122070312,
-          "outcome_10d_pct": null,
-          "maturity_market_date": null,
-          "outcome_matured_at": null,
-          "entry_close_at_maturity": null,
-          "exit_close_at_maturity": null
+          "outcome_10d_pct": -1.8417764730298658,
+          "maturity_market_date": "2026-12-10",
+          "outcome_matured_at": "2026-12-11T12:11:16.136591+00:00",
+          "entry_close_at_maturity": 716.7000122070312,
+          "exit_close_at_maturity": 703.5
         },
         {
           "market_date": "2026-11-27",
@@ -1238,6 +1251,19 @@
           "score": 23.67724867724867,
           "impact_polarity": -1,
           "spy_close_first_seen": 724.75,
+          "outcome_10d_pct": null,
+          "maturity_market_date": null,
+          "outcome_matured_at": null,
+          "entry_close_at_maturity": null,
+          "exit_close_at_maturity": null
+        },
+        {
+          "market_date": "2026-12-10",
+          "first_seen_at": "2026-12-11T12:11:16.136591+00:00",
+          "first_seen_market_date": "2026-12-10",
+          "score": 17.195767195767203,
+          "impact_polarity": -1,
+          "spy_close_first_seen": 703.5,
           "outcome_10d_pct": null,
           "maturity_market_date": null,
           "outcome_matured_at": null,
@@ -1741,11 +1767,11 @@
           "score": 40.4320987654321,
           "impact_polarity": -1,
           "spy_close_first_seen": 716.7000122070312,
-          "outcome_10d_pct": null,
-          "maturity_market_date": null,
-          "outcome_matured_at": null,
-          "entry_close_at_maturity": null,
-          "exit_close_at_maturity": null
+          "outcome_10d_pct": -1.8417764730298658,
+          "maturity_market_date": "2026-12-10",
+          "outcome_matured_at": "2026-12-11T12:11:16.136591+00:00",
+          "entry_close_at_maturity": 716.7000122070312,
+          "exit_close_at_maturity": 703.5
         },
         {
           "market_date": "2026-11-27",
@@ -1858,6 +1884,19 @@
           "score": 16.931216931216923,
           "impact_polarity": -1,
           "spy_close_first_seen": 724.75,
+          "outcome_10d_pct": null,
+          "maturity_market_date": null,
+          "outcome_matured_at": null,
+          "entry_close_at_maturity": null,
+          "exit_close_at_maturity": null
+        },
+        {
+          "market_date": "2026-12-10",
+          "first_seen_at": "2026-12-11T12:11:16.136591+00:00",
+          "first_seen_market_date": "2026-12-10",
+          "score": 38.71252204585537,
+          "impact_polarity": -1,
+          "spy_close_first_seen": 703.5,
           "outcome_10d_pct": null,
           "maturity_market_date": null,
           "outcome_matured_at": null,
@@ -2082,32 +2121,32 @@
     "First-seen scores are immutable; later recomputation disagreements are logged separately.",
     "Adjusted-close forward returns are frozen at first maturity and are not rewritten later."
   ],
-  "latest_completed_market_date": "2026-12-09",
+  "latest_completed_market_date": "2026-12-10",
   "status": {
     "counts": {
       "fear_volatility::c15": {
-        "forward_observation_count": 47,
-        "matured_10d_count": 37,
+        "forward_observation_count": 48,
+        "matured_10d_count": 38,
         "first_forward_market_date": "2026-10-05",
-        "latest_forward_market_date": "2026-12-09",
+        "latest_forward_market_date": "2026-12-10",
         "discrepancy_count": 0
       },
       "fear_volatility::c10": {
-        "forward_observation_count": 47,
-        "matured_10d_count": 37,
+        "forward_observation_count": 48,
+        "matured_10d_count": 38,
         "first_forward_market_date": "2026-10-05",
-        "latest_forward_market_date": "2026-12-09",
+        "latest_forward_market_date": "2026-12-10",
         "discrepancy_count": 0
       },
       "sentiment_event::c2": {
-        "forward_observation_count": 47,
-        "matured_10d_count": 37,
+        "forward_observation_count": 48,
+        "matured_10d_count": 38,
         "first_forward_market_date": "2026-10-05",
-        "latest_forward_market_date": "2026-12-09",
+        "latest_forward_market_date": "2026-12-10",
         "discrepancy_count": 33
       }
     },
-    "minimum_matured_count_across_candidates": 37,
+    "minimum_matured_count_across_candidates": 38,
     "sample_gate_ready": false,
     "calendar_gate_ready": false,
     "confirmatory_lock_ready": false,
