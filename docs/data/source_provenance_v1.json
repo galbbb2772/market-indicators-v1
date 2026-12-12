@@ -1,6 +1,6 @@
 {
   "schema": "SOURCE-PROVENANCE-V1",
-  "generated_at": "2026-12-11T20:46:55.041467+00:00",
+  "generated_at": "2026-12-12T19:32:13.178045+00:00",
   "research_only": true,
   "diagnostic_only": true,
   "production_effect": "none",
@@ -79,41 +79,41 @@
       },
       "T10Y2Y": {
         "available": true,
-        "observations": 2986,
+        "observations": 2987,
         "start": "2015-01-02",
-        "end": "2026-12-10",
-        "latest_value": 0.15,
-        "sha256": "b35c9b050f09457d02aa572c7c1763a5794e38b51ecd12c6d659f248b12bafce",
+        "end": "2026-12-11",
+        "latest_value": 0.14,
+        "sha256": "24cd6de7ef3ef94fbd53140e6b18056aaed0efd8d47e0cf082ec517d50e9c43c",
         "transport": "fred_api",
         "recovered_by_single_series_retry": false
       },
       "T10Y3M": {
         "available": true,
-        "observations": 2986,
+        "observations": 2987,
         "start": "2015-01-02",
-        "end": "2026-12-10",
-        "latest_value": 0.57,
-        "sha256": "c01315402c36f1afc8e12abcf61676b1f46d18cf7841d9977ffdd92cb69faae5",
+        "end": "2026-12-11",
+        "latest_value": 0.51,
+        "sha256": "8e9cc204320d992adaed6bf3c6917784bdf74bdd2954fad30ea5a8ba93000477",
         "transport": "fred_api",
         "recovered_by_single_series_retry": false
       },
       "DGS2": {
         "available": true,
-        "observations": 2985,
+        "observations": 2986,
         "start": "2015-01-02",
-        "end": "2026-12-09",
+        "end": "2026-12-10",
         "latest_value": 4.78,
-        "sha256": "87f8bc661baa7f49c7a6d5a954d242ae72b54f8d14c008ec5280fd523fae3815",
+        "sha256": "40f2f599167405d4ca32c262fb9d064620f1574a36ab6ae795d8f7e89d7b1552",
         "transport": "fred_api",
         "recovered_by_single_series_retry": false
       },
       "DGS10": {
         "available": true,
-        "observations": 2985,
+        "observations": 2986,
         "start": "2015-01-02",
-        "end": "2026-12-09",
-        "latest_value": 4.92,
-        "sha256": "caf22568384917f95b76ea04aa2f5f623e3603d5fcd86b201c2f17630923d9cb",
+        "end": "2026-12-10",
+        "latest_value": 4.93,
+        "sha256": "8afed52a205b35904e7fc2dfb5ea5d507d3aecf09945ad694fe9ba830ff2f21b",
         "transport": "fred_api",
         "recovered_by_single_series_retry": false
       },
@@ -129,11 +129,11 @@
       },
       "BAA10Y": {
         "available": true,
-        "observations": 2980,
+        "observations": 2981,
         "start": "2015-01-02",
-        "end": "2026-12-09",
-        "latest_value": 1.57,
-        "sha256": "ac8bf107c600b81231f421060a19d5e7e3a2aef07ac124dc98192127017ca945",
+        "end": "2026-12-10",
+        "latest_value": 1.56,
+        "sha256": "ba8060906dd07636f10ead3f2e4c9354f0b75fcadc5b018cbc91f0099e602b30",
         "transport": "fred_api",
         "recovered_by_single_series_retry": false
       },
@@ -189,11 +189,11 @@
       },
       "DFF": {
         "available": true,
-        "observations": 4361,
+        "observations": 4362,
         "start": "2015-01-01",
-        "end": "2026-12-09",
-        "latest_value": 3.89,
-        "sha256": "0c824983256a5aefec5620ee81fbb6ad45cde881aa1a1aa65213297a1cfde433",
+        "end": "2026-12-10",
+        "latest_value": 4.14,
+        "sha256": "9af46474214f376a807e7386f3698f7da296c63e25656fa887ef73629d0d1fc3",
         "transport": "fred_api",
         "recovered_by_single_series_retry": false
       },
@@ -219,16 +219,16 @@
       },
       "LOANINV": {
         "available": true,
-        "observations": 142,
+        "observations": 143,
         "start": "2015-01-01",
-        "end": "2026-10-01",
-        "latest_value": 20004.3014,
-        "sha256": "ef59fe1bf48d5bf9dc5cfdb65b095033faf661310c9750716baa44bef0ae500c",
+        "end": "2026-11-01",
+        "latest_value": 20157.9655,
+        "sha256": "52e76d1dcc32f97564591ef852f55b4047c6217fd0855a34b4fb126b43e129ac",
         "transport": "fred_api",
         "recovered_by_single_series_retry": false
       }
     },
-    "new_revision_count": 0
+    "new_revision_count": 5
   },
   "formula_modes": {
     "global_cb_rhythm": "fred_direct",
