@@ -1,6 +1,6 @@
 {
   "schema": "MARKET-FACTOR-MAP-V2-SUMMARY",
-  "generated_at": "2026-12-12T19:34:15.030093+00:00",
+  "generated_at": "2026-12-13T19:01:58.321335+00:00",
   "research_only": true,
   "frozen_through_market_date": "2026-10-02",
   "design": "evidence_registry_not_weighted_score",
@@ -17,7 +17,7 @@
     "canonical_factor_map_available": true,
     "configured_count": 17,
     "canonical_nonempty_count": 17,
-    "canonical_snapshot_generated_at": "2026-12-12T19:32:13.178045+00:00"
+    "canonical_snapshot_generated_at": "2026-12-13T18:59:50.730803+00:00"
   },
   "forward_oos_representatives": [
     {
@@ -511,8 +511,8 @@
       "canonical_partial_ic10_2022_present": -0.1809,
       "canonical_phase_same_sign_pct10": 100.0,
       "canonical_loyo_univariate_improvement_pct": -1.48,
-      "canonical_loyo_ablation_delta_pct": -0.113,
-      "canonical_snapshot_generated_at": "2026-12-12T19:32:13.178045+00:00",
+      "canonical_loyo_ablation_delta_pct": -0.112,
+      "canonical_snapshot_generated_at": "2026-12-13T18:59:50.730803+00:00",
       "source_stability": "official_canonical_snapshot",
       "interpretation": "Official-source readiness removes source uncertainty, but evidence status is still determined by robustness/LOYO rather than by source availability alone."
     },
@@ -531,8 +531,8 @@
       "canonical_partial_ic10_2022_present": -0.0067,
       "canonical_phase_same_sign_pct10": 90.0,
       "canonical_loyo_univariate_improvement_pct": -0.619,
-      "canonical_loyo_ablation_delta_pct": -0.494,
-      "canonical_snapshot_generated_at": "2026-12-12T19:32:13.178045+00:00",
+      "canonical_loyo_ablation_delta_pct": -0.493,
+      "canonical_snapshot_generated_at": "2026-12-13T18:59:50.730803+00:00",
       "source_stability": "official_canonical_snapshot",
       "interpretation": "Official-source readiness removes source uncertainty, but evidence status is still determined by robustness/LOYO rather than by source availability alone."
     }
