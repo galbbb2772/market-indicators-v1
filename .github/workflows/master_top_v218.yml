@@ -10,7 +10,7 @@ on:
       - 'MASTER_TOP_V2_1_8_SPEC.md'
       - '.github/workflows/master_top_v218.yml'
   schedule:
-    - cron: '35 22 * * 1-5'
+    - cron: '35 10 * * 2-6'
 
 permissions:
   contents: write
@@ -28,7 +28,6 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-          cache: pip
       - name: Install dependencies
         run: pip install pandas numpy requests pyarrow pytest
       - name: Unit tests
