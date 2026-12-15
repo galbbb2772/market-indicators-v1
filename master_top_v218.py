@@ -11,6 +11,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Iterable
 from urllib.parse import quote
+from zoneinfo import ZoneInfo
 
 import numpy as np
 import pandas as pd
@@ -204,9 +205,10 @@ def fetch_marketparquet_stock_history(api_key: str, lookback_calendar_days: int 
         frames: list[pd.DataFrame] = []
         for p in paths:
             schema = pq.read_schema(p)
-            cols = [c for c in ["date", "symbol", "close"] if c in schema.names]
+            date_col = "date" if "date" in schema.names else "timestamp"
+            cols = [c for c in [date_col, "symbol", "close"] if c in schema.names]
             table = pq.read_table(p, columns=cols)
-            df = table.to_pandas()
+            df = table.to_pandas().rename(columns={date_col: "date"})
             if "date" not in df.columns or "symbol" not in df.columns or "close" not in df.columns:
                 continue
             df = df[["date", "symbol", "close"]].copy()
@@ -264,6 +266,8 @@ def load_json(path: Path, default: dict) -> dict:
 
 def build_snapshot(stock: pd.DataFrame, baseline_trigger: float | None = None) -> tuple[ScoreSnapshot, pd.DataFrame, pd.Series]:
     breadth = reconstruct_hilo(stock)
+    if len(breadth) < 267:
+        raise RuntimeError(f"Insufficient breadth history: {len(breadth)} sessions; frozen model needs 252 prior sessions and at least 15 valid H/L observations (20 preferred). Check MarketParquet entitlement.")
     valid = breadth.dropna(subset=["hl_persistence"])
     if valid.empty:
         raise RuntimeError("not enough stock history to compute 20-day H/L persistence")
@@ -271,6 +275,13 @@ def build_snapshot(stock: pd.DataFrame, baseline_trigger: float | None = None) -
     b = valid.loc[score_date]
 
     price = fetch_yahoo_close("^GSPC", years=6)
+    ny_today = pd.Timestamp(datetime.now(ZoneInfo("America/New_York")).date())
+    completed = price.loc[price.index < ny_today]
+    if completed.empty:
+        raise RuntimeError("No completed index session available")
+    expected = completed.index[-1]
+    if score_date != expected or breadth.index[-1] != expected:
+        raise RuntimeError(f"Breadth data not aligned with latest completed index session: breadth={score_date.date()}, expected={expected.date()}")
     p = price.loc[price.index <= score_date]
     if len(p) < 1260:
         raise RuntimeError("not enough S&P 500 history for 60M high")
@@ -279,6 +290,9 @@ def build_snapshot(stock: pd.DataFrame, baseline_trigger: float | None = None) -
     top_ratio = close / high_60m
 
     dgs2 = fetch_dgs2()
+    rate_date = dgs2.loc[dgs2.index <= score_date].index[-1]
+    if (score_date - rate_date).days > 4:
+        raise RuntimeError(f"DGS2 stale: latest rate date {rate_date.date()}, score date {score_date.date()}")
     y = asof_value(dgs2, score_date)
     y1 = asof_value(dgs2, score_date - pd.DateOffset(months=1))
     y6 = asof_value(dgs2, score_date - pd.DateOffset(months=6))
@@ -320,7 +334,7 @@ def build_snapshot(stock: pd.DataFrame, baseline_trigger: float | None = None) -
         combined_trigger=round(combined, 4) if combined is not None else None,
         baseline_trigger=round(float(baseline_trigger), 4) if baseline_trigger is not None else None,
         breadth_source="MarketParquet stock_daily reconstructed 52-week H/L; 252 prior sessions; 20-session persistence",
-        rate_source="FRED DGS2 public CSV",
+        rate_source=f"FRED DGS2 public CSV; latest observation {rate_date.date()}",
         price_source="Yahoo Finance ^GSPC daily close",
         research_status="frozen formula; post-freeze data only may accumulate prospective evidence",
     )
@@ -350,8 +364,11 @@ def update_payload(snapshot: ScoreSnapshot, price: pd.Series, out_path: Path) ->
     payload["latest"] = asdict(snapshot)
 
     hist = payload.setdefault("history", [])
-    hist = [x for x in hist if x.get("asof") != snapshot.asof]
-    hist.append({
+    # Preserve the first successfully recorded observation for each session.
+    if not any(x.get("asof") == snapshot.asof and x.get("recorded_at_utc") for x in hist):
+        hist.append({
+        "recorded_at_utc": datetime.now(timezone.utc).isoformat(),
+        "record_type": "first_observed_live",
         "asof": snapshot.asof,
         "route": snapshot.supplemental_route,
         "policy": snapshot.policy,
@@ -359,7 +376,7 @@ def update_payload(snapshot: ScoreSnapshot, price: pd.Series, out_path: Path) ->
         "top_ratio": snapshot.top_ratio,
         "triggered": snapshot.route_triggered,
     })
-    hist = sorted(hist, key=lambda x: x.get("asof", ""))[-800:]
+    hist = sorted(hist, key=lambda x: x.get("asof", ""))
     payload["history"] = hist
 
     events = payload.setdefault("events", [])
@@ -392,8 +409,7 @@ def update_payload(snapshot: ScoreSnapshot, price: pd.Series, out_path: Path) ->
 def main() -> None:
     api_key = os.getenv("MARKETPARQUET_API_KEY", "").strip()
     if not api_key:
-        print("MARKETPARQUET_API_KEY is not configured; preserving the existing seed/current snapshot.")
-        return
+        raise RuntimeError("MARKETPARQUET_API_KEY is not configured; no new score was produced.")
     baseline_env = os.getenv("MASTER_TOP_BASELINE_TRIGGER", "").strip()
     baseline = float(baseline_env) if baseline_env else None
     out = Path(os.getenv("MASTER_TOP_OUTPUT", "docs/data/master_top_v218.json"))
