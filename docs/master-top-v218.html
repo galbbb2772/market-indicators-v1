@@ -11,6 +11,7 @@ body{margin:0}.wrap{max-width:1080px;margin:auto;padding:28px 18px 60px}.top{dis
 </head>
 <body><div class="wrap">
 <div class="top"><div><div class="label">Frozen supplemental top-risk route</div><h1>MASTER TOP V2.1.8</h1><div class="muted">Policy × persistent H/L breadth × continuous top proximity</div></div><div class="pill" id="freeze">loading</div></div>
+<p id="freshness" class="warn" role="status">正在检查数据日期…</p>
 <div class="grid">
   <div class="card"><div class="label">Route</div><div class="big" id="route">—</div><div class="bar"><div class="fill" id="fill"></div></div><div class="muted">Trigger ≥ 55</div></div>
   <div class="card"><div class="label">Policy</div><div class="big" id="policy">—</div><div class="muted">sqrt(R6 × R1)</div></div>
@@ -29,15 +30,18 @@ Route = Policy × √(HL/100) × √TopProx
 Route = 0 unless TopRatio ≥ .95 and HL ≥ 75</div></div>
 <div class="card" style="margin-top:12px"><div class="label">Retrospective audit anchors</div><table><thead><tr><th>Episode</th><th>Route</th><th>12M MDD</th><th>Class</th></tr></thead><tbody id="audit"></tbody></table></div>
 <p class="warn">2026-09-10 的 signal inputs 在最终冻结前已经看见，因此不是纯净的 signal-generation OOS。2026-10-17 以后只允许累积 prospective evidence，不允许回头调参数。</p>
+<div class="card" style="margin-top:12px;overflow:auto"><div class="label">每日 Forward · 首次有效记录</div><table><thead><tr><th>交易日</th><th>评分</th><th>Policy</th><th>H/L</th><th>顶部比率</th><th>记录时间 UTC</th></tr></thead><tbody id="forward"></tbody></table><p class="muted">历史种子与首次记录分开标注；缺失交易日不补造。</p></div>
 <div class="footer" id="source"></div>
 </div>
 <script>
 (async()=>{const r=await fetch('./data/master_top_v218.json?'+Date.now());const d=await r.json();const x=d.latest||{};
-const f=n=>Number.isFinite(Number(n))?Number(n).toFixed(2):'—';
+const f=n=>n!==null&&n!==undefined&&Number.isFinite(Number(n))?Number(n).toFixed(2):'—';
+const seed=!d.generated_at_utc||String(x.research_status||'').includes('seed');const age=(Date.now()-Date.parse((x.asof||'')+'T00:00:00Z'))/86400000;const validDate=Number.isFinite(age);const stale=seed||!validDate||age>4||age<0;document.querySelector('#freshness').textContent=seed?'历史种子，非正式 Forward；尚未获得有效新评分。':!validDate?'缺少有效数据日期。':stale?'数据过期，请检查 Actions；下方不是当前评分。':'最近有效交易日：'+x.asof+'（请核对是否为最近完整交易日）';
+const rows=(d.history||[]).slice().reverse();const tbody=document.querySelector('#forward');for(const a of rows){const tr=document.createElement('tr');for(const v of [a.asof,f(a.route),f(a.policy),f(a.hl_persistence),a.top_ratio==null?'—':f(a.top_ratio*100)+'%',a.recorded_at_utc||'历史种子/旧记录']){const td=document.createElement('td');td.textContent=v??'—';tr.appendChild(td)}tbody.appendChild(tr)}
 document.querySelector('#freeze').textContent='FROZEN '+d.freeze_date;
 document.querySelector('#route').textContent=f(x.supplemental_route);document.querySelector('#policy').textContent=f(x.policy);document.querySelector('#hl').textContent=f(x.hl_persistence);document.querySelector('#topratio').textContent=Number.isFinite(Number(x.top_ratio))?(Number(x.top_ratio)*100).toFixed(2)+'%':'—';
 document.querySelector('#fill').style.width=Math.min(100,Number(x.supplemental_route||0))+'%';
-const trig=Number(x.supplemental_route)>=55;document.querySelector('#state').innerHTML=`<div class="big ${trig?'ok':'safe'}">${trig?'TRIGGERED':'NO TRIGGER'}</div><div class="row"><span>As of</span><b>${x.asof||'—'}</b></div><div class="row"><span>Threshold</span><b>55</b></div>`;
+const trig=Number(x.supplemental_route)>=55;document.querySelector('#state').innerHTML=`<div class="big ${trig?'ok':'safe'}">${stale?'NOT CURRENT':trig?'TRIGGERED':'NO TRIGGER'}</div><div class="row"><span>As of</span><b>${x.asof||'—'}</b></div><div class="row"><span>Threshold</span><b>55</b></div>`;
 const e=(d.events||[]).slice(-1)[0]||{};document.querySelector('#episode').innerHTML=`<div class="big">${e.status||'—'}</div><div class="row"><span>Start</span><b>${e.start_date||'—'}</b></div><div class="row"><span>Last trigger</span><b>${e.last_trigger_date||'—'}</b></div><div class="row"><span>Type</span><b>${e.type||'—'}</b></div>`;
 document.querySelector('#audit').innerHTML=(d.retrospective_audit||[]).map(a=>`<tr><td>${a.start_date}</td><td>${f(a.route)}</td><td>${f(a.mdd_12m_pct)}%</td><td>${a.class}</td></tr>`).join('');
 document.querySelector('#source').textContent=`Breadth: ${x.breadth_source||'—'} · Rates: ${x.rate_source||'—'} · Price: ${x.price_source||'—'}`;
