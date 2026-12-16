@@ -1,0 +1,65 @@
+name: MASTER TOP encrypted warmup bridge input
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/master_top_bridge_input.yml'
+permissions:
+  contents: read
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pandas numpy requests pyarrow cryptography
+      - name: Export encrypted research inputs (no raw public files)
+        env:
+          MARKETPARQUET_API_KEY: ${{ secrets.MARKETPARQUET_API_KEY }}
+        run: |
+          python - <<'PY'
+          import os, io, zipfile
+          from pathlib import Path
+          from cryptography.hazmat.primitives import serialization, hashes
+          from cryptography.hazmat.primitives.asymmetric import padding
+          from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+          from master_top_v218 import fetch_marketparquet_stock_history, fetch_yahoo_close, fetch_dgs2
+          key=os.environ.get("MARKETPARQUET_API_KEY","").strip()
+          if not key: raise RuntimeError("MarketParquet secret missing")
+          stock=fetch_marketparquet_stock_history(key)
+          price=fetch_yahoo_close("^GSPC",years=6)
+          rates=fetch_dgs2()
+          buf=io.BytesIO()
+          with zipfile.ZipFile(buf,"w",compression=zipfile.ZIP_DEFLATED,compresslevel=6) as z:
+              z.writestr("stock.csv",stock[["date","symbol","close"]].to_csv(index=False))
+              z.writestr("price.csv",price.rename("close").to_csv(index_label="date"))
+              z.writestr("rates.csv",rates.rename("rate").to_csv(index_label="date"))
+          pem="""-----BEGIN PUBLIC KEY-----
+          MIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEAkgD6xHJKwcV3AC72llw/
+          1sMxtjxTmpsl/KJOg3D+aMw8GukivbmQ1Nuro0WNIMZ37tjW0pF3EEYyNdj5pUBH
+          6ca7l4S286px3mXnlGvycXuPlRFPGUin/r4xNNKwakjv/zJPYv1cMZYTyZjlSyvH
+          kCR7odzHg7xMxCWcAFL7GDpRyFGFdP/0QiilCW1orNf8SrQqZz9s1zlbm81u0Wr5
+          ICab65GzM6NWh7IbvNYF2ox/lvu+4oS+Vn/ywmSLKrYKTQ7hDHDa2Jqs9H7VRKNt
+          evly85kc9lx0T4IdgaifY0R1NlNezMvAR8XsitOYZsfpceFnv/1gNt/0JXaVD5ew
+          xIHlVH+33yBR6Uej/jYPnOdGu7EOgk6gnwpUN0JpttkCFDvT6D7lUiXMlGebyCnQ
+          uFyZHj5UiGhVVBTuMlmrAGhs9W9Sq3aptttgVr2NvKjlfnE6qZJ/NMD7StlMVl/t
+          e14/5Pv5YBKkWVsrsQw45YrnUrj511gIzt/iCHRWsgjXAgMBAAE=
+          -----END PUBLIC KEY-----"""
+          public=serialization.load_pem_public_key(pem.encode())
+          aes=AESGCM.generate_key(bit_length=256)
+          nonce=os.urandom(12)
+          wrapped=public.encrypt(aes,padding.OAEP(mgf=padding.MGF1(algorithm=hashes.SHA256()),algorithm=hashes.SHA256(),label=None))
+          encrypted=AESGCM(aes).encrypt(nonce,buf.getvalue(),b"master-top-bridge-v1")
+          Path("bridge-input.enc").write_bytes(wrapped+nonce+encrypted)
+          print("Encrypted inputs prepared; raw market records are not uploaded.")
+          print("Stock sessions:",stock.date.nunique(),"rows:",len(stock))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: master-top-bridge-encrypted
+          path: bridge-input.enc
+          retention-days: 1
