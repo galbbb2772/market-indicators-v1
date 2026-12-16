@@ -1,6 +1,6 @@
 {
   "schema": "SOURCE-PROVENANCE-V1",
-  "generated_at": "2026-12-16T00:16:31.534625+00:00",
+  "generated_at": "2026-12-16T15:19:43.149862+00:00",
   "research_only": true,
   "diagnostic_only": true,
   "production_effect": "none",
@@ -59,11 +59,11 @@
     "series_status": {
       "NFCI": {
         "available": true,
-        "observations": 623,
+        "observations": 624,
         "start": "2015-01-02",
-        "end": "2026-12-04",
-        "latest_value": -0.422,
-        "sha256": "52ee39204e918d5a90265f72bf5251e9aaac973881160c881dbd77c3294e91f4",
+        "end": "2026-12-11",
+        "latest_value": -0.433,
+        "sha256": "855b3730c46ca687d94f2bd28e3d868f02652e552de315058d39a475b28e184e",
         "transport": "fred_api",
         "recovered_by_single_series_retry": false
       },
@@ -199,11 +199,11 @@
       },
       "ECBDFR": {
         "available": true,
-        "observations": 4367,
+        "observations": 4368,
         "start": "2015-01-01",
-        "end": "2026-12-15",
+        "end": "2026-12-16",
         "latest_value": 2.5,
-        "sha256": "99f5c62b7605cd7fc75705a8cc1c5a7924a9808197382a779d6aa80c7c8dee37",
+        "sha256": "6c44302a8cbe76ee60c842a18d7c864b53280522bdba5e180b2e4c0e6cbd0c97",
         "transport": "fred_api",
         "recovered_by_single_series_retry": false
       },
@@ -228,7 +228,7 @@
         "recovered_by_single_series_retry": false
       }
     },
-    "new_revision_count": 0
+    "new_revision_count": 29
   },
   "formula_modes": {
     "global_cb_rhythm": "fred_direct",
