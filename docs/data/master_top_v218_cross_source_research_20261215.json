@@ -1,0 +1,471 @@
+{
+  "version": "MASTER-TOP-V2.1.8-FROZEN",
+  "record_type": "exploratory_cross_source_replay_not_forward",
+  "generated_at_utc": "2026-12-16T23:24:13.186949+00:00",
+  "start": "2026-10-15",
+  "end": "2026-12-15",
+  "computed_scores": 43,
+  "threshold": 55,
+  "source_audit": {
+    "legacy": "US_DAILY_2019-01_to_2026-03.parquet",
+    "old_start": "2025-08-01",
+    "old_end": "2026-03-31",
+    "old_rows": 2636083,
+    "old_invalid_rows": 167,
+    "api_start": "2025-12-16",
+    "api_end": "2026-12-15",
+    "api_sessions": 251,
+    "overlap_sessions": 72,
+    "matched_symbols": 6396,
+    "accepted_symbols": 3061,
+    "rejected_symbols": 3335,
+    "added_sessions": 95,
+    "added_rows": 271923,
+    "added_symbols": 3010,
+    "old_only_or_rejected_prewarm_symbols": 23273,
+    "source_quality_gate": "At least 10 overlapping closes with price ratios within 0.5% of the median; all overlap precedes replay start. Ticker identity and corporate actions are not certified."
+  },
+  "latest": {
+    "asof": "2026-12-15",
+    "route": 0,
+    "policy": 0,
+    "hl_persistence": 78.8003,
+    "top_ratio": 0.881637,
+    "eligible_stocks": 2776,
+    "total_stocks": 6618,
+    "triggered": false
+  },
+  "history": [
+    {
+      "asof": "2026-10-15",
+      "route": 62.7702,
+      "policy": 70.7107,
+      "hl_persistence": 97.4679,
+      "top_ratio": 0.990425,
+      "eligible_stocks": 2762,
+      "total_stocks": 6640,
+      "triggered": true
+    },
+    {
+      "asof": "2026-10-16",
+      "route": 0,
+      "policy": 0,
+      "hl_persistence": 97.4679,
+      "top_ratio": 0.979602,
+      "eligible_stocks": 2765,
+      "total_stocks": 6619,
+      "triggered": false
+    },
+    {
+      "asof": "2026-10-19",
+      "route": 18.0978,
+      "policy": 22.3607,
+      "hl_persistence": 97.4679,
+      "top_ratio": 0.983604,
+      "eligible_stocks": 2767,
+      "total_stocks": 6646,
+      "triggered": false
+    },
+    {
+      "asof": "2026-10-20",
+      "route": 32.1851,
+      "policy": 38.7298,
+      "hl_persistence": 94.8683,
+      "top_ratio": 0.986397,
+      "eligible_stocks": 2765,
+      "total_stocks": 6609,
+      "triggered": false
+    },
+    {
+      "asof": "2026-10-21",
+      "route": 44.6882,
+      "policy": 50,
+      "hl_persistence": 94.8683,
+      "top_ratio": 0.992101,
+      "eligible_stocks": 2766,
+      "total_stocks": 6616,
+      "triggered": false
+    },
+    {
+      "asof": "2026-10-22",
+      "route": 0,
+      "policy": 0,
+      "hl_persistence": 92.1954,
+      "top_ratio": 0.980112,
+      "eligible_stocks": 2762,
+      "total_stocks": 6631,
+      "triggered": false
+    },
+    {
+      "asof": "2026-10-23",
+      "route": 0,
+      "policy": 0,
+      "hl_persistence": 92.1954,
+      "top_ratio": 0.975029,
+      "eligible_stocks": 2765,
+      "total_stocks": 6593,
+      "triggered": false
+    },
+    {
+      "asof": "2026-10-26",
+      "route": 0,
+      "policy": 0,
+      "hl_persistence": 92.1954,
+      "top_ratio": 0.981818,
+      "eligible_stocks": 2769,
+      "total_stocks": 6604,
+      "triggered": false
+    },
+    {
+      "asof": "2026-10-27",
+      "route": 0,
+      "policy": 0,
+      "hl_persistence": 88.1652,
+      "top_ratio": 0.98768,
+      "eligible_stocks": 2768,
+      "total_stocks": 6616,
+      "triggered": false
+    },
+    {
+      "asof": "2026-10-28",
+      "route": 0,
+      "policy": 0,
+      "hl_persistence": 78.621,
+      "top_ratio": 0.990414,
+      "eligible_stocks": 2766,
+      "total_stocks": 6620,
+      "triggered": false
+    },
+    {
+      "asof": "2026-10-29",
+      "route": 0,
+      "policy": 0,
+      "hl_persistence": 66.9082,
+      "top_ratio": 0.987397,
+      "eligible_stocks": 2764,
+      "total_stocks": 6593,
+      "triggered": false
+    },
+    {
+      "asof": "2026-10-30",
+      "route": 0,
+      "policy": 0,
+      "hl_persistence": 63.7819,
+      "top_ratio": 0.969451,
+      "eligible_stocks": 2766,
+      "total_stocks": 6623,
+      "triggered": false
+    },
+    {
+      "asof": "2026-11-02",
+      "route": 0,
+      "policy": 0,
+      "hl_persistence": 56.7111,
+      "top_ratio": 0.964505,
+      "eligible_stocks": 2769,
+      "total_stocks": 6628,
+      "triggered": false
+    },
+    {
+      "asof": "2026-11-03",
+      "route": 0,
+      "policy": 0,
+      "hl_persistence": 56.3292,
+      "top_ratio": 0.968025,
+      "eligible_stocks": 2768,
+      "total_stocks": 6607,
+      "triggered": false
+    },
+    {
+      "asof": "2026-11-04",
+      "route": 0,
+      "policy": 0,
+      "hl_persistence": 39.7929,
+      "top_ratio": 0.983334,
+      "eligible_stocks": 2770,
+      "total_stocks": 6623,
+      "triggered": false
+    },
+    {
+      "asof": "2026-11-05",
+      "route": 0,
+      "policy": 0,
+      "hl_persistence": 43.0782,
+      "top_ratio": 0.940503,
+      "eligible_stocks": 2772,
+      "total_stocks": 6716,
+      "triggered": false
+    },
+    {
+      "asof": "2026-11-06",
+      "route": 0,
+      "policy": 0,
+      "hl_persistence": 43.81,
+      "top_ratio": 0.943462,
+      "eligible_stocks": 2769,
+      "total_stocks": 6594,
+      "triggered": false
+    },
+    {
+      "asof": "2026-11-09",
+      "route": 0,
+      "policy": 0,
+      "hl_persistence": 29.9031,
+      "top_ratio": 0.965598,
+      "eligible_stocks": 2768,
+      "total_stocks": 6624,
+      "triggered": false
+    },
+    {
+      "asof": "2026-11-10",
+      "route": 0,
+      "policy": 0,
+      "hl_persistence": 18.5877,
+      "top_ratio": 0.961887,
+      "eligible_stocks": 2772,
+      "total_stocks": 6622,
+      "triggered": false
+    },
+    {
+      "asof": "2026-11-11",
+      "route": 0,
+      "policy": 0,
+      "hl_persistence": 0,
+      "top_ratio": 0.974479,
+      "eligible_stocks": 2770,
+      "total_stocks": 6616,
+      "triggered": false
+    },
+    {
+      "asof": "2026-11-12",
+      "route": 0,
+      "policy": 54.7723,
+      "hl_persistence": 14.2541,
+      "top_ratio": 0.971028,
+      "eligible_stocks": 2773,
+      "total_stocks": 6588,
+      "triggered": false
+    },
+    {
+      "asof": "2026-11-13",
+      "route": 0,
+      "policy": 67.082,
+      "hl_persistence": 12.2645,
+      "top_ratio": 0.967098,
+      "eligible_stocks": 2771,
+      "total_stocks": 6587,
+      "triggered": false
+    },
+    {
+      "asof": "2026-11-16",
+      "route": 0,
+      "policy": 67.082,
+      "hl_persistence": 8.5387,
+      "top_ratio": 0.948543,
+      "eligible_stocks": 2775,
+      "total_stocks": 6664,
+      "triggered": false
+    },
+    {
+      "asof": "2026-11-17",
+      "route": 0,
+      "policy": 54.7723,
+      "hl_persistence": 31.1655,
+      "top_ratio": 0.938815,
+      "eligible_stocks": 2777,
+      "total_stocks": 6625,
+      "triggered": false
+    },
+    {
+      "asof": "2026-11-18",
+      "route": 0,
+      "policy": 54.7723,
+      "hl_persistence": 39.6128,
+      "top_ratio": 0.936654,
+      "eligible_stocks": 2774,
+      "total_stocks": 6631,
+      "triggered": false
+    },
+    {
+      "asof": "2026-11-19",
+      "route": 0,
+      "policy": 0,
+      "hl_persistence": 52.7275,
+      "top_ratio": 0.917751,
+      "eligible_stocks": 2782,
+      "total_stocks": 6616,
+      "triggered": false
+    },
+    {
+      "asof": "2026-11-20",
+      "route": 0,
+      "policy": 0,
+      "hl_persistence": 59.4123,
+      "top_ratio": 0.883803,
+      "eligible_stocks": 2778,
+      "total_stocks": 6655,
+      "triggered": false
+    },
+    {
+      "asof": "2026-11-23",
+      "route": 0,
+      "policy": 0,
+      "hl_persistence": 59.0857,
+      "top_ratio": 0.925596,
+      "eligible_stocks": 2781,
+      "total_stocks": 6724,
+      "triggered": false
+    },
+    {
+      "asof": "2026-11-24",
+      "route": 0,
+      "policy": 0,
+      "hl_persistence": 61.6969,
+      "top_ratio": 0.920981,
+      "eligible_stocks": 2778,
+      "total_stocks": 6613,
+      "triggered": false
+    },
+    {
+      "asof": "2026-11-25",
+      "route": 0,
+      "policy": 0,
+      "hl_persistence": 59.2274,
+      "top_ratio": 0.91864,
+      "eligible_stocks": 2780,
+      "total_stocks": 6587,
+      "triggered": false
+    },
+    {
+      "asof": "2026-11-27",
+      "route": 0,
+      "policy": 0,
+      "hl_persistence": 56.5695,
+      "top_ratio": 0.933311,
+      "eligible_stocks": 2773,
+      "total_stocks": 6467,
+      "triggered": false
+    },
+    {
+      "asof": "2026-11-30",
+      "route": 0,
+      "policy": 94.8683,
+      "hl_persistence": 50.2864,
+      "top_ratio": 0.939352,
+      "eligible_stocks": 2778,
+      "total_stocks": 6631,
+      "triggered": false
+    },
+    {
+      "asof": "2026-12-01",
+      "route": 0,
+      "policy": 100,
+      "hl_persistence": 49.4819,
+      "top_ratio": 0.946958,
+      "eligible_stocks": 2782,
+      "total_stocks": 6603,
+      "triggered": false
+    },
+    {
+      "asof": "2026-12-02",
+      "route": 0,
+      "policy": 100,
+      "hl_persistence": 42.8501,
+      "top_ratio": 0.946582,
+      "eligible_stocks": 2773,
+      "total_stocks": 6622,
+      "triggered": false
+    },
+    {
+      "asof": "2026-12-03",
+      "route": 0,
+      "policy": 100,
+      "hl_persistence": 47.4219,
+      "top_ratio": 0.947186,
+      "eligible_stocks": 2777,
+      "total_stocks": 6629,
+      "triggered": false
+    },
+    {
+      "asof": "2026-12-04",
+      "route": 0,
+      "policy": 100,
+      "hl_persistence": 39.3573,
+      "top_ratio": 0.933257,
+      "eligible_stocks": 2771,
+      "total_stocks": 6568,
+      "triggered": false
+    },
+    {
+      "asof": "2026-12-07",
+      "route": 0,
+      "policy": 93.0949,
+      "hl_persistence": 40.5277,
+      "top_ratio": 0.923725,
+      "eligible_stocks": 2779,
+      "total_stocks": 6610,
+      "triggered": false
+    },
+    {
+      "asof": "2026-12-08",
+      "route": 0,
+      "policy": 98.3192,
+      "hl_persistence": 51.6573,
+      "top_ratio": 0.928142,
+      "eligible_stocks": 2780,
+      "total_stocks": 6606,
+      "triggered": false
+    },
+    {
+      "asof": "2026-12-09",
+      "route": 0,
+      "policy": 95.7427,
+      "hl_persistence": 58.1712,
+      "top_ratio": 0.928269,
+      "eligible_stocks": 2778,
+      "total_stocks": 6590,
+      "triggered": false
+    },
+    {
+      "asof": "2026-12-10",
+      "route": 0,
+      "policy": 47.8714,
+      "hl_persistence": 70.0191,
+      "top_ratio": 0.901219,
+      "eligible_stocks": 2781,
+      "total_stocks": 6589,
+      "triggered": false
+    },
+    {
+      "asof": "2026-12-11",
+      "route": 0,
+      "policy": 22.1736,
+      "hl_persistence": 71.8461,
+      "top_ratio": 0.903726,
+      "eligible_stocks": 2783,
+      "total_stocks": 6580,
+      "triggered": false
+    },
+    {
+      "asof": "2026-12-14",
+      "route": 0,
+      "policy": 0,
+      "hl_persistence": 76.2234,
+      "top_ratio": 0.893291,
+      "eligible_stocks": 2780,
+      "total_stocks": 6593,
+      "triggered": false
+    },
+    {
+      "asof": "2026-12-15",
+      "route": 0,
+      "policy": 0,
+      "hl_persistence": 78.8003,
+      "top_ratio": 0.881637,
+      "eligible_stocks": 2776,
+      "total_stocks": 6618,
+      "triggered": false
+    }
+  ],
+  "note": "Aggregate research results only. Not certified full-universe PIT scores, not actual historical live Forward. Approximately 42% of daily StockDaily symbols have sufficient warmup. Frozen formula and thresholds unchanged. Official master_top_v218.json deliberately not overwritten."
+}
