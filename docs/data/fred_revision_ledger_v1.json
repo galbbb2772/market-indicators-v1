@@ -21687,7 +21687,21 @@
       "old_value": -0.422,
       "new_value": -0.429,
       "detected_at": "2026-12-16T15:19:43.149862+00:00"
+    },
+    {
+      "source_id": "BUSINV",
+      "observation_date": "2025-10-01",
+      "old_value": 2740869.0,
+      "new_value": 2739628.0,
+      "detected_at": "2026-12-17T10:55:18.810064+00:00"
+    },
+    {
+      "source_id": "BUSINV",
+      "observation_date": "2026-09-01",
+      "old_value": 2873438.0,
+      "new_value": 2877657.0,
+      "detected_at": "2026-12-17T10:55:18.810064+00:00"
     }
   ],
-  "updated_at": "2026-12-16T15:19:43.149862+00:00"
+  "updated_at": "2026-12-17T10:55:18.810064+00:00"
 }
