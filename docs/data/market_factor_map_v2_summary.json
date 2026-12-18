@@ -1,6 +1,6 @@
 {
   "schema": "MARKET-FACTOR-MAP-V2-SUMMARY",
-  "generated_at": "2026-12-17T10:57:24.630954+00:00",
+  "generated_at": "2026-12-18T10:31:24.160206+00:00",
   "research_only": true,
   "frozen_through_market_date": "2026-10-02",
   "design": "evidence_registry_not_weighted_score",
@@ -17,7 +17,7 @@
     "canonical_factor_map_available": true,
     "configured_count": 17,
     "canonical_nonempty_count": 17,
-    "canonical_snapshot_generated_at": "2026-12-17T10:55:18.810064+00:00"
+    "canonical_snapshot_generated_at": "2026-12-18T10:29:30.363678+00:00"
   },
   "forward_oos_representatives": [
     {
@@ -38,8 +38,8 @@
       "q5_minus_q1_10d_pp": -0.8318,
       "screening_gate_pass_count": 7,
       "source_stability": "source_invariant",
-      "forward_observation_count": 52,
-      "matured_10d_count": 42,
+      "forward_observation_count": 53,
+      "matured_10d_count": 43,
       "discrepancy_count": 0,
       "role": "prospective_return_factor_candidate"
     },
@@ -61,8 +61,8 @@
       "q5_minus_q1_10d_pp": -0.814,
       "screening_gate_pass_count": 7,
       "source_stability": "source_invariant",
-      "forward_observation_count": 52,
-      "matured_10d_count": 42,
+      "forward_observation_count": 53,
+      "matured_10d_count": 43,
       "discrepancy_count": 0,
       "role": "prospective_return_factor_candidate"
     },
@@ -84,8 +84,8 @@
       "q5_minus_q1_10d_pp": -0.5812,
       "screening_gate_pass_count": 7,
       "source_stability": "source_invariant",
-      "forward_observation_count": 52,
-      "matured_10d_count": 42,
+      "forward_observation_count": 53,
+      "matured_10d_count": 43,
       "discrepancy_count": 33,
       "role": "prospective_return_factor_candidate"
     }
@@ -505,14 +505,14 @@
       "official_source_ready": true,
       "canonical_evidence_available": true,
       "readiness_status": "ready",
-      "canonical_ic10": -0.1847,
-      "canonical_ic10_2022_present": -0.1892,
-      "canonical_partial_ic10": -0.1754,
-      "canonical_partial_ic10_2022_present": -0.1736,
+      "canonical_ic10": -0.184,
+      "canonical_ic10_2022_present": -0.1878,
+      "canonical_partial_ic10": -0.1742,
+      "canonical_partial_ic10_2022_present": -0.1714,
       "canonical_phase_same_sign_pct10": 100.0,
-      "canonical_loyo_univariate_improvement_pct": -1.455,
-      "canonical_loyo_ablation_delta_pct": -0.118,
-      "canonical_snapshot_generated_at": "2026-12-17T10:55:18.810064+00:00",
+      "canonical_loyo_univariate_improvement_pct": -1.45,
+      "canonical_loyo_ablation_delta_pct": -0.119,
+      "canonical_snapshot_generated_at": "2026-12-18T10:29:30.363678+00:00",
       "source_stability": "official_canonical_snapshot",
       "interpretation": "Official-source readiness removes source uncertainty, but evidence status is still determined by robustness/LOYO rather than by source availability alone."
     },
@@ -525,14 +525,14 @@
       "official_source_ready": true,
       "canonical_evidence_available": true,
       "readiness_status": "ready",
-      "canonical_ic10": 0.0353,
-      "canonical_ic10_2022_present": 0.0134,
-      "canonical_partial_ic10": -0.0224,
-      "canonical_partial_ic10_2022_present": -0.0015,
+      "canonical_ic10": 0.0359,
+      "canonical_ic10_2022_present": 0.0148,
+      "canonical_partial_ic10": -0.0211,
+      "canonical_partial_ic10_2022_present": 0.0003,
       "canonical_phase_same_sign_pct10": 90.0,
-      "canonical_loyo_univariate_improvement_pct": -0.591,
-      "canonical_loyo_ablation_delta_pct": -0.466,
-      "canonical_snapshot_generated_at": "2026-12-17T10:55:18.810064+00:00",
+      "canonical_loyo_univariate_improvement_pct": -0.587,
+      "canonical_loyo_ablation_delta_pct": -0.464,
+      "canonical_snapshot_generated_at": "2026-12-18T10:29:30.363678+00:00",
       "source_stability": "official_canonical_snapshot",
       "interpretation": "Official-source readiness removes source uncertainty, but evidence status is still determined by robustness/LOYO rather than by source availability alone."
     }
