@@ -1,0 +1,41 @@
+name: MASTER TOP archive and price alignment
+on:
+  push:
+    branches: ['research/master-top-104545-history-20261218']
+    paths: ['.github/workflows/history_read.yml','history_inputs.py']
+permissions:
+  contents: read
+jobs:
+  historical:
+    runs-on: ubuntu-latest
+    timeout-minutes: 42
+    strategy:
+      fail-fast: false
+      matrix:
+        source: [early, wiki, indicators]
+    env:
+      MASTER_TOP_WARMUP_PATH: .warmup/seed.csv.gz
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -q pandas numpy requests pyarrow cryptography duckdb
+      - if: matrix.source == 'wiki'
+        run: pip install -q 'kagglehub>=1.0.2'
+      - uses: actions/cache/restore@v4
+        if: matrix.source == 'live'
+        id: seed
+        with:
+          path: .warmup
+          key: master-top-public-source-${{ hashFiles('master_top_warmup_manifest.json') }}
+      - if: matrix.source == 'live' && steps.seed.outputs.cache-hit != 'true'
+        run: python -u master_top_warmup.py
+      - if: matrix.source != 'live'
+        run: python -u history_inputs.py ${{ matrix.source }}
+      - if: matrix.source == 'live'
+        env:
+          MARKETPARQUET_API_KEY: ${{ secrets.MARKETPARQUET_API_KEY }}
+        run: python -u history_inputs.py live
