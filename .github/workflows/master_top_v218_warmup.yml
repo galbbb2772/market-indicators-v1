@@ -1,0 +1,31 @@
+name: MASTER TOP verify historical input
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'master_top_warmup.py'
+      - 'master_top_warmup_manifest.json'
+      - '.github/workflows/master_top_v218_warmup.yml'
+permissions:
+  contents: read
+jobs:
+  seed:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      MASTER_TOP_WARMUP_PATH: ${{ runner.temp }}/legacy/seed.csv.gz
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/legacy
+          key: master-top-public-source-${{ hashFiles('master_top_warmup_manifest.json') }}
+      - run: pip install pandas duckdb
+      - name: Reproduce and verify the archived daily extract from public upstream
+        run: python -u master_top_warmup.py
