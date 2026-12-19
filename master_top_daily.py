@@ -178,6 +178,32 @@ def publish(stock, audit, baseline, out, aligned=None):
     print(json.dumps(result["latest"], indent=2))
 
 
+def publish_sessions(live, saved, prices, status, baseline, out):
+    """Fill missed, fully observed trading sessions in order. Do not invent weekend rows."""
+    last = pd.Timestamp(json.loads(out.read_text())["latest"]["asof"])
+    target = prices.index[-1]
+    if last > target:
+        raise ValueError("Refusing to regress either ledger")
+    missing = prices.index[(prices.index > last) & (prices.index < target)]
+    for day in missing:
+        # Reuse the same scorer with only observations through that session.
+        past = live.loc[live.date <= day]
+        if past.empty or past.date.max() != day:
+            raise ValueError("Missing stock session " + str(day.date()))
+        prefix = saved.loc[saved.date <= day] if saved is not None else None
+        stock, _, audit = prepare(past, prefix)
+        lag = int((prices.index > day).sum()) + status['lag_sessions']
+        delayed = dict(index_session=status['index_session'], breadth_session=str(day.date()),
+                       lag_sessions=lag, status="catching_up")
+        print("Replaying missed close", delayed['breadth_session'], "lag", lag)
+        publish(stock, audit, baseline, out, (prices.loc[:day], delayed))
+        del stock, _
+    stock, native, audit = prepare(live, saved)
+    print("Source audit:", json.dumps(audit), flush=True)
+    publish(stock, audit, baseline, out, (prices, status))
+    return native, audit
+
+
 def main():
     api_key = os.environ["MARKETPARQUET_API_KEY"].strip()
     if not api_key:
@@ -193,11 +219,9 @@ def main():
         raise RuntimeError("Cannot retrieve stock sessions: "+type(error).__name__) from None
     today = pd.Timestamp(datetime.now(ZoneInfo("America/New_York")).date())
     live, prices, status = align_sessions(live, model.fetch_yahoo_close("^GSPC", years=6), today)
-    stock, native, audit = prepare(live, saved)
-    print("Source audit:", json.dumps(audit), flush=True)
     baseline = os.getenv("MASTER_TOP_BASELINE_TRIGGER", "").strip()
     out = Path(os.environ.get("MASTER_TOP_OUTPUT", "docs/data/master_top_v218.json"))
-    publish(stock, audit, float(baseline) if baseline else None, out, (prices, status))
+    native, audit = publish_sessions(live, saved, prices, status, float(baseline) if baseline else None, out)
     (state / "native.enc").write_bytes(seal(native, pd.Timestamp(audit["api_first"]), secret))
 
 

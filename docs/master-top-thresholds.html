@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>MASTER TOP · 首次达线之后</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6f7;color:#122e40;font:14px/1.55 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}main{max-width:1320px;margin:auto;padding:28px 3% 50px}
+header,.flex,.top{display:flex;align-items:center;gap:9px;flex-wrap:wrap}header,.top{justify-content:space-between}header{font-size:13px;color:#526878}header b{color:#08695d;letter-spacing:.1em}h1{margin:18px 0 3px;font-size:clamp(23px,3vw,34px)}p{margin:5px 0;color:#4a6475}section,details{background:white;border:1px solid #d7e3e7;padding:17px 19px;margin:15px 0;border-radius:13px}button,select{font:inherit;font-size:13px;background:#fdfefe;color:#173747;padding:7px 10px;border-radius:7px;cursor:pointer;border:1px solid #c3d3da}button.active{background:#143a4d;color:white;border-color:#143a4d}label{color:#566b76;font-size:13px}summary{font-weight:600;cursor:pointer}small{color:#516a7b}#desc{background:#f0f6f9;border-radius:6px;padding:10px 13px;margin:12px 0;font-size:13px}#cnt{font-weight:600}#grid{overflow:auto;max-height:73vh;margin-top:10px}table{width:100%;border-spacing:0;font-size:13px;text-align:right;white-space:nowrap}th{color:#364f5d;font-weight:600;background:#e9f1f5;position:sticky;top:0;z-index:2}th,td{padding:9px 8px;border-bottom:1px solid #e2ebef}td:first-child,th:first-child{text-align:left;position:sticky;left:0;background:#f6fafb}th:first-child{z-index:3;background:#e9f1f5}tbody tr{cursor:pointer}tr.new td{border-top:1px solid #b6c8d0}tr:hover td,tr.chosen td{background:#e7f3f1}tr.chosen td:first-child{box-shadow:inset 3px 0 #067065}.down{color:#ac3445}.up{color:#007367}.late{color:#a65809}.same{color:#1f5eaa}.muted{color:#687b86}.pill{padding:2px 6px;font-size:11px;margin-left:4px;background:#eef3fa;color:#2a587e;border-radius:4px}
+#chart svg{display:block;width:100%;max-height:320px;margin-top:6px}h2{font-size:17px;margin:0}#readout{background:#f2f7f9;border-radius:6px;font-size:13px;padding:8px 13px}#readout b{margin-right:14px}#slider{width:100%;margin:6px 0;accent-color:#116b61}#hint{font-size:12px}#who{padding:5px 0;font-size:13px}#choice{max-width:100%}details p{margin:10px 0}#negative{padding:10px 0 0;margin-top:12px;border-top:1px solid #dae4eb}.legend span{font-weight:650}.legend{font-size:12px;gap:18px}#choice option{color:#123}
+@media(max-width:760px){main{padding:18px 11px}section,details{padding:14px 11px}button,select,table{font-size:12px}th,td{padding:8px 7px}#readout{font-size:12px}#chart{overflow:auto}#chart svg{min-width:535px}.flex{gap:6px}header{font-size:11px}#choice{width:100%}}
+</style><link rel="stylesheet" href="./master-top-live.css">
+<script src="./master-top-live.js"></script>
+</head><body><main>
+<header><b>MASTER TOP　/　10 · 45 · 45</b><span id="range"></span></header>
+<div class="mt-links"><a href="./master-top-v218.html">每日评分</a><a href="./master-top-events.html">55 分预警与漏报</a><a href="./master-top-thresholds.html" aria-current="page">70 / 80 / 90 分首次达线</a><button id="liveRefresh">刷新数据</button></div><div id="liveMsg" role="status">正在核对每日记录…</div><div id="liveBox" hidden></div>
+<div id="research" hidden>
+<h1>第一次达到高分后，三大指数怎么走？</h1>
+<p>按前一日低于门槛、当天达到或超过门槛识别。连续 ≥55 分为一轮。<span id="tally"></span></p>
+<section>
+<div class="top"><div id="tabs" class="flex"><button data-kind="first" class="active">每轮首次</button><button data-kind="again">轮内再上穿</button><button data-kind="all">全部上穿</button></div>
+<div class="flex"><select id="threshold" aria-label="门槛"><option value="0">全部门槛</option><option value="70">70 分</option><option value="80">80 分</option><option value="90">90 分</option></select><select id="ix" aria-label="指数"><option value="-1">三大指数</option><option value="0">标普500</option><option value="1">纳斯达克综合</option><option value="2">道琼斯工业平均</option></select></div></div>
+<div class="flex" style="margin-top:11px">
+<label>表格显示 <select id="measure"><option value="ret">到期涨跌</option><option value="low">相对信号的最低涨跌</option><option value="dd">期间最大回撤</option></select></label>
+<label>筛选条件 <select id="test"><option value="all">全部</option><option value="never">期间从未跌破信号收盘</option><option value="green">到期不跌</option><option value="light">未比信号收盘低 5%</option><option value="small">期间回撤不足 10%</option><option value="trio">三大指数到期均不跌</option><option value="trioStay">三大指数全程均未跌破</option></select></label>
+<label>筛选期限 <select id="window"><option value="5">5 日</option><option value="10">10 日</option><option value="21">21 日</option><option value="63" selected>63 日</option></select></label><button id="reset">重置</button></div>
+<p id="desc"></p>
+<div class="top"><span id="cnt"></span><small>点击表中任意行查看走势。空白期限用 — 标记，未用部分窗口代替。</small></div>
+<div id="grid"></div><p id="negative"></p>
+</section>
+<section id="details"><div class="top"><h2>从达线收盘开始逐日回放</h2><select id="choice" aria-label="回放达线日"></select></div>
+<p id="who"></p><div class="flex legend"><span style="color:#285eba">标普 500</span><span style="color:#087765">纳斯达克综合</span><span style="color:#7440ae">道琼斯工业平均</span><small>达线收盘 = 0%</small></div>
+<div id="chart"></div><input id="slider" type="range" aria-label="后续交易日数" min="0" max="63" value="0"><div id="readout"></div>
+<p id="hint">下方滑块可逐日查看。回放菜单包含全部信号，不受上表筛选影响。</p></section>
+<details><summary>怎样判定上穿、见顶和“没跌”？</summary>
+<p>原 55 分参考线、10/45/45 权重和公式均未改。向前扫描时只读取当天和已经发生的记录。同一交易日可能跨过两道门槛。跌破某门槛后再上穿会在“全部上穿”计数，只有跌破 55 分才开启新一轮。不做 126 日锁定，不要求以后再出现某个分数。</p>
+<p>先按各指数收盘独立标记跌幅至少 10% 的跌段。由低点反弹 10% 后重新找顶。若信号已在峰谷之间，优先匹配该段高点，否则匹配其后 63 个交易日内首个符合条件的顶部。早 / 晚表示信号比顶部早 / 晚几个交易日。— 表示没有匹配到这样的顶部。峰谷只用于事后检验。明细包另有信号日起至 63 日内最高收盘日期作为对照。</p>
+<p>到期涨跌看第 N 个交易日收盘相对信号日收盘的变化。相对信号的最低涨跌取后 1 至 N 日最低收盘对信号日的变化，可为正。最大回撤从信号日起取各时点相对于此前最高收盘的最差变化。严格的“根本没跌”要求期间每个收盘均不低于信号日收盘，不代表盘中未下跌。窗口不足时不下结论。</p>
+<p>截至 2026-12-18 为历史回放，之后追加每日记录。历史股票范围和复权口径存在差异。信号识别没有调取未来分数，修订资料却未必在历史当日可得。各门槛样本小且观察期重叠，仅为历史复核。</p></details></div></main><script>
+window.openStudy=function(db){
+const {records,ds:days}=db;
+const el=k=>document.getElementById(k),labels=['标普','纳综','道指'],colors=['#285eba','#087765','#7440ae'],periods=[5,10,21,63];
+let kind='first',sel=records.reduce((best,r,i)=>r.day>=records[best].day?i:best,0);
+const initial=records.filter(a=>a.first);
+el('tally').textContent='共 '+new Set(initial.map(a=>a.group)).size+' 轮、'+new Set(initial.map(a=>a.day)).size+' 个不同首穿日，首次达到 70 / 80 / 90 分分别有 '+[70,80,90].map(t=>initial.filter(a=>a.level===t).length).join(' / ')+' 次。';
+document.querySelectorAll('#tabs button').forEach((b,i)=>b.textContent+=' · '+[initial.length,records.length-initial.length,records.length][i]);
+function fmt(x){return (x>0?'+':'')+x.toFixed(Math.abs(x)<.005&&x!==0?(Math.abs(x)<.001?4:3):2)+'%'}
+function val(v){return v==null?'—':'<span class="'+(v<0?'down':v>0?'up':'muted')+'">'+fmt(v)+'</span>'}
+function lead(a){return a==null?'—':a===0?'<b class="same">当天</b>':a>0?'<b class="up">早 '+a+' 日</b>':'<span class="late">晚 '+(-a)+' 日</span>'}
+function pick(r,c,k,n){
+ if(k==='all')return true;
+ const z=r.idx[c].periods[n];
+ if(!z)return false;
+ if(k==='trio'||k==='trioStay')return r.idx.every(a=>a.periods[n][k==='trio'?'green':'never']);
+ if(k==='light')return z.low>-5;
+ if(k==='small')return z.dd>-10;
+ return z[k];
+}
+function render(){
+ const t=+el('threshold').value,ix=+el('ix').value,k=el('test').value,n=+el('window').value,m=el('measure').value;
+ const describe={ret:'到期收盘相对达线日收盘的变化。',low:'之后各期限内最低收盘相对信号收盘的涨跌幅，正数表示全程高于信号。',dd:'含达线日的窗口内，从此前高点到随后低点的最大回撤。'};
+ el('desc').textContent=describe[m]+'  “早”表示在指数见顶前发出信号，“晚”表示已经过顶。顶部栏 — 表示未匹配 10% 跌段。';
+ const lines=[],set=new Set(),unique=new Set();let numerator=0,base=0;
+ records.map((r,i)=>({r,i})).sort((a,b)=>b.r.day.localeCompare(a.r.day)||b.r.level-a.r.level).forEach(({r,i})=>{
+  if(kind==='first'&&!r.first||kind==='again'&&r.first||t&&r.level!==t)return;
+  let first=true;
+  r.idx.forEach((a,c)=>{
+   if(ix>=0&&c!==ix)return;
+   const z=a.periods[n];if(z){base++;if(z.never)numerator++}
+   if(!pick(r,c,k,n))return;
+   set.add(i);unique.add(r.day);
+   const cells=[r.day+' <b class="pill">'+r.level+'</b>',r.first?'首次':'再次',r.prev.toFixed(2)+' → '+r.score.toFixed(2),'<b style="color:'+colors[c]+'">'+labels[c]+'</b>',a.peak||'—',lead(a.lead),...periods.map(h=>val(a.periods[h]?.[m])),r.available];
+   lines.push('<tr tabindex="0" class="'+(first?'new ':'')+(sel===i?'chosen':'')+'" data-id="'+i+'">'+cells.map(x=>'<td>'+x+'</td>').join('')+'</tr>');first=false;
+  });
+ });
+ el('cnt').textContent=set.size+' 条门槛记录 · '+unique.size+' 个日期 · '+lines.length+' 行指数';
+ el('negative').textContent='当前门槛、类型和指数范围内，有 '+base+' 行具备完整的 '+n+' 日观察期。其中 '+numerator+' 行始终未收在信号日收盘以下。以上分母在“筛选条件”生效前统计。';
+ const names=['日期 · 分线','类型','前日 → 当日','指数','指数峰日','距峰',...periods.map(n=>n+'日'),'实看天数'];
+ el('grid').innerHTML='<table><thead><tr>'+names.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+lines.join('')+'</tbody></table>'+(lines.length?'':'<p>没有满足条件且观察期完整的记录。</p>');
+ for(const tr of el('grid').querySelectorAll('tr[data-id]')){
+  tr.onclick=()=>{sel=+tr.dataset.id;chart();el('details').scrollIntoView({block:'nearest'})};
+  tr.onkeydown=e=>{if(e.key==='Enter')tr.onclick()};
+ }
+ document.querySelectorAll('#tabs button').forEach(b=>{b.classList.toggle('active',b.dataset.kind===kind);b.setAttribute('aria-pressed',String(b.dataset.kind===kind))});
+}
+function chart(){
+ const r=records[sel];el('choice').value=String(sel);
+ for(const tr of el('grid').querySelectorAll('tr[data-id]'))tr.classList.toggle('chosen',+tr.dataset.id===sel);
+ el('who').textContent='第 '+r.group+' 轮　'+r.prevDay+' 为 '+r.prev.toFixed(2)+' 分，'+r.day+' 为 '+r.score.toFixed(2)+' 分。实际观察 '+r.available+' 日，至 '+r.idx[0].observedEnd+'。';
+ const vals=r.idx.flatMap(a=>a.path),step=Math.max(1,Math.ceil((Math.max(...vals)-Math.min(...vals))/6));
+ const low=Math.floor(Math.min(...vals)/step)*step,hi=Math.ceil(Math.max(...vals)/step)*step;
+ const x=i=>66+i/r.available*850,y=v=>244-(v-low)/(hi-low)*220;
+ let svg='<svg viewBox="0 0 960 283" role="img" aria-label="达线后每日累计涨跌幅">';
+ for(let v=low;v<=hi;v+=step)svg+='<path d="M66 '+y(v)+' H916" stroke="'+(v===0?'#6f8798':'#e5ebee')+'"/><text x="57" y="'+(y(v)+4)+'" fill="#58707d" font-size="13" text-anchor="end">'+v+'%</text>';
+ for(const i of [0,5,10,21,r.available])svg+='<text x="'+x(i)+'" y="269" fill="#49697b" text-anchor="middle" font-size="13">'+(i?'+'+i:'达线')+'</text>';
+ r.idx.forEach((a,c)=>{svg+='<polyline stroke="'+colors[c]+'" stroke-width="2.5" fill="none" points="'+a.path.map((q,j)=>x(j)+','+y(q)).join(' ')+'"/>'});
+ el('chart').innerHTML=svg+'<path id="pin" stroke="#71889b" stroke-dasharray="3 4"/></svg>';
+ const slider=el('slider');slider.max=r.available;slider.value=r.available;
+ slider.oninput=()=>{const j=+slider.value;el('pin').setAttribute('d','M'+x(j)+' 16V245');
+ el('readout').innerHTML='<b>'+days[days.indexOf(r.day)+j]+'　+'+j+' 日</b>'+r.idx.map((a,c)=>'<b style="color:'+colors[c]+'">'+labels[c]+' '+fmt(a.path[j])+'</b>').join('')};
+ slider.oninput();
+}
+el('choice').innerHTML=records.map((r,i)=>'<option value="'+i+'">'+r.day+'　'+r.level+' 分 · '+(r.first?'首次':'再次')+'　'+r.score.toFixed(2)+'</option>').join('');
+el('choice').onchange=()=>{sel=+el('choice').value;chart()};
+for(const id of ['threshold','ix','test','window','measure'])el(id).onchange=render;
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{kind=b.dataset.kind;render()});
+el('reset').onclick=()=>{kind='first';Object.entries({threshold:0,ix:-1,measure:'ret',test:'all',window:63}).forEach(([k,v])=>el(k).value=v);render()};
+render();chart();
+};
+</script></body></html>

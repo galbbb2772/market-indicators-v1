@@ -47,10 +47,13 @@ footer{margin-top:20px}footer div{display:flex;gap:16px}
 #historyPanel details p{line-height:1.7}#historySummary{margin-top:14px;color:#c5d3e7}
 @media(max-width:600px){.ranges button{font-size:12px;padding:5px 7px}.ranges input{width:119px}#overlayValues{min-height:115px;gap:4px 10px}.ranges{gap:4px}#lines button{padding:3px}#overlay{height:304px}}
 </style>
+<link rel="stylesheet" href="./master-top-live.css">
+<script src="./master-top-live.js"></script>
 </head>
-<body>
+<body class="mt-dark">
 <main>
 <header><div class="logo"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect x="1" y="1" width="26" height="26" rx="7" fill="#1b3a5e"/><path d="M6 19 12 9 16 16 21 7" fill="none" stroke="#91c2ff" stroke-width="2.4" stroke-linejoin="round"/><circle cx="21" cy="7" r="2.5" fill="#5ad4bf"/></svg>MASTER TOP <small>10 / 45 / 45</small></div><button id="refresh">刷新数据</button></header>
+<div class="mt-links"><a href="./master-top-v218.html" aria-current="page">每日评分</a><a href="./master-top-events.html">55 分预警与漏报</a><a href="./master-top-thresholds.html">70 / 80 / 90 分首次达线</a></div>
 <div class="row"><h1>美股市场顶部预警</h1><span id="date" class="muted"></span></div>
 <div id="status" role="status">正在核对评分日期…</div>
 <div id="body" hidden>
@@ -69,6 +72,7 @@ footer{margin-top:20px}footer div{display:flex;gap:16px}
 <p class="note" id="topNote"></p>
 </section>
 </div>
+<div id="liveMsg" role="status">正在核对每日记录…</div><div id="liveBox" hidden></div>
 <section class="block" id="historyPanel">
 <div class="row"><h2>市场顶部评分与美股三大指数</h2><div id="periods" class="ranges">
 <button data-since="2000-01-03">全历史</button><button data-since="2019-01-01">2019 起</button><button data-since="2026-01-01">2026 年</button><button data-since="2026-08-03" aria-pressed="true">本轮回撤</button><button data-since="recent">近 63 日</button></div></div>
@@ -269,6 +273,7 @@ async function load(){
     archive=a?.version===d.version&&a.anchors?.every(validRow)&&a.replay?.every(validRow)?a:{anchors:[],replay:[]};
     $('replay').disabled=!archive.replay.length;if($('replay').disabled)showHistory=false;
     render();
+    if(window.refreshDailyViews)window.refreshDailyViews(d.latest.asof);
     if(window.refreshMasterTopChart)window.refreshMasterTopChart(get,d.latest.asof);
   }catch(e){$('body').hidden=true;$('status').className='error';put('status','暂时无法读取 10/45/45 评分，请稍后刷新或查看更新日志。');put('date','')}
   finally{$('refresh').disabled=false}

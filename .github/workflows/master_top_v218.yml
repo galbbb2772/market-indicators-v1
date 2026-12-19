@@ -23,11 +23,18 @@ on:
       - 'docs/data/master_top_index_history.json'
       - 'master_top_chart_update.py'
       - 'tests/test_master_top_chart.py'
+      - 'master_top_views.py'
+      - 'tests/test_master_top_views.py'
+      - 'tests/test_master_top_views.js'
+      - 'docs/master-top-events.html'
+      - 'docs/master-top-thresholds.html'
+      - 'docs/master-top-live.js'
+      - 'docs/master-top-live.css'
   schedule:
-    - cron: '35 10 * * 2-6'
+    # Every calendar day at 18:35 Shanghai. Keep the last exchange session on closures.
+    - cron: '35 10 * * *'
     # A later observation catches stock_daily releases after the first poll.
     - cron: '35 20 * * 2-6'
-    - cron: '35 10 * * 0,1'
 
 permissions:
   contents: read
@@ -52,7 +59,7 @@ jobs:
         run: |
           set -euo pipefail
           refresh=yes
-          if [[ -n "$POLL" && "$POLL" != '35 10 * * 2-6' ]]; then
+          if [[ "$POLL" == '35 20 * * 2-6' ]]; then
             target=$(python - <<'PY'
           from datetime import datetime, timedelta
           from zoneinfo import ZoneInfo
@@ -63,8 +70,8 @@ jobs:
           PY
             )
             aligned=$(gh api -H 'Accept: application/vnd.github.raw+json' \
-              "repos/$GITHUB_REPOSITORY/contents/docs/data/master_top_104545.json?ref=main" | \
-              jq -r 'if .feed_status.status == "aligned" then .latest.asof else "pending" end')
+              "repos/$GITHUB_REPOSITORY/contents/docs/data/master_top_views.json?ref=main" | \
+              jq -r 'if .daily.feed.status == "aligned" and .daily.asof == .daily.completeThrough then .daily.asof else "pending" end')
             if [[ "$aligned" == "$target" ]]; then refresh=no; fi
           fi
           echo "refresh=$refresh" >> "$GITHUB_OUTPUT"
@@ -90,7 +97,7 @@ jobs:
       - name: Install dependencies
         run: pip install pandas numpy requests pyarrow pytest cryptography duckdb
       - name: Verify 10/45/45, legacy scoring and feed alignment
-        run: python -m pytest -q tests/test_master_top_v218.py tests/test_master_top_daily.py tests/test_master_top_bridge.py tests/test_master_top_104545.py tests/test_master_top_chart.py
+        run: python -m pytest -q tests/test_master_top_v218.py tests/test_master_top_daily.py tests/test_master_top_bridge.py tests/test_master_top_104545.py tests/test_master_top_chart.py tests/test_master_top_views.py
       - name: Restore the authenticated native prefix from this repository
         env:
           GH_TOKEN: ${{ github.token }}
@@ -128,6 +135,11 @@ jobs:
         run: python -u master_top_daily.py
       - name: Sync direct index closes with the weighted ledger
         run: python master_top_chart_update.py
+      - name: Refresh both dated dashboards and validate their controls
+        run: |
+          python master_top_views.py
+          node --check docs/master-top-live.js
+          node tests/test_master_top_views.js
       - name: Retain the encrypted rolling input outside the public source tree
         uses: actions/upload-artifact@v4
         with:
@@ -141,9 +153,9 @@ jobs:
           set -euo pipefail
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -- docs/data/master_top_chart_forward.json docs/data/master_top_104545.json docs/data/master_top_v218.json docs/data/master_top_v218_breadth_tail.csv
+          git add -- docs/data/master_top_views.json docs/data/master_top_chart_forward.json docs/data/master_top_104545.json docs/data/master_top_v218.json docs/data/master_top_v218_breadth_tail.csv
           if git diff --cached --quiet; then echo 'No new session'; exit 0; fi
-          git commit -m 'data: refresh MASTER TOP 10/45/45 and PB observations'
+          git commit -m 'data: sync MASTER TOP daily ledgers, 55 episodes and 70/80/90 crossings'
           for attempt in 1 2 3; do
             git pull --rebase origin main
             if git push origin HEAD:main; then exit 0; fi
@@ -181,6 +193,14 @@ jobs:
             and (.latest.breadth_20d | length) == 20
             and (.latest.weighted_score | type == "number")' docs/data/master_top_104545.json
           grep -q 'master_top_104545.json' docs/master-top-v218.html
+          jq -e --slurpfile ledger docs/data/master_top_104545.json --slurpfile pb docs/data/master_top_v218.json '
+            .daily.asof == $ledger[0].latest.asof and .daily.asof == $pb[0].latest.asof
+            and .daily.score == $ledger[0].latest.weighted_score
+            and .daily.pb == $pb[0].latest.supplemental_route
+            and .ds[-1] == .daily.completeThrough
+            and (.daily.levels | map(.level)) == [55,70,80,90]
+          ' docs/data/master_top_views.json
+          test -s docs/master-top-events.html && test -s docs/master-top-thresholds.html
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
         with:

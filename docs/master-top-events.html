@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>MASTER TOP · 高分与漏报逐次核查</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f8;color:#14283a;font:14px/1.55 system-ui,"PingFang SC","Microsoft Yahei",sans-serif;font-variant-numeric:tabular-nums}main{max-width:1440px;margin:auto;padding:28px 3.3% 52px}header,.row,nav,.filters,.tabs{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}header{color:#475f74;font-weight:600;letter-spacing:.03em}header b{color:#046a61;letter-spacing:.1em}a{color:#12669b;text-decoration:none}
+h1{font-size:clamp(23px,3.8vw,34px);letter-spacing:-.025em;margin:18px 0 3px}p{margin:5px 0}h2{font-size:17px;margin:0 0 4px}.sub,small,.foot{color:#566c7c;font-size:13px}section{margin-top:17px;background:white;border:1px solid #dbe3eb;border-radius:14px;padding:17px 20px}button,input,select{border:1px solid #cbd6e1;color:#29425b;background:#fff;padding:8px 11px;border-radius:7px;font:inherit;cursor:pointer}button:hover,button:focus-visible,input:focus,select:focus{outline:2px solid #98c5d9;outline-offset:1px}button[aria-pressed=true]{background:#163a50;border-color:#163a50;color:white}button span{font-size:12px;opacity:.75;padding-left:5px}nav,.filters,.tabs{justify-content:flex-start}nav{margin:22px 0 8px}nav button{font-weight:620}.filters label{display:inline-flex;align-items:center;gap:5px;color:#546a7b;font-size:13px}.filters label input{max-width:125px}#filters{margin-bottom:11px}
+#note{background:#f1f5fa;padding:10px 13px;border-radius:8px;color:#435970;font-size:13px;margin:10px 0}.hint{color:#6a7a8a;font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}.stat{background:white;box-shadow:0 0 0 1px #dde5ed;border-radius:12px;padding:14px 18px}.stat b{font-size:25px;font-weight:670}.stat .first{display:flex;align-items:baseline;justify-content:space-between;font-weight:600}.stat .rail{display:flex;overflow:hidden;gap:2px;border-radius:4px;height:7px;margin:9px 0}.rail i{display:block}.teal,.提前{color:#01715f}.orange,.迟报{color:#aa5900}.当日{color:#2464aa}.red,.全程无信号{color:#ac3441}.dim,.窗口不足{color:#738291}
+.wrap{overflow:auto;max-height:72vh;margin-top:10px}table{width:100%;border-spacing:0;white-space:nowrap;font-size:13px;text-align:right}th,td{padding:10px 9px;border-bottom:1px solid #e5ebf0}thead{position:sticky;top:0;z-index:3;background:#eef3f7}th{color:#425a6d;font-weight:600}td:nth-child(1),th:nth-child(1){text-align:left;position:sticky;left:0;background:inherit}td:nth-child(1){border-right:1px solid #e4eaf0}tbody tr{background:white}tbody tr:nth-child(even){background:#f9fbfd}tr[data-it]{cursor:pointer}tr[data-it]:hover,tr[data-it]:focus{background:#e7f2f6;outline:0}tr.active{background:#e2f3ed!important}td b{font-weight:650}.badge{font-size:12px;display:inline-block;padding:2px 6px;background:#f1f4fa;border-radius:5px}.big{font-weight:650;color:#a3440a}.mini{font-size:11px;color:#657d90;margin-left:4px}.detail>td{position:static;text-align:left;white-space:normal;border-bottom:2px solid #aacbbf;background:#f4f9fa;padding:12px 17px}.detail .content{position:sticky;left:9px;max-width:min(1060px,83vw);line-height:1.75}.detail svg{width:100%;display:block}.detail p{margin:5px 0}#tableArea .detail table th{position:static}.method p{margin:10px 0;color:#445b6b}summary{cursor:pointer;font-weight:650}#topline{margin:16px 0 0}.minor{font-size:12px}.right{text-align:right}.grouptext{font-size:13px;color:#40556a;background:#f1f6fa;padding:8px;margin:8px 0}
+@media(max-width:750px){main{padding:17px 12px 34px}.grid{grid-template-columns:1fr;gap:8px}.stat{padding:10px 13px}.stat .rail{margin:5px 0}.stat b{font-size:20px}section{padding:14px 10px}nav button,button,input,select{font-size:12px;padding:7px 8px}table{font-size:12px}th,td{padding:8px}.detail>td{padding:10px}header{font-size:11px}nav{gap:5px}.hint{font-size:11px}}
+@media print{body{background:white}.wrap{max-height:none;overflow:visible}main{padding:0}nav,.filters,.hint{display:none}section{border:none;padding:0}th,td{font-size:8px;padding:4px}.grid{grid-template-columns:repeat(3,1fr)}thead{position:static}tr{break-inside:avoid}}
+</style><link rel="stylesheet" href="./master-top-live.css">
+<script src="./master-top-live.js"></script>
+</head>
+<body><main>
+<header><b>MASTER TOP　/　10 · 45 · 45</b><span id="range"></span></header>
+<div class="mt-links"><a href="./master-top-v218.html">每日评分</a><a href="./master-top-events.html" aria-current="page">55 分预警与漏报</a><a href="./master-top-thresholds.html">70 / 80 / 90 分首次达线</a><button id="liveRefresh">刷新数据</button></div><div id="liveMsg" role="status">正在核对每日记录…</div><div id="liveBox" hidden></div>
+<div id="research" hidden>
+<h1>每轮高分，离指数见顶还有几天？</h1>
+<p class="sub">达到 55 分算一次预警。连续高分合成一轮，跌回 55 分以下后再达线另计。以下统计从指数出发，检查见顶前 63 个交易日内是否曾达线。</p>
+<div id="cards" class="grid"></div>
+<p class="hint" style="margin-top:9px">样本初期部分跌段的峰前历史不足 63 日，未计入顶部预警比例。三个指数独立统计，可能对应同一场市场下跌。</p>
+<nav id="nav"></nav>
+<section style="margin-top:10px">
+<div class="filters" id="filters"></div><div id="note"></div>
+<div class="row"><h2 id="title"></h2><span class="hint" id="helper">点一行展开走势与日期，左右滚动查看全部列。</span></div>
+<div class="wrap" id="tableArea"></div>
+</section>
+<section class="method"><details><summary>计算方法、来源与局限</summary>
+<p><b>预警怎么数</b>　保持政策 10%、广度 45%、顶部接近度 45% 及 55 分参考线。按原始预警线判定，展示时保留两位小数。没有使用原研究 126 日去重锁。2000 年首日已达线，无法判断这一轮在样本前是否已开始。轮内最高分最早出现的日期只用于事后分析。</p>
+<p><b>跌段怎么划分</b>　先单独看各指数收盘价。自当前局部最高收盘下跌至少 10% 后，跟踪最低收盘，直到从低点反弹至少 10% 才另找高峰。一个长期熊市可能拆成多段。整轮回撤页改为等前高被收复才重置，用来观察 2000–2002、2007–2009 等整轮行情。星号表示截至样本末尚未确认结束，低点只能算截至当时最低。</p>
+<p><b>两张表看的是不同方向</b>　从预警出发，若信号在一段下跌的峰谷之间，优先标为当日或迟报。其余信号才匹配之后指定天数内首个符合条件的顶部。从顶部出发，检查严格早于顶部的回看期内是否出现过任一高分，允许前一跌段的高分落在窗口内。短期内多个信号可能指向同一顶部，不能当作多次独立预测。</p>
+<p><b>“全程无信号”</b>　从回看起点至该段最低收盘日（含峰、谷）均未达 55。若高点后才开始达线，列为迟报。样本左侧不足完整回看天数则不判。分段识别、最高分日与底部日期均含后见信息，未进入评分。</p>
+<p><b>回撤定义</b>　信号日起至第 N 个后续交易日收盘，计算区间内从此前最高价到后来最低价的最大跌幅。窗口内的跌幅与整段峰谷跌幅可以不同。提前天数按交易日索引差计算。指数为标普 500、纳斯达克综合、道琼斯工业平均，均取收盘价。</p>
+<p><b>数据版本</b>　2026-12-18 及以前为历史重算，后续按每日收盘记录追加。WIKI、分钟行情汇总、修订美股日线包和每日行情分段衔接，股票范围与复权口径有别。2017-11-08 缺当日广度，按原规则使用其余 19 日。2024-11-13 补回 7,282 条，仍可能不完整。结果不代表当时实际收到预警。<a href="https://galbbb2772.github.io/market-indicators-v1/master-top-v218.html#historyPanel">打开原 Dashboard ↗</a></p>
+</details></section>
+<noscript>交互查询需要浏览器启用 JavaScript。</noscript>
+</div></main><script>
+window.openStudy=function(db){
+
+const {ds,score,closes,waves,cycles,groups,summary}=db;
+const names=['标普500','纳综','道指'],color=['#2563bc','#008272','#8854b3'],keys=['提前','当日','迟报','全程无信号','窗口不足'];
+const $=id=>document.getElementById(id),num=n=>n==null?'—':n.toFixed(2),day=i=>i==null?'—':ds[i],pct=x=>num(x)+'%',vday=x=>day(x).slice(2);
+const run=groups.map(([b,e,m],j)=>({b,e,m,j,i:b}));
+const days=run.flatMap(r=>Array.from({length:r.e-r.b+1},(_,k)=>({...r,i:r.b+k})));
+const opts=[run.length+' 轮高分',days.length+' 个高分日','全部跌段','漏报与迟报','整轮回撤','期限对照'];
+const S={tab:0,n:63,base:0,index:-1,stat:'全部',search:'',only:0,desc:1};
+function counts(){
+ $('cards').innerHTML=waves.map((all,c)=>{
+ let t=keys.map(k=>all.filter(r=>r.windows[63].status===k).length),n=all.length-t[4];
+ return '<div class="stat"><div class="first"><span>'+names[c]+'</span><div><b class="teal">'+t[0]+' / '+n+'</b> <span class="sub">提前</span></div></div><div class="rail">'+t.slice(0,4).map((v,i)=>v?'<i style="flex:'+v+';background:'+['#07836e','#4686c6','#d68c39','#ba5262'][i]+'"></i>':'').join('')+'</div><div class="minor"><span class="当日">当日 '+t[1]+'</span>　<span class="迟报">迟报 '+t[2]+'</span>　<span class="全程无信号">全程无信号 '+t[3]+'</span></div></div>'}).join('');
+}
+function select(k,lab,options){
+ return '<label>'+lab+'<select id="f_'+k+'">'+options.map(([v,l])=>'<option value="'+v+'" '+(S[k]==v?'selected':'')+'>'+l+'</option>').join('')+'</select></label>';
+}
+function controls(){
+ $('nav').innerHTML=opts.map((x,i)=>'<button aria-pressed="'+(S.tab===i)+'" data-tab="'+i+'">'+x+'</button>').join('');
+ const t=S.tab;let x='';
+ if(t===0)x+=select('base','起算日',[[0,'首次达线'],[1,'轮内最高分日']]);
+ if(t<5)x+=select('n',t<2?'后看':'峰前回看',[21,63,126,252].map(i=>[i,i+' 日']));
+ if(t<2)x+=select('only',t===0?'轮内最高':'当天分数',[[0,'全部 ≥55'],[1,'>55'],[2,'≥80'],[3,'≥90']]);
+ if(t>=2&&t<5){
+  x+=select('index','指数',[[-1,'全部'],...names.map((v,i)=>[i,v])]);
+  x+=select('stat','分类',['全部',...(t===3?keys.slice(1,4):keys)].map(k=>[k,k]));
+ }
+ if(t<5)x+=select('desc','排序',[[0,'时间正序'],[1,'时间倒序'],[2,t<2?'分数最高':'跌幅最大']])+'<label>日期<input type="search" placeholder="如 2026-10" id="search" maxlength="10"></label><button id="reset">重置</button>';
+ $('filters').innerHTML=x;
+ if(t<5){
+  $('search').value=S.search;
+  $('search').oninput=e=>{S.search=e.target.value.trim();render()};
+  $('reset').onclick=()=>{Object.assign(S,{n:63,base:0,index:-1,stat:'全部',search:'',only:0,desc:1});controls();render()};
+  for(const el of $('filters').querySelectorAll('select'))el.onchange=()=>{
+   const k=el.id.slice(2);S[k]=k==='stat'?el.value:+el.value;render()
+  };
+ }
+ $('nav').querySelectorAll('button').forEach(b=>b.onclick=()=>{Object.assign(S,{tab:+b.dataset.tab,stat:'全部',index:-1,desc:0,search:'',only:0});controls();render()});
+}
+function mdd(i,c){
+ const v=closes[c],limit=Math.min(i+S.n,v.length-1);
+ let h=i,p=i,q=i,dd=0;
+ for(let j=i+1;j<=limit;j++){if(v[j]>=v[h])h=j;const r=100*(v[j]/v[h]-1);if(r<dd){dd=r;p=h;q=j}}
+ const e=waves[c].find(a=>a.p-S.n<=i&&i<=a.q);
+ return {p,q,dd,e,lead:e?e.p-i:null,limit};
+}
+function signed(x){
+ if(x==null)return '<span class="dim">—</span>';
+ return x===0?'<b class="当日">同日</b>':x>0?'<b class="提前">早 '+x+' 日</b>':'<span class="迟报">晚 '+(-x)+' 日</span>';
+}
+function loss(dd){return '<b class="'+(dd<=-10?'red':'')+'">'+pct(dd)+'</b>'}
+function table(head,rows,interactive=true){
+ return '<table><thead><tr>'+head.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map((row,k)=>'<tr '+(interactive?'data-it="'+k+'" tabindex="0" aria-expanded="false"':'')+'>'+row.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+}
+function miniChart(a,b,c,marks){
+ a=Math.max(0,a);b=Math.min(ds.length-1,b);
+ const w=850,h=207,L=46,R=w-46,B=h-26,T=25,ids=c===-1?[0,1,2]:[c],xs=i=>L+(i-a)/(b-a)*(R-L);
+ const changes=ids.map(k=>closes[k].slice(a,b+1).map(v=>100*(v/closes[k][a]-1)));
+ const hi=Math.max(1,...changes.flat()),lo=Math.min(-1,...changes.flat());
+ const y=(v,sc)=>B-(B-T)*(sc?v/100:(v-lo)/(hi-lo));
+ const txt=(x,t,str,col,anc='start')=>'<text x="'+x+'" y="'+t+'" fill="'+col+'" text-anchor="'+anc+'" font-size="12">'+str+'</text>';
+ let z='<svg viewBox="0 0 '+w+' '+h+'" role="img" aria-label="区间评分和指数涨跌幅">';
+ for(const n of [0,55,100])z+='<path d="M'+L+' '+y(n,true)+'H'+R+'" stroke="'+(n===55?'#d0914b':'#d7e1e6')+'" stroke-dasharray="4 3"/>'+txt(L-7,y(n,true)+4,n,'#9e4f05','end');
+ z+=txt(R+5,T+5,hi.toFixed(0)+'%','#637484')+txt(R+5,B,lo.toFixed(0)+'%','#637484');
+ function draw(v,col,sc){return '<polyline points="'+v.map((n,k)=>xs(a+k).toFixed(2)+','+y(n,sc).toFixed(2)).join(' ')+'" stroke="'+col+'" stroke-width="'+(sc?2.2:1.6)+'" fill="none"/>'}
+ changes.forEach((v,k)=>z+=draw(v,color[ids[k]],false));z+=draw(score.slice(a,b+1),'#d37216',true);
+ for(const [i,lab] of marks)z+='<path d="M'+xs(i)+' '+(T-6)+' V'+B+'" stroke="#596e80" stroke-dasharray="3 4"/>'+txt(xs(i),13,lab,'#263748','middle');
+ return z+txt(L,h-5,day(a),'#425468')+txt(R,h-5,day(b),'#425468','end')+'</svg>';
+}
+function detail(r){
+ if(S.tab<=1){
+  const i=r.i;let out='<b>'+day(i)+'　'+num(score[i])+' 分</b>　'+(S.tab===1?'每日信号':S.base?'轮内最高分日':'首次达线')+' · 后看 '+(r.z[0].limit-i)+' 个交易日，至 '+day(r.z[0].limit);
+  out+=miniChart(i-25,r.z[0].limit,-1,[[i,'信号']]);
+  out+='<p class="sub">橙色为分数，蓝色为标普、绿色为纳综、紫色为道指。指数以图首收盘为基准。</p>';
+  r.z.forEach(({p,q,dd,e,lead},c)=>{
+   const v=closes[c];out+='<p><b style="color:'+color[c]+'">'+names[c]+'</b>　'+(e?signed(lead)+'　对应顶部 '+day(e.p)+' → '+day(e.q)+(e.r==null?'*':'')+'　整段 '+pct(e.dd)+'　信号收盘到谷底 '+pct(100*(v[e.q]/v[i]-1)):'无匹配的 10% 跌段')+'<br>信号后窗口最大回撤 '+pct(dd)+'，区间回撤高低点 '+day(p)+' → '+day(q)+'，回撤起点在信号后第 '+(p-i)+' 日。</p>'
+  });return out;
+ }
+ const {p,q,c,r:end,late}=r,k=r.windows[S.n],v=closes[c],early=k.first;
+ let out='<b>'+names[c]+'　'+day(p)+' 的 '+num(v[p])+' → '+day(q)+' 的 '+num(v[q])+'　'+pct(r.dd)+'</b>　跌满 10% 的首日为 '+day(r.fall);
+ out+=miniChart(p-S.n,q+8,c,[[p,'峰'],[q,'谷']]);
+ out+='<p class="sub">橙色为分数，另一条线为指数相对图首收盘涨跌幅。左轴 55 分虚线，右轴指数涨跌。</p>';
+ out+='<p>峰前最高分在 '+day(k.best)+'，为 '+num(score[k.best])+' 分。'+(early==null?'可见的峰前区间没有达线。':'首次达线 '+day(early)+'，早 '+(p-early)+' 日。最近一次达线 '+day(k.last)+'，早 '+(p-k.last)+' 日。')+'</p>';
+ out+='<p>峰日 '+num(score[p])+' 分。'+(late==null?'从顶部到低点均未达线。':'峰谷期间首次达到 55 分为 '+day(late)+'，距顶部 '+(late-p)+' 日，当时指数较顶已变动 '+pct(100*(v[late]/v[p]-1))+'。')+'</p>';
+ out+='<p>只计前一低点之后且在回看期内的预警，首个达线日为 '+day(k.afterLow)+'。'+(end==null?'截至样本末尚未确认结束。':'本段结束确认日为 '+day(end)+'。')+'</p>';return out;
+}
+function render(){
+ const t=S.tab,n=S.n,area=$('tableArea');let list=[],rows=[],heads=[],note='';
+ $('helper').hidden=t===5;
+ if(t<2){
+  const group=t===0;
+  list=(group?run:days).map(r=>({...r,i:group&&S.base?r.m:r.i,sort:score[group?r.m:r.i]})).filter(r=>([true,r.sort>55,r.sort>=80,r.sort>=90][S.only])&&(!S.search||(group?[r.b,r.e,r.m]:[r.i]).some(i=>day(i).includes(S.search))));
+  list.sort((a,b)=>S.desc===2?b.sort-a.sort:S.desc?b.i-a.i:a.i-b.i);
+  heads=group?['轮次 · 首日','末日','天数','最高分日','最高分']:['日期','轮次','分数'];
+  heads.push(...names.flatMap(k=>[k+'距峰','后'+n+'日回撤']),'实看天数');
+  for(const r of list){
+   r.z=names.map((k,c)=>mdd(r.i,c));
+   rows.push([...(group?['<b>'+(r.j+1)+'　'+day(r.b)+'</b>',day(r.e),r.e-r.b+1,day(r.m),'<b class="'+(r.sort>=80?'big':'')+'">'+num(r.sort)+'</b>']:[day(r.i),r.j+1,num(r.sort)]),...r.z.flatMap(o=>[signed(o.lead),loss(o.dd)]),r.z[0].limit-r.i+(r.i+n>=ds.length?'*':'')])
+  }
+  note='起点为'+(group?(S.base?'每轮最高分日（事后可知）':'每轮首次达线日'):'每个高分日')+'。早 / 晚表示信号相对 10% 跌段顶部的位置。已在下跌中优先记晚，其他情况找之后 '+n+' 日内首个顶部。— 表示未匹配。回撤单独从信号收盘向后计算，* 表示观察不足。';
+ }else if(t<5){
+  const all=(t===4?cycles:waves).flat();
+  list=all.filter(r=>(S.index===-1||r.c===S.index)&&(t!==3||['全程无信号','当日','迟报'].includes(r.windows[n].status))&&(S.stat==='全部'||r.windows[n].status===S.stat)&&(!S.search||[r.p,r.q].some(i=>day(i).includes(S.search))));
+  list.sort((a,b)=>S.desc===2?a.dd-b.dd:S.desc?b.p-a.p:a.p-b.p);
+  heads=['指数 · 顶部日','低点日','跌幅','历时','判定','峰前最高分','最高分日','峰前首次达线','首次提前','顶日分','顶至谷首次达线'];
+  for(const r of list){
+   const x=r.windows[n];
+   rows.push(['<b>'+names[r.c]+'　'+day(r.p)+'</b>',day(r.q)+(r.r==null?'*':''),loss(r.dd),r.q-r.p,'<b class="'+x.status+'">'+x.status+'</b>',num(score[x.best]),day(x.best),day(x.first),signed(x.first==null?null:r.p-x.first),num(score[r.p]),day(r.late)])
+  }
+  note=(t===4?'收复此前峰值后再起算。':'自低点反弹 10% 后另起一段。')+'向前看 '+n+' 个交易日，不含见顶当天。全程无信号表示从回看期开始到谷底都低于 55 分。星号表示截至末日未确认结束。'+(t===3?'本表仅显示没有提前预警的跌段。':'');
+ }else{
+  heads=['指数','交易日','同组达线轮次','至少跌 10%','全部起点基线','全部完整轮次','至少跌 10%'];
+  for(const [c,name] of names.entries())for(const h of [21,63,126,252]){
+   const [a,b,k]=summary.slice(c*12+[21,63,126,252].indexOf(h)*3,c*12+[21,63,126,252].indexOf(h)*3+3);
+   const rate=x=>x['回撤至少10的次数']+' / '+x.样本数;
+   rows.push([name,h,rate(a),'<b>'+pct(a.占比百分数)+'</b>',pct(k.占比百分数),rate(b),pct(b.占比百分数)]);
+  }
+  note='固定同一批有完整 252 日数据的 '+summary[0].样本数+' 轮和同一时段全部 '+summary[2].样本数.toLocaleString()+' 个起始日。最右侧改按每个期限各自可观察的轮次。各期限自首次达线收盘起算，比较最大回撤达 10% 的频数。观察窗口有重叠，不能解释为独立预测的成功概率。';
+ }
+ $('note').textContent=note;$('title').textContent=t===5?'观察期越长，普通日期也越容易碰到 10% 回撤':opts[t]+'　·　'+rows.length+' 条';
+ area.innerHTML=table(heads,rows,t<5)+(rows.length?'':'<p>没有符合筛选条件的记录。</p>');area.scrollTop=0;
+ function open(tr){
+  const active=tr.classList.contains('active');
+  area.querySelector('.detail')?.remove();const old=area.querySelector('tr.active');if(old){old.classList.remove('active');old.setAttribute('aria-expanded','false')}
+  if(active)return;
+  tr.classList.add('active');tr.setAttribute('aria-expanded','true');
+  tr.insertAdjacentHTML('afterend','<tr class="detail"><td colspan="'+heads.length+'"><div class="content">'+detail(list[+tr.dataset.it])+'</div></td></tr>');
+  const y=tr.getBoundingClientRect().top-area.getBoundingClientRect().top;
+  if(y>area.clientHeight*.28)area.scrollTop+=y-50;
+ }
+ for(const row of area.querySelectorAll('[data-it]')){
+  row.onclick=()=>open(row);row.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open(row)}};
+ }
+}
+counts();controls();render();
+};
+</script></body></html>
