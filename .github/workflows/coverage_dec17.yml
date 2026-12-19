@@ -1,4 +1,4 @@
-name: MASTER TOP bridge QA (no deployment)
+name: MASTER TOP final bridge checks
 on:
   push:
     branches: ['diagnostics/master-top-coverage-20261217']
@@ -20,7 +20,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: pip install pandas numpy requests pyarrow cryptography duckdb
+      - run: pip install pandas numpy requests pyarrow cryptography duckdb pytest
+      - run: python -m pytest -q tests/test_master_top_v218.py tests/test_master_top_104545.py tests/test_master_top_daily.py tests/test_master_top_bridge.py
       - name: Read verified public seed cache
         id: seed
         uses: actions/cache/restore@v4
@@ -30,7 +31,7 @@ jobs:
       - name: Reconstruct verified public seed on a cold cache
         if: steps.seed.outputs.cache-hit != 'true'
         run: python -u master_top_warmup.py
-      - name: Test split and exit treatment plus seam sensitivity
+      - name: Check reconciliation and holdout agreement
         env:
           MARKETPARQUET_API_KEY: ${{ secrets.MARKETPARQUET_API_KEY }}
         run: python -u reconcile_coverage.py

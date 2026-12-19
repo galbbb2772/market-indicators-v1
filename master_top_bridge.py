@@ -85,6 +85,18 @@ def extend(old, live, *, native=False):
         use |= ((hits>=10) & (hits*2>s["size"]) & (s.err<=.10)
                 & ((front/s["median"]-1).abs()<=.005)
                 & ((back/s["median"]-1).abs()<=.005))
+        # For noisy closes, accept only when all three disjoint time blocks
+        # independently confirm the same scale within 50 bp. Retain >=10
+        # actual 50 bp anchors and require anchors throughout the overlap.
+        block = (3*g.cumcount() // ov.symbol.map(s["size"])).astype(int)
+        by = [ov.symbol,block]
+        centers = ov.ratio.groupby(by).median().unstack().reindex(columns=[0,1,2])
+        confirmed = inlier.groupby(by).sum().unstack().reindex(columns=[0,1,2])
+        aligned = centers.div(s["median"],axis=0).sub(1).abs().le(.005).all(axis=1)
+        noisy = ((hits>=10) & (s.err<=.10) & (s["size"]>=30)
+                 & aligned & (confirmed>=2).all(axis=1))
+        extra = noisy & ~use
+        use |= noisy
         # Never cross a long inactive interval into a potentially reused code.
         old_end = prefix.groupby("symbol").date.max()
         live_begin = live.groupby("symbol").date.min()
@@ -113,8 +125,7 @@ def extend(old, live, *, native=False):
                  added_rows=len(pre),verified_aliases=int(valid.index.isin(list(names.values())).sum()),
                  robust_only=int((use&~strict).sum()))
     if not native:
-        sun = live.loc[live.date==end,"symbol"]
-        current = pd.Index(sun)
+        current = pd.Index(live.loc[live.date==end,"symbol"])
         common = s["size"].reindex(current,fill_value=0)
         full = out.groupby("symbol").size().reindex(current)>=253
         direct = live.groupby("symbol").size().reindex(current)>=253
@@ -123,10 +134,11 @@ def extend(old, live, *, native=False):
         audit["today"] = dict(
             native=int(direct.sum()),restored=int((full&~direct).sum()),
             aliases=int((full&~direct&current.isin(list(names.values()))).sum()),
+            block_verified=int((full&~direct&current.isin(s.index[extra])).sum()),
             no_match=int((needed & common.eq(0)).sum()),
             short_overlap=int((needed & common.between(1,9)).sum()),
             quality=int((needed & common.ge(10) & ~known).sum()),
-            short_history=int((needed & known).sum()))
+            short_history=int((needed & common.ge(10) & known).sum()))
     return out, audit
 
 

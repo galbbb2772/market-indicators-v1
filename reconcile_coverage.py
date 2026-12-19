@@ -29,6 +29,24 @@ row=bridge.summarize(b,ref)
 emit("model",row)
 membership=bridge.membership(stock,b,dict(ref,weighted_score=row['score'],input_audit=audit))
 emit('membership',membership)
+# Hold back all observed middle dates to check that the price scales travel.
+old=bridge.adjust_old(d.clean(d.legacy.load_seed()),json.loads(bridge.PATCH.read_text()))
+names=bridge.aliases(old,native)
+old['symbol']=old.symbol.replace(names)
+ov=old[old.date>=native.date.min()].merge(native,on=['symbol','date'],suffixes=('_a','_b'))
+ov['scale']=ov.close_b/ov.close_a
+dates=sorted(ov.date.unique())
+mid=dates[len(dates)//3:2*len(dates)//3]
+middle=ov.date.isin(mid)
+hold_old=old[~old.date.isin(mid)]
+test,_=bridge.extend(hold_old,native)
+pre_ids=test.loc[test.date<native.date.min(),'symbol'].unique()
+q=ov[ov.symbol.isin(pre_ids)]
+cal=q.loc[~q.date.isin(mid)].groupby('symbol').scale.median()
+test=q.loc[q.date.isin(mid)].groupby('symbol').scale.median()
+err=(test/cal-1).abs().dropna()
+emit("holdout",dict(verified=len(err),under50bp=int((err<=.005).sum()),under100bp=int((err<=.01).sum()),p95=float(err.quantile(.95))))
+del ov,old,q,test,hold_old
 for mult in [.995,1.005]:
     trial=stock.copy()
     trial.loc[trial.date<live.date.min(),'close']*=mult
@@ -48,5 +66,6 @@ with tempfile.TemporaryDirectory() as td:
     bridge.record_observation(copy,out,original['feed_status'])
     assert copy.read_bytes()==after
     assert json.loads(after)['input_revisions'][0]['original']==ref
-    assert path.read_bytes()==Path('docs/data/master_top_104545.json').read_bytes()
+    assert json.loads(path.read_bytes())==original
+    assert json.loads(after)["latest"]["weighted_score"]==row["score"]
 emit('checks','ok')
