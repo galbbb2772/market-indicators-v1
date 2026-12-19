@@ -5,18 +5,60 @@
   "prospective_evidence_start": "2026-10-17",
   "episode_lock_sessions": 126,
   "latest": {
-    "asof": "2026-10-09",
-    "supplemental_route": 99.33,
-    "route_triggered": true,
+    "version": "MASTER-TOP-V2.1.8-FROZEN",
+    "freeze_date": "2026-10-17",
+    "asof": "2026-12-17",
+    "price_symbol": "^GSPC",
+    "price_close": 7196.6001,
+    "price_60m_high": 7818.9302,
+    "top_ratio": 0.920407,
+    "top_proximity": 0.0,
+    "dgs2": 4.81,
+    "dgs2_1m": 4.8,
+    "dgs2_6m": 4.2,
+    "delta_1m_bp": 1.0,
+    "delta_6m_bp": 61.0,
+    "r1": 5.0,
+    "r6": 85.0,
+    "policy": 20.6155,
+    "new_highs": 43,
+    "new_lows": 80,
+    "hl_balance": -0.300813,
+    "hl_persistence": 75.6058,
+    "eligible_95": false,
+    "hl_gate_75": true,
+    "supplemental_route": 0.0,
+    "route_triggered": false,
     "route_threshold": 55.0,
-    "policy": 100.0,
-    "hl_persistence": 100.0,
-    "top_ratio": 0.99933,
-    "top_proximity": 0.9866,
-    "price_symbol": "SPY proxy seed",
-    "breadth_source": "MarketParquet reconstructed all-US proxy seed through 2026-10-09",
-    "rate_source": "US 2Y Treasury historical audit",
-    "research_status": "seed snapshot only; production workflow replaces this with ^GSPC + FRED DGS2 + MarketParquet stock_daily"
+    "combined_trigger": null,
+    "baseline_trigger": null,
+    "breadth_source": "MarketParquet stock_daily reconstructed 52-week H/L; 252 prior sessions; 20-session persistence + verified US_DAILY prefix (partial symbol coverage)",
+    "rate_source": "FRED DGS2 public CSV; latest observation 2026-12-17",
+    "price_source": "Yahoo Finance ^GSPC daily close",
+    "research_status": "frozen formula, observed daily with mixed-source warmup, not certified full-universe PIT",
+    "input_audit": {
+      "api_first": "2025-12-19",
+      "api_last": "2026-12-17",
+      "api_sessions": 250,
+      "prior_native_restored": false,
+      "native_sessions": 250,
+      "mode": "cross_source_warmup",
+      "legacy_prefix": {
+        "overlap_sessions": 69,
+        "matched_symbols": 6395,
+        "accepted_symbols": 3064,
+        "rejected_symbols": 3331,
+        "added_sessions": 98,
+        "added_symbols": 3014,
+        "added_rows": 281353
+      },
+      "seed_sha256": "15fca4c5911355f6348377108787b0eb12e1c92d6ef5689b3bed53d6213fe4f0",
+      "sessions": 348,
+      "eligible_stocks": 2794,
+      "total_stocks": 6621,
+      "coverage": 0.421991,
+      "valid_hl_days": 20
+    }
   },
   "events": [
     {
@@ -28,12 +70,65 @@
     }
   ],
   "retrospective_audit": [
-    {"start_date": "1999-11-29", "route": 76.90, "mdd_12m_pct": -13.43, "class": "CORRECTION", "note": "early supplemental warning; 2000 bubble remains primarily an old-engine event"},
-    {"start_date": "2018-10-05", "route": 66.06, "mdd_12m_pct": -18.52, "class": "SEVERE_NEAR_MISS", "note": "post-top confirmation, not a pre-top hit"},
-    {"start_date": "2021-12-15", "route": 69.42, "mdd_12m_pct": -25.43, "class": "MAJOR_BEAR", "note": "~12 trading sessions before 2022-01-03 top"}
+    {
+      "start_date": "1999-11-29",
+      "route": 76.9,
+      "mdd_12m_pct": -13.43,
+      "class": "CORRECTION",
+      "note": "early supplemental warning; 2000 bubble remains primarily an old-engine event"
+    },
+    {
+      "start_date": "2018-10-05",
+      "route": 66.06,
+      "mdd_12m_pct": -18.52,
+      "class": "SEVERE_NEAR_MISS",
+      "note": "post-top confirmation, not a pre-top hit"
+    },
+    {
+      "start_date": "2021-12-15",
+      "route": 69.42,
+      "mdd_12m_pct": -25.43,
+      "class": "MAJOR_BEAR",
+      "note": "~12 trading sessions before 2022-01-03 top"
+    }
   ],
   "history": [
-    {"asof": "2026-09-10", "route": 60.88, "policy": 100.0, "hl_persistence": 76.49, "top_ratio": 0.9742, "triggered": true},
-    {"asof": "2026-10-09", "route": 99.33, "policy": 100.0, "hl_persistence": 100.0, "top_ratio": 0.99933, "triggered": true}
-  ]
+    {
+      "asof": "2026-09-10",
+      "route": 60.88,
+      "policy": 100.0,
+      "hl_persistence": 76.49,
+      "top_ratio": 0.9742,
+      "triggered": true
+    },
+    {
+      "asof": "2026-10-09",
+      "route": 99.33,
+      "policy": 100.0,
+      "hl_persistence": 100.0,
+      "top_ratio": 0.99933,
+      "triggered": true
+    },
+    {
+      "recorded_at_utc": "2026-12-19T11:03:18.375405+00:00",
+      "record_type": "first_observed_delayed_cross_source_warmup",
+      "asof": "2026-12-17",
+      "route": 0.0,
+      "policy": 20.6155,
+      "hl_persistence": 75.6058,
+      "top_ratio": 0.920407,
+      "triggered": false,
+      "source_mode": "cross_source_warmup",
+      "eligible_stocks": 2794,
+      "total_stocks": 6621,
+      "lag_sessions_at_recording": 1
+    }
+  ],
+  "generated_at_utc": "2026-12-19T11:03:18.375417+00:00",
+  "feed_status": {
+    "index_session": "2026-12-18",
+    "breadth_session": "2026-12-17",
+    "lag_sessions": 1,
+    "status": "waiting_for_stock_daily"
+  }
 }
