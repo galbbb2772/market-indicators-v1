@@ -84,6 +84,8 @@ def get_month(mo,folder=None):
     assert not a.empty
     digest=hashlib.sha256(a.to_csv(index=False,float_format="%.8f",lineterminator="\n").encode()).hexdigest()
     print("OBS",mo,len(a),digest,flush=True)
+    if mo>="2025-01" and mo<="2025-07":
+        assert digest==json.loads(Path("history_extra.json").read_text())["months"][mo]
     if folder:
         with duckdb.connect() as db:
             db.register('bars',a)
@@ -114,10 +116,17 @@ def live():
     # remain untouched, and overlap calibration uses only Dec 19 to Mar 31.
     extra=d.clean(pd.concat([get_month(str(mo)) for mo in pd.period_range("2025-01","2025-07",freq="M")],ignore_index=True))
     patchpath=Path("history_extra.json")
-    if patchpath.exists():
-        extra=bridge.adjust_old(extra,json.loads(patchpath.read_text()))
-    combo,audit=bridge.extend(pd.concat([extra,old],ignore_index=True),native)
+    extended=bridge.adjust_old(pd.concat([extra,d.clean(w.load_seed())],ignore_index=True),json.loads(patchpath.read_text()))
+    assert np.allclose(extended.close.iloc[-len(old):].values,old.close.values,rtol=1e-10,atol=1e-10)
+    combo,audit=bridge.extend(extended,native)
     print("EXTENDED",audit)
     emit("extended",counts(m.reconstruct_hilo(combo)).loc["2026-01":])
+def rates():
+    from fred_api_bridge import fetch_fred_api
+    q=fetch_fred_api(["DGS2"],observation_start="1999-01-01",timeout=55)
+    if "DGS2" not in q:raise ValueError("Official rate archive unavailable")
+    y=q["DGS2"].loc[:"2026-12-18"].rename("rate").to_frame()
+    y.index.name="date"
+    for yr,df in y.groupby(y.index.year):emit("rate"+str(yr),df)
 if __name__=="__main__":
-    {"wiki":wiki,"early":early,"live":live,"indicators":indicators}[sys.argv[1]]()
+    {"wiki":wiki,"rates":rates,"early":early,"live":live,"indicators":indicators}[sys.argv[1]]()

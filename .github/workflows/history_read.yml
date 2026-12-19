@@ -12,7 +12,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        source: [early, wiki, indicators]
+        source: [rates, live]
     env:
       MASTER_TOP_WARMUP_PATH: .warmup/seed.csv.gz
     steps:
@@ -33,7 +33,9 @@ jobs:
           key: master-top-public-source-${{ hashFiles('master_top_warmup_manifest.json') }}
       - if: matrix.source == 'live' && steps.seed.outputs.cache-hit != 'true'
         run: python -u master_top_warmup.py
-      - if: matrix.source != 'live'
+      - if: matrix.source == 'rates'
+        env:
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
         run: python -u history_inputs.py ${{ matrix.source }}
       - if: matrix.source == 'live'
         env:
