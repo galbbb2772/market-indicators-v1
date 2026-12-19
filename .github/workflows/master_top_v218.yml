@@ -7,6 +7,9 @@ on:
     paths:
       - 'master_top_v218.py'
       - 'master_top_daily.py'
+      - 'master_top_bridge.py'
+      - 'master_top_seed_adjustments.json'
+      - 'tests/test_master_top_bridge.py'
       - 'master_top_104545.py'
       - 'tests/test_master_top_104545.py'
       - 'docs/data/master_top_104545_research.json'
@@ -83,7 +86,7 @@ jobs:
       - name: Install dependencies
         run: pip install pandas numpy requests pyarrow pytest cryptography duckdb
       - name: Verify 10/45/45, legacy scoring and feed alignment
-        run: python -m pytest -q tests/test_master_top_v218.py tests/test_master_top_daily.py tests/test_master_top_104545.py
+        run: python -m pytest -q tests/test_master_top_v218.py tests/test_master_top_daily.py tests/test_master_top_bridge.py tests/test_master_top_104545.py
       - name: Restore the authenticated native prefix from this repository
         env:
           GH_TOKEN: ${{ github.token }}
@@ -109,7 +112,7 @@ jobs:
       - name: Restore the public seed on a cold start
         if: steps.seed.outputs.cache-hit != 'true'
         run: |
-          if [[ ! -s "$RUNNER_TEMP/native/previous.enc" ]] || ! jq -e '(.latest.input_audit.native_sessions // 0) >= 272' docs/data/master_top_v218.json >/dev/null; then
+          if [[ ! -s "$RUNNER_TEMP/native/previous.enc" ]] || ! jq -e '(.latest.input_audit.native_sessions // 0) >= 320' docs/data/master_top_104545.json >/dev/null; then
             python -u master_top_warmup.py
           fi
       - name: Score 10/45/45 and keep the frozen PB series separate
@@ -164,6 +167,12 @@ jobs:
             and .weights == {"policy":0.1,"hl":0.45,"top":0.45}
             and .latest.asof == .feed_status.breadth_session
             and .latest.asof == .history[-1].asof and .latest.input_audit
+            and .latest.input_audit.bridge_version == "verified-split-bridge-v2"
+            and .latest.weighted_score == .history[-1].weighted_score
+            and .latest.input_audit.eligible_stocks == .latest.breadth_20d[-1].eligible
+            and .latest.input_audit.total_stocks == .latest.breadth_20d[-1].issues
+            and .latest.breadth_20d[-1].date == .latest.asof
+            and (.latest.breadth_20d | length) == 20
             and (.latest.weighted_score | type == "number")' docs/data/master_top_104545.json
           grep -q 'master_top_104545.json' docs/master-top-v218.html
       - uses: actions/configure-pages@v5

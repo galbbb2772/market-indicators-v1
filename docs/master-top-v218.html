@@ -33,6 +33,10 @@ details{margin-top:15px;color:var(--muted);font-size:13px;overflow-wrap:anywhere
 footer{margin-top:20px}footer div{display:flex;gap:16px}
 [hidden]{display:none!important}
 @media(max-width:730px){main{padding:16px 13px 30px}header{margin-bottom:14px}h1{font-size:21px}.grid{grid-template-columns:1fr;gap:12px}section{padding:17px 16px;border-radius:13px}.block{margin-top:12px}#mainScore{font-size:62px;margin:6px 0}.meter{margin-top:17px}.fac{grid-template-columns:1fr 54px 66px;gap:3px 6px;margin-top:13px}.fac strong{font-size:16px}.fac small{margin-left:4px;font-size:12px}.logo{font-size:13px;gap:7px}.logo small{font-size:12px;padding-left:8px}#status{font-size:13px}#timeline{height:180px}.bar{margin-top:4px}.legend{gap:10px}footer{align-items:flex-start}}
+.scope{margin:14px 0 6px;height:8px;border-radius:8px;background:var(--edge);overflow:hidden}.scope span{display:block;height:100%;background:var(--teal);border-radius:8px}
+#revision{margin-top:12px;padding:11px 13px;background:#152c39;border-radius:8px;color:#a3e6df;line-height:1.6;font-size:13px}
+#coverageBlock .note{line-height:1.75}#coverageBlock details+details{border-top:1px solid var(--edge);padding-top:12px}
+#coverageBlock .tablewrap{max-height:270px}#coverageBlock{scroll-margin-top:15px}
 </style>
 </head>
 <body>
@@ -56,6 +60,22 @@ footer{margin-top:20px}footer div{display:flex;gap:16px}
 <p class="note" id="topNote"></p>
 </section>
 </div>
+<section class="block" id="coverageBlock">
+<div class="row"><h2>数据覆盖</h2><span class="muted" id="coverageKind"></span></div>
+<div id="coverage" class="stats muted"></div>
+<div class="scope" aria-hidden="true"><span id="scopeBar"></span></div>
+<p class="note" id="quality"></p>
+<p id="revision" hidden></p>
+<details id="membershipBox" hidden><summary>退市股和当日股票范围</summary><p id="membershipNote"></p><p id="absentNote"></p>
+<p>按每个交易日实际有收盘价的代码统计，不把当前名单倒推到过去。没有报价的日期不补值。退市标记来自行情源，标记本身不代表该日已经停止交易。</p></details>
+<details id="breadthBox" hidden><summary>查看近 20 个交易日的广度和覆盖率</summary>
+<div class="tablewrap"><table><thead><tr><th>交易日</th><th>纳入 / 有行情</th><th>覆盖率</th><th>新高</th><th>新低</th></tr></thead><tbody id="breadthRows"></tbody></table></div></details>
+<details><summary>查看公式和数据来源</summary>
+<p>总分 = 政策冲击 × 10% + 市场广度 × 45% + 顶部接近度 × 45%。三项均为 0–100 分，先加权再四舍五入。任一分项缺失时不产生新分数。</p>
+<p>政策冲击使用美国两年期国债收益率的 1 个月、6 个月变动。市场广度按个股之前 252 个交易日的新高新低计算，观察近 20 个交易日的持续性。顶部接近度按标普 500 与近 1,260 个交易日最高收盘价的比值计算，95% 至 100% 线性对应 0 至 100 分。指数低于 95% 时，仅顶部接近度为零。</p>
+<p id="sources"></p><p id="stamp"></p>
+</details>
+</section>
 <section class="block">
 <div class="row"><h2>评分走势</h2><div class="legend"><span><i style="background:var(--blue)"></i>历史回放</span><span><i style="background:var(--teal)"></i>每日记录</span><span><i style="background:var(--gold)"></i>参考线 55</span></div></div>
 <svg id="timeline" role="slider" aria-label="逐日查看评分，可使用方向键" tabindex="0" aria-valuemin="0"></svg>
@@ -67,16 +87,7 @@ footer{margin-top:20px}footer div{display:flex;gap:16px}
 <div class="tablewrap"><table><thead><tr><th>美股交易日</th><th>总分</th><th>政策冲击</th><th>市场广度</th><th>顶部接近度</th><th>记录来源</th></tr></thead><tbody id="rows"></tbody></table></div>
 <p class="note" id="histNote"></p>
 </section>
-<section class="block">
-<div class="row"><h2>数据覆盖</h2><span class="muted" id="coverageKind"></span></div>
-<div id="coverage" class="stats muted"></div>
-<p class="note" id="quality"></p>
-<details><summary>查看公式和数据来源</summary>
-<p>总分 = 政策冲击 × 10% + 市场广度 × 45% + 顶部接近度 × 45%。三项均为 0–100 分，先加权再四舍五入。任一分项缺失时不产生新分数。</p>
-<p>政策冲击使用美国两年期国债收益率的 1 个月、6 个月变动。市场广度按个股之前 252 个交易日的新高新低计算，观察近 20 个交易日的持续性。顶部接近度按标普 500 与近 1,260 个交易日最高收盘价的比值计算，95% 至 100% 线性对应 0 至 100 分。指数低于 95% 时，仅顶部接近度为零。</p>
-<p id="sources"></p><p id="stamp"></p>
-</details>
-</section>
+
 </div>
 <footer><span>MASTER TOP · 10 / 45 / 45</span><div><a href="./data/master_top_104545.json">评分数据</a><a href="https://github.com/galbbb2772/market-indicators-v1/actions/workflows/master_top_v218.yml">更新日志</a></div></footer>
 </main>
@@ -99,7 +110,7 @@ function render(){
   put('date','评分日期  '+x.asof+' · 美股收盘');
   $('status').className=lag||stale?'wait':'';
   const state=lag?'待更新 · '+s.index_session+' 股票日线尚未到齐，当前显示 '+x.asof+' 的评分。':stale?'记录已超过四天，请查看更新日志。':'股票与指数日期已对齐 · '+x.asof;
-  put('status',state+(u.mode==='cross_source_warmup'?'  跨源预热覆盖率 '+fmt(u.coverage*100)+'%。':''));
+  put('status',state+(u.mode==='cross_source_warmup'?'  广度覆盖率 '+fmt(u.coverage*100)+'%。':''));
   put('mainScore',fmt(x.weighted_score));const sm=document.createElement('small');sm.textContent='/ 100';$('mainScore').append(sm);
   $('fill').style.width=x.weighted_score+'%';
   const ref=ledger.reference_threshold;
@@ -112,18 +123,38 @@ function render(){
     $('factors').append(el);
   }
   put('topNote','标普 500 收盘为近 60 个月高点的 '+fmt(x.top_ratio*100)+'%。'+(x.top_ratio<=.95?'顶部项为 0，另外两项照常计分。':''));
-  put('coverageKind',u.mode==='cross_source_warmup'?'跨源预热 · 部分覆盖':'原生行情');
+  put('coverageKind',u.mode==='cross_source_warmup'?'已校验历史衔接 · 部分覆盖':'原生行情');
   $('coverage').innerHTML='';for(const [label,v] of [
     ['有效股票',u.eligible_stocks+' / '+u.total_stocks],['覆盖率',fmt(u.coverage*100)+'%'],
-    ['宽度有效天数',u.valid_hl_days+' / 20'],['新高',x.new_highs],['新低',x.new_lows]
+    ['广度有效天数',u.valid_hl_days+' / 20'],['新高',x.new_highs],['新低',x.new_lows]
   ]){const e=document.createElement('span');e.textContent=label+'  ';const b=document.createElement('b');b.textContent=v;e.append(b);$('coverage').append(e)}
-  put('quality',u.mode==='cross_source_warmup'?'部分股票缺少足够的历史数据。当前广度只统计已具备 252 个历史观测的股票。':'按交易日统计符合历史长度要求的股票。');
+  $('scopeBar').style.width=Math.min(100,100*u.coverage)+'%';
+  const tally=u.legacy_prefix?.today, m=u.membership;
+  put('quality',tally?'当天未纳入 '+(u.total_stocks-u.eligible_stocks)+' 个代码。其中 '+tally.no_match+' 个没有共同报价日，'+tally.short_overlap+' 个共同报价日不足 10 天，'+tally.quality+' 个价格或连续性校验未通过，'+tally.short_history+' 个收盘记录不足 253 条。':'按当日有收盘价且具备此前 252 条有效历史记录的股票计算。');
+  const revision=ledger.input_revisions?.find(r=>r.original.asof===x.asof);
+  $('revision').hidden=!revision;
+  if(revision){
+    const prev=revision.original,delta=x.weighted_score-prev.weighted_score;
+    put('revision','同日衔接修订　覆盖率 '+fmt(prev.input_audit.coverage*100)+'% → '+fmt(u.coverage*100)+'%　总分 '+fmt(prev.weighted_score)+' → '+fmt(x.weighted_score)+'（'+(delta>=0?'+':'')+fmt(delta)+'）。首次记录保存在评分数据中。');
+  }
+  $('membershipBox').hidden=!m;
+  if(m){
+    const t=m.marked, a=m.absent_at_end;
+    put('membershipNote','近 20 个交易日有 '+t.codes+' 个代码带退市标记，其中 '+t.eligible_codes+' 个达到历史长度要求，贡献新高 '+t.highs+' 次、新低 '+t.lows+' 次。当天纳入 '+t.eligible_today+' 个。'+(Number.isFinite(t.score_without)?'若删除全部带标记的代码，总分为 '+fmt(t.score_without)+'，相差 '+fmt(Math.abs(t.effect))+' 分。':''));
+    put('absentNote','这段时间里有 '+a.codes+' 个代码在最后一天没有行情，原因可能包括停牌、退市或数据缺失。'+(Number.isFinite(a.score_without)?'若只使用最后一天的名单，重算总分为 '+fmt(a.score_without)+'。':''));
+  }
+  $('breadthBox').hidden=!x.breadth_20d?.length;
+  const body=$('breadthRows');body.replaceChildren();
+  for(const day of [...(x.breadth_20d||[])].reverse()){
+    const tr=body.insertRow();
+    for(const v of [day.date,day.eligible+' / '+day.issues,fmt(day.eligible*100/day.issues)+'%',day.new_highs,day.new_lows])tr.insertCell().textContent=v;
+  }
   put('sources',[x.rate_source,x.price_source,x.breadth_source].join(' · '));
-  put('stamp','首次记录时间（北京） '+new Date(x.recorded_at_utc).toLocaleString('zh-CN',{timeZone:'Asia/Shanghai',hour12:false}));
+  put('stamp','本次记录时间（北京） '+new Date(x.recorded_at_utc).toLocaleString('zh-CN',{timeZone:'Asia/Shanghai',hour12:false}));
   const recorded=new Set(ledger.history.map(r=>r.asof));
   series=[...archive.replay.filter(r=>!recorded.has(r.asof)).map(r=>({...r,kind:'历史回放'})),...ledger.history.map(r=>({...r,kind:'每日记录'}))].sort((a,b)=>a.asof.localeCompare(b.asof)).slice(-90);
   selected=series.length-1;
-  put('seriesNote',series.some(r=>r.kind==='历史回放')?'蓝线为归档分项按原权重回算的历史分数，绿色为每日首次记录。缺失交易日不填值。点击或滑动查看分项。':'绿线为每日首次记录。点击或滑动查看分项。');
+  put('seriesNote',series.some(r=>r.kind==='历史回放')?'蓝线为归档分项按原权重回算的历史分数，绿色为每日记录。缺失交易日不填值。点击或滑动查看分项。':'绿线为每日记录。点击或滑动查看分项。');
   $('body').hidden=false;
   draw();table();
 }
@@ -132,12 +163,12 @@ function table(){
   const items=showHistory?[...archive.anchors,...archive.replay]:ledger.history;
   const rows=$('rows');rows.replaceChildren();
   for(const r of [...items].reverse()){
-    const source=showHistory?(archive.anchors.includes(r)?'原研究记录':'跨源回算'):(r.lag_sessions_at_recording?'延迟记录':r.mode==='cross_source_warmup'?'跨源预热':'当日记录');
+    const source=showHistory?(archive.anchors.includes(r)?'原研究记录':'跨源回算'):(r.record_type==='recalculated_inputs'?'衔接修订':r.lag_sessions_at_recording?'延迟记录':r.mode==='cross_source_warmup'?'跨源预热':'当日记录');
     const tr=rows.insertRow();
     for(const value of [r.asof,fmt(r.weighted_score),fmt(r.factors.policy),fmt(r.factors.hl),fmt(r.factors.top),source]) tr.insertCell().textContent=value;
   }
   rows.parentElement.parentElement.scrollTop=0;
-  put('histNote',showHistory?'原研究记录保留 9 月 10 日与 10 月 9 日两个对照点。其余为 2026 年 10 月 15 日至 12 月 15 日的跨源回算，单独保存。':'同一交易日只记第一次有效评分。历史回算单列，未补入每日记录。');
+  put('histNote',showHistory?'原研究记录保留 9 月 10 日与 10 月 9 日两个对照点。其余为 2026 年 10 月 15 日至 12 月 15 日的跨源回算，单独保存。':'每个交易日只显示一条记录。输入修订单独标注，原始记录保存在评分数据中。历史回放单列。');
 }
 function draw(){
   if(!series.length||$('body').hidden)return;

@@ -18,6 +18,7 @@ from cryptography.hazmat.primitives.kdf.hkdf import HKDF
 import master_top_v218 as model
 import master_top_104545 as weighted
 import master_top_warmup as legacy
+import master_top_bridge as bridge
 
 COLUMNS = ["date", "symbol", "close"]
 CONTEXT = b"market-indicators-v1/MASTER_TOP_V218/native-prefix/v1"
@@ -40,28 +41,7 @@ def clean(data):
 
 
 def prepend(old, live):
-    """Apply the research bridge's quality checks only to the missing prefix."""
-    start, end = live.date.min(), live.date.max()
-    prefix = old.loc[old.date < start]
-    if prefix.empty:
-        return live, {"added_sessions": 0, "added_symbols": 0}
-    ov = old.loc[(old.date >= start) & (old.date < end)].merge(
-        live, on=["date", "symbol"], suffixes=("_old", "_live"), validate="one_to_one"
-    )
-    ov["ratio"] = ov.close_live / ov.close_old
-    stats = ov.groupby("symbol").ratio.agg(["size", "median", "min", "max"])
-    valid = stats.loc[(stats["size"] >= 10) &
-                      (stats["min"] / stats["median"] >= 0.995) &
-                      (stats["max"] / stats["median"] <= 1.005)]
-    pre = prefix.join(valid[["median"]], on="symbol", how="inner")
-    if pre.empty:
-        raise ValueError("No validated price overlap for the missing prefix")
-    pre["close"] = pre.close * pre["median"]
-    audit = {"overlap_sessions": int(ov.date.nunique()), "matched_symbols": len(stats),
-             "accepted_symbols": len(valid), "rejected_symbols": len(stats) - len(valid),
-             "added_sessions": int(pre.date.nunique()), "added_symbols": int(pre.symbol.nunique()),
-             "added_rows": len(pre)}
-    return pd.concat([pre[COLUMNS], live], ignore_index=True), audit
+    return bridge.extend(old, live)
 
 
 def cipher(secret, salt):
@@ -87,20 +67,32 @@ def unseal(blob, secret):
                              dtype={"symbol": "string"}, converters={"close": float}))
 
 
-def prepare(live, saved=None, load_seed=legacy.load_seed):
+def prepare(live, saved=None, load_seed=None):
     live = clean(live)
     native = live
-    audit = {"api_first": str(live.date.min().date()), "api_last": str(live.date.max().date()),
+    audit = {"bridge_version":bridge.VERSION,"api_first": str(live.date.min().date()), "api_last": str(live.date.max().date()),
              "api_sessions": int(live.date.nunique()), "prior_native_restored": saved is not None}
     if saved is not None and live.date.nunique() < FULL_WINDOW:
-        native, audit["native_prefix"] = prepend(saved, live)
+        native, audit["native_prefix"] = bridge.extend(saved, live, native=True)
     dates = pd.DatetimeIndex(native.date.unique()).sort_values()
     native = native[native.date.isin(dates[-NATIVE_DAYS:])]
     audit["native_sessions"] = int(native.date.nunique())
     data = native
     audit["mode"] = "marketparquet"
-    if audit["native_sessions"] < FULL_WINDOW:
-        data, audit["legacy_prefix"] = prepend(clean(load_seed()), native)
+    # Keep the verified prefix while a sparse native series can still need it.
+    # A synthetic/test loader supplies already comparable old data.
+    needs_old = audit["native_sessions"] < FULL_WINDOW
+    if (load_seed is None and not needs_old and len(dates)<NATIVE_DAYS and
+            native.date.min() < pd.Timestamp("2026-03-01")):
+        needs_old = (native.groupby("symbol").size()<FULL_WINDOW).any()
+    if needs_old:
+        if load_seed is None:
+            patch = json.loads(bridge.PATCH.read_text())
+            old = bridge.adjust_old(clean(legacy.load_seed()),patch)
+            audit["legacy_split_steps"] = len(patch["breaks"])
+        else:
+            old = clean(load_seed())
+        data, audit["legacy_prefix"] = prepend(old, native)
         audit["mode"] = "cross_source_warmup"
         audit["seed_sha256"] = legacy.MANIFEST["sha256"]
     audit["sessions"] = int(data.date.nunique())
@@ -153,11 +145,16 @@ def publish(stock, audit, baseline, out, aligned=None):
                  coverage=round(float(last.hilo_eligible / last.issues), 6),
                  valid_hl_days=int(breadth.hl_balance.tail(20).count()))
     if audit["mode"] == "cross_source_warmup":
-        snapshot.breadth_source += " + verified US_DAILY prefix (partial symbol coverage)"
+        snapshot.breadth_source += " + split-aligned US_DAILY prefix, verified overlap; observed trading-day universe"
         snapshot.research_status = "frozen formula, observed daily with mixed-source warmup, not certified full-universe PIT"
     # The old route may already have been observed before the new ledger began.
     observation = weighted.current_observation(snapshot, breadth, prices, audit, status)
-    weighted.record(out.with_name(weighted.FILENAME), observation, status)
+    audit["membership"] = bridge.membership(stock, breadth, observation)
+    observation["breadth_20d"] = [
+        {"date":str(day.date()),"issues":int(b.issues),"eligible":int(b.hilo_eligible),
+         "new_highs":int(b.new_highs),"new_lows":int(b.new_lows)}
+        for day,b in breadth.tail(20).iterrows()]
+    bridge.record_observation(out.with_name(weighted.FILENAME), observation, status)
     if any(h["asof"] == snapshot.asof and h.get("recorded_at_utc") for h in old["history"]):
         if old.get("feed_status") != status:
             old["feed_status"] = status
@@ -190,7 +187,10 @@ def main():
     state.mkdir(parents=True, exist_ok=True)
     previous = state / "previous.enc"
     saved = unseal(previous.read_bytes(), secret) if previous.exists() else None
-    live = model.fetch_marketparquet_stock_history(api_key)
+    try:
+        live = model.fetch_marketparquet_stock_history(api_key)
+    except Exception as error:
+        raise RuntimeError("Cannot retrieve stock sessions: "+type(error).__name__) from None
     today = pd.Timestamp(datetime.now(ZoneInfo("America/New_York")).date())
     live, prices, status = align_sessions(live, model.fetch_yahoo_close("^GSPC", years=6), today)
     stock, native, audit = prepare(live, saved)
