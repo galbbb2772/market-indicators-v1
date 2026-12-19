@@ -410,5 +410,32 @@
         "top": 0.0
       }
     }
+  ],
+  "bridge_replays": [
+    {
+      "asof": "2026-12-17",
+      "factors": {
+        "policy": 20.615528128088073,
+        "hl": 97.46794344808963,
+        "top": 0.0
+      },
+      "contributions": {
+        "policy": 2.061552812808807,
+        "hl": 43.86057455164033,
+        "top": 0.0
+      },
+      "weighted_score": 45.92212736444914,
+      "alert": false,
+      "eligible_stocks": 5072,
+      "total_stocks": 6621,
+      "new_highs": 77,
+      "new_lows": 225,
+      "record_type": "bridge_replay_not_forward",
+      "bridge_version": "verified-split-bridge-v2",
+      "source_commit": "a2cefed0e220522a87b9c20139f2b62cb11646d2",
+      "source_run": 50483124235,
+      "original_score": 36.084182186977685,
+      "original_eligible": 2794
+    }
   ]
 }
