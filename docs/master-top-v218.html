@@ -37,6 +37,15 @@ footer{margin-top:20px}footer div{display:flex;gap:16px}
 #revision{margin-top:12px;padding:11px 13px;background:#152c39;border-radius:8px;color:#a3e6df;line-height:1.6;font-size:13px}
 #coverageBlock .note{line-height:1.75}#coverageBlock details+details{border-top:1px solid var(--edge);padding-top:12px}
 #coverageBlock .tablewrap{max-height:270px}#coverageBlock{scroll-margin-top:15px}
+.ranges,.historyTools,#overlayValues{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.historyTools{margin-top:14px;gap:10px}
+.ranges button{padding:5px 9px}.ranges input{font:12px system-ui;color:var(--ink);background:var(--bg);border:1px solid var(--edge);border-radius:6px;padding:5px;max-width:128px}
+#lines button{font-weight:580;background:transparent;border-color:transparent;padding:4px 5px}
+#lines button::before{content:"";display:inline-block;width:15px;vertical-align:middle;margin-right:6px;border-top:3px solid}
+#lines button[data-i="5"]::before{border-top-style:dashed}#lines button[aria-pressed=false]{opacity:.55;text-decoration:line-through}#lines button:hover{border-color:var(--edge)}
+#overlay{display:block;touch-action:pan-y;cursor:crosshair;width:100%;height:clamp(300px,34vw,388px);margin-top:6px}
+#overlayValues{gap:4px 15px;font-size:13px;background:#0c1626;padding:11px 13px;border-radius:8px;min-height:62px}#overlayValues b{font-size:15px}#overlayValues small{flex-basis:100%;font-size:12px;color:#adbed4}
+#historyPanel details p{line-height:1.7}#historySummary{margin-top:14px;color:#c5d3e7}
+@media(max-width:600px){.ranges button{font-size:12px;padding:5px 7px}.ranges input{width:119px}#overlayValues{min-height:115px;gap:4px 10px}.ranges{gap:4px}#lines button{padding:3px}#overlay{height:304px}}
 </style>
 </head>
 <body>
@@ -60,6 +69,25 @@ footer{margin-top:20px}footer div{display:flex;gap:16px}
 <p class="note" id="topNote"></p>
 </section>
 </div>
+<section class="block" id="historyPanel">
+<div class="row"><h2>市场顶部评分与美股三大指数</h2><div id="periods" class="ranges">
+<button data-since="2000-01-03">全历史</button><button data-since="2019-01-01">2019 起</button><button data-since="2026-01-01">2026 年</button><button data-since="2026-08-03" aria-pressed="true">本轮回撤</button><button data-since="recent">近 63 日</button></div></div>
+<div class="row historyTools"><div id="lines" class="ranges">
+<button data-i="4" style="color:#ffb36a" aria-pressed="true">重算分数</button><button data-i="5" style="color:#c8cdd8" aria-pressed="false">旧档案</button>
+<button data-i="1" style="color:#77baff" aria-pressed="true">标普 500</button><button data-i="2" style="color:#52dfbe" aria-pressed="true">纳综</button><button data-i="3" style="color:#c1a1ff" aria-pressed="true">道指</button></div>
+<div class="ranges"><input aria-label="起始交易日" type="date" id="fromHistory"> – <input aria-label="截止交易日" type="date" id="toHistory"></div></div>
+<div id="historySummary" class="note">正在读取每日收盘价和评分…</div>
+<svg id="overlay" role="slider" aria-label="三大指数及每日评分，使用方向键按日移动" tabindex="0" aria-valuemin="0"></svg>
+<div id="overlayValues" aria-live="polite"></div>
+<p class="note" id="overlayHelp">左轴为分数，虚线为 55 分。右轴为各指数相对区间首个有效收盘价的变化。滑动或用方向键查看每日分数和指数点位。</p>
+<details><summary>查看本轮高点、历史口径和缺失日期</summary>
+<p>2026 年 10 月 5 日为 97.11 分。10 月 6 日标普和纳综收盘见顶，三因子均为满分。10 月 9 日为 99.15 分，已在高点之后。道指年内收盘高点在 8 月 5 日，当天为 47.96 分。</p>
+<p>原研究覆盖 2000-01-03 至 2026-10-23。旧档案仅显示原始主序列的 6,260 个有效分数，空值不补。修订版重算至 2026-12-18，共 6,782 日。后续日期取每日记录。回算数据包含事后修订，不能证明当时已实时发出预警。</p>
+<p>历史广度来自 WIKI（至 2018-03-27）、美股分钟数据汇总（至 2020-01-31）、修订日线包（至 2026-03-31），之后用加长历史衔接，2026-08-31 起按每日系统的原始窗口回放。早期样本含不同证券类型，不等于今天的普通股样本。2017-11-08 缺当日广度，按原规则使用窗口内其余 19 个有效观测。2024-11-13 补入 7,282 条核对过的收盘记录，仍可能不完整。</p>
+<p>9 月首次达到 55 分的日期因历史长度而变。原档案为 9 月 11 日，现行数据回放为 9 月 4 日，加长历史对照为 9 月 9 日。10 月 5 日、6 日、9 日三个版本均一致到小数点后两位。</p>
+<p>单日只用当日及以前的数值。原研究的后续 21、63、126、252 个交易日用于统计回撤，不参与打分。跨源历史及股票身份核对存在局限。</p>
+</details>
+</section>
 <section class="block" id="coverageBlock">
 <div class="row"><h2>数据覆盖</h2><span class="muted" id="coverageKind"></span></div>
 <div id="coverage" class="stats muted"></div>
@@ -77,13 +105,13 @@ footer{margin-top:20px}footer div{display:flex;gap:16px}
 </details>
 </section>
 <section class="block">
-<div class="row"><h2>评分走势</h2><div class="legend"><span><i style="background:var(--blue)"></i>历史回放</span><span><i style="background:var(--teal)"></i>每日记录</span><span><i style="background:var(--gold)"></i>参考线 55</span></div></div>
+<div class="row"><h2>原始记录与旧版回放</h2><div class="legend"><span><i style="background:var(--blue)"></i>历史回放</span><span><i style="background:var(--teal)"></i>每日记录</span><span><i style="background:var(--gold)"></i>参考线 55</span></div></div>
 <svg id="timeline" role="slider" aria-label="逐日查看评分，可使用方向键" tabindex="0" aria-valuemin="0"></svg>
 <div id="tip" aria-live="polite"></div>
 <p class="note" id="seriesNote"></p>
 </section>
 <section class="block">
-<div class="row"><h2>评分明细</h2><div><button id="daily" aria-pressed="true">每日记录</button> <button id="replay" aria-pressed="false">历史回放</button></div></div>
+<div class="row"><h2>评分明细</h2><div><button id="daily" aria-pressed="true">每日记录</button> <button id="replay" aria-pressed="false">原版回放</button></div></div>
 <div class="tablewrap"><table><thead><tr><th>美股交易日</th><th>总分</th><th>政策冲击</th><th>市场广度</th><th>顶部接近度</th><th>记录来源</th></tr></thead><tbody id="rows"></tbody></table></div>
 <p class="note" id="histNote"></p>
 </section>
@@ -91,6 +119,7 @@ footer{margin-top:20px}footer div{display:flex;gap:16px}
 </div>
 <footer><span>MASTER TOP · 10 / 45 / 45</span><div><a href="./data/master_top_104545.json">评分数据</a><a href="https://github.com/galbbb2772/market-indicators-v1/actions/workflows/master_top_v218.yml">更新日志</a></div></footer>
 </main>
+<script src="./master-top-history.js"></script>
 <script>
 'use strict';
 const $=id=>document.getElementById(id);
@@ -240,6 +269,7 @@ async function load(){
     archive=a?.version===d.version&&a.anchors?.every(validRow)&&a.replay?.every(validRow)?a:{anchors:[],replay:[]};
     $('replay').disabled=!archive.replay.length;if($('replay').disabled)showHistory=false;
     render();
+    if(window.refreshMasterTopChart)window.refreshMasterTopChart(get,d.latest.asof);
   }catch(e){$('body').hidden=true;$('status').className='error';put('status','暂时无法读取 10/45/45 评分，请稍后刷新或查看更新日志。');put('date','')}
   finally{$('refresh').disabled=false}
 }
