@@ -1,0 +1,36 @@
+name: MASTER TOP coverage reconciliation 2026-12-17
+on:
+  push:
+    branches: ['diagnostics/master-top-coverage-20261217']
+    paths: ['.github/workflows/coverage_dec17.yml', 'reconcile_coverage.py']
+
+permissions:
+  contents: read
+
+jobs:
+  reconcile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      MASTER_TOP_WARMUP_PATH: .warmup/seed.csv.gz
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pandas numpy requests pyarrow cryptography duckdb
+      - name: Read verified public seed cache
+        id: seed
+        uses: actions/cache/restore@v4
+        with:
+          path: .warmup
+          key: master-top-public-source-${{ hashFiles('master_top_warmup_manifest.json') }}
+      - name: Reconstruct verified public seed on a cold cache
+        if: steps.seed.outputs.cache-hit != 'true'
+        run: python -u master_top_warmup.py
+      - name: Reconcile published breadth and measure input sensitivity (aggregate only)
+        env:
+          MARKETPARQUET_API_KEY: ${{ secrets.MARKETPARQUET_API_KEY }}
+        run: python -u reconcile_coverage.py
