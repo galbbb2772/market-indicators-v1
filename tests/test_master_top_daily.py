@@ -114,3 +114,18 @@ class TestWarmup(unittest.TestCase):
             final = json.loads(out.read_text())
             assert final["feed_status"]["status"] == "aligned"
             assert len(final["history"]) == 2 and final["history"][0] == log["history"][0]
+
+    def test_official_dgs2_backup_preserves_units_and_rejects_proxies(self):
+        archive = {"schema":"FRED-CANONICAL-V1","series_transport":{"DGS2":"fred_api"},
+                   "series":{"DGS2":[["2026-06-17",4.2],["2026-11-17",4.8],["2026-12-17",4.81]]}}
+        with tempfile.TemporaryDirectory() as tmp, patch.object(model, "_fetch_dgs2_csv", side_effect=model.requests.HTTPError("403")):
+            path = Path(tmp) / "fred.json"
+            path.write_text(json.dumps(archive))
+            with patch.object(model, "DGS2_ARCHIVE", path):
+                rates = model.fetch_dgs2()
+                assert rates.tolist() == [4.2,4.8,4.81]
+                assert rates.attrs["source"] == "FRED DGS2 official API archive"
+                archive["series_transport"]["DGS2"] = "proxy"
+                path.write_text(json.dumps(archive))
+                with self.assertRaisesRegex(ValueError,"provenance"):
+                    model.fetch_dgs2()

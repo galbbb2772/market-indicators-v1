@@ -143,7 +143,31 @@ def fetch_yahoo_close(symbol: str = "^GSPC", years: int = 6) -> pd.Series:
     raise RuntimeError(f"Yahoo price fetch failed: {last_exc}")
 
 
+DGS2_ARCHIVE = Path(__file__).with_name("docs") / "data" / "fred_canonical_v1.json"
+
+
 def fetch_dgs2() -> pd.Series:
+    try:
+        return _fetch_dgs2_csv()
+    except (requests.RequestException, ValueError, IndexError) as exc:
+        # Same DGS2 observations, from the repository's independent official
+        # FRED API ingestion. The scorer still enforces its original as-of checks.
+        print(f"FRED CSV unavailable ({type(exc).__name__}), checking official DGS2 archive")
+        archive = json.loads(DGS2_ARCHIVE.read_text(encoding="utf-8"))
+        if (archive.get("schema") != "FRED-CANONICAL-V1" or
+                archive.get("series_transport", {}).get("DGS2") != "fred_api"):
+            raise ValueError("Missing official FRED API provenance for DGS2") from exc
+        frame = pd.DataFrame(archive["series"]["DGS2"], columns=["date", "value"])
+        data = pd.Series(pd.to_numeric(frame.value, errors="raise").to_numpy(),
+                         index=pd.to_datetime(frame.date, errors="raise"), dtype=float).sort_index()
+        if (data.empty or data.index.has_duplicates or data.index.hasnans
+                or not np.isfinite(data.to_numpy()).all()):
+            raise ValueError("Invalid official DGS2 archive") from exc
+        data.attrs["source"] = "FRED DGS2 official API archive"
+        return data
+
+
+def _fetch_dgs2_csv() -> pd.Series:
     r = http_session().get(FRED_CSV, timeout=30)
     r.raise_for_status()
     df = pd.read_csv(io.StringIO(r.text))
@@ -338,7 +362,7 @@ def build_snapshot_from_prices(stock, baseline_trigger, price):
         combined_trigger=round(combined, 4) if combined is not None else None,
         baseline_trigger=round(float(baseline_trigger), 4) if baseline_trigger is not None else None,
         breadth_source="MarketParquet stock_daily reconstructed 52-week H/L; 252 prior sessions; 20-session persistence",
-        rate_source=f"FRED DGS2 public CSV; latest observation {rate_date.date()}",
+        rate_source=f"{dgs2.attrs.get('source', 'FRED DGS2 public CSV')}; latest observation {rate_date.date()}",
         price_source="Yahoo Finance ^GSPC daily close",
         research_status="frozen formula; post-freeze data only may accumulate prospective evidence",
     )
