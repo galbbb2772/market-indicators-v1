@@ -27,8 +27,41 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  score:
+  due:
     if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    outputs:
+      refresh: ${{ steps.check.outputs.refresh }}
+    steps:
+      - id: check
+        name: Skip redundant catch-up polls after an aligned close
+        env:
+          GH_TOKEN: ${{ github.token }}
+          POLL: ${{ github.event.schedule }}
+        run: |
+          set -euo pipefail
+          refresh=yes
+          if [[ -n "$POLL" && "$POLL" != '35 10 * * 2-6' ]]; then
+            target=$(python - <<'PY'
+          from datetime import datetime, timedelta
+          from zoneinfo import ZoneInfo
+          day = datetime.now(ZoneInfo('America/New_York')).date() - timedelta(days=1)
+          while day.weekday() >= 5:
+              day -= timedelta(days=1)
+          print(day)
+          PY
+            )
+            aligned=$(gh api -H 'Accept: application/vnd.github.raw+json' \
+              "repos/$GITHUB_REPOSITORY/contents/docs/data/master_top_v218.json?ref=main" | \
+              jq -r 'if .feed_status.status == "aligned" then .latest.asof else "pending" end')
+            if [[ "$aligned" == "$target" ]]; then refresh=no; fi
+          fi
+          echo "refresh=$refresh" >> "$GITHUB_OUTPUT"
+
+  score:
+    needs: due
+    if: needs.due.outputs.refresh == 'yes'
     runs-on: ubuntu-latest
     timeout-minutes: 35
     permissions:

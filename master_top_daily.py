@@ -83,7 +83,7 @@ def seal(native, api_first, secret):
 def unseal(blob, secret):
     plain = cipher(secret, blob[:32]).decrypt(blob[32:44], blob[44:], CONTEXT)
     return clean(pd.read_csv(io.BytesIO(plain), compression="gzip", keep_default_na=False,
-                             dtype={"symbol": "string"}, float_precision="round_trip"))
+                             dtype={"symbol": "string"}, converters={"close": float}))
 
 
 def prepare(live, saved=None, load_seed=legacy.load_seed):
