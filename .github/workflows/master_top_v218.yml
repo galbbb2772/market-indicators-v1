@@ -15,6 +15,9 @@ on:
       - 'docs/master-top-v218.html'
   schedule:
     - cron: '35 10 * * 2-6'
+    # A later observation catches stock_daily releases after the first poll.
+    - cron: '35 20 * * 2-6'
+    - cron: '35 10 * * 0,1'
 
 permissions:
   contents: read

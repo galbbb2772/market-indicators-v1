@@ -265,6 +265,11 @@ def load_json(path: Path, default: dict) -> dict:
 
 
 def build_snapshot(stock: pd.DataFrame, baseline_trigger: float | None = None) -> tuple[ScoreSnapshot, pd.DataFrame, pd.Series]:
+    return build_snapshot_from_prices(stock, baseline_trigger, fetch_yahoo_close("^GSPC", years=6))
+
+
+def build_snapshot_from_prices(stock, baseline_trigger, price):
+    """Use a dated price series. All alignment, scoring and freshness checks below are unchanged."""
     breadth = reconstruct_hilo(stock)
     if len(breadth) < 267:
         raise RuntimeError(f"Insufficient breadth history: {len(breadth)} sessions; frozen model needs 252 prior sessions and at least 15 valid H/L observations (20 preferred). Check MarketParquet entitlement.")
@@ -274,7 +279,6 @@ def build_snapshot(stock: pd.DataFrame, baseline_trigger: float | None = None) -
     score_date = pd.Timestamp(valid.index[-1])
     b = valid.loc[score_date]
 
-    price = fetch_yahoo_close("^GSPC", years=6)
     ny_today = pd.Timestamp(datetime.now(ZoneInfo("America/New_York")).date())
     completed = price.loc[price.index < ny_today]
     if completed.empty:

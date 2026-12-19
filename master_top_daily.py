@@ -5,7 +5,9 @@ import gzip
 import io
 import json
 import os
+from datetime import datetime
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 import numpy as np
 import pandas as pd
@@ -104,19 +106,46 @@ def prepare(live, saved=None, load_seed=legacy.load_seed):
     return data, native, audit
 
 
-def publish(stock, audit, baseline, out):
+def align_sessions(live, prices, today):
+    """Allow one late vendor session, always labeled with its actual observation date."""
+    completed = prices.loc[prices.index < today]
+    if completed.empty or (today - completed.index[-1]).days > 5:
+        raise RuntimeError("Index feed is stale or missing")
+    expected = completed.index[-1]
+    # The frozen scorer considers only sessions before today's NY date.
+    live = live.loc[live.date < today]
+    if live.empty or live.date.max() not in completed.index[-2:]:
+        raise RuntimeError("Stock and index sessions not aligned, or stock feed over one session behind")
+    asof = live.date.max()
+    lag = int(asof < expected)
+    status = {"index_session":str(expected.date()), "breadth_session":str(asof.date()),
+              "lag_sessions":lag, "status":"waiting_for_stock_daily" if lag else "aligned"}
+    if lag:
+        print(f"::warning::Awaiting stock_daily for {expected.date()}. Latest complete inputs: {asof.date()}.")
+    return live, completed.loc[:asof], status
+
+
+def publish(stock, audit, baseline, out, aligned=None):
     # Never replace an unreadable ledger or backdate a live observation.
     old = json.loads(out.read_text(encoding="utf-8"))
     if old.get("version") != model.VERSION or not isinstance(old.get("history"), list):
         raise ValueError("Unexpected MASTER TOP ledger")
-    snapshot, breadth, prices = model.build_snapshot(stock, baseline_trigger=baseline)
+    if aligned is None:
+        snapshot, breadth, prices = model.build_snapshot(stock, baseline_trigger=baseline)
+        status = {"index_session":snapshot.asof, "breadth_session":snapshot.asof,
+                  "lag_sessions":0, "status":"aligned"}
+    else:
+        price_input, status = aligned
+        snapshot, breadth, prices = model.build_snapshot_from_prices(stock, baseline, price_input)
+        if snapshot.asof != status["breadth_session"]:
+            raise ValueError("Date mismatch in observation metadata")
     if snapshot.asof < old["latest"]["asof"]:
         raise ValueError("Refusing to regress the latest score")
     if not np.isfinite([snapshot.hl_balance, snapshot.hl_persistence,
                         snapshot.supplemental_route]).all():
         raise ValueError("Incomplete H/L observation")
     expected = prices.loc[:snapshot.asof].index[-min(FULL_WINDOW, len(breadth)):]
-    if not breadth.index[-len(expected):].equals(expected):
+    if not np.array_equal(breadth.index[-len(expected):].values, expected.values):
         raise ValueError("Session gap or unexpected date in breadth inputs")
     last = breadth.iloc[-1]
     audit.update(eligible_stocks=int(last.hilo_eligible), total_stocks=int(last.issues),
@@ -126,15 +155,22 @@ def publish(stock, audit, baseline, out):
         snapshot.breadth_source += " + verified US_DAILY prefix (partial symbol coverage)"
         snapshot.research_status = "frozen formula, observed daily with mixed-source warmup, not certified full-universe PIT"
     if any(h["asof"] == snapshot.asof and h.get("recorded_at_utc") for h in old["history"]):
+        if old.get("feed_status") != status:
+            old["feed_status"] = status
+            out.write_text(json.dumps(old, indent=2, ensure_ascii=False, allow_nan=False) + "\n", encoding="utf-8")
         print("Keeping first recorded observation", snapshot.asof)
         return
     result = model.update_payload(snapshot, prices, out)
+    result["feed_status"] = status
     result["latest"]["input_audit"] = audit
     row = next(r for r in result["history"] if r["asof"] == snapshot.asof and r.get("recorded_at_utc"))
     row.update(source_mode=audit["mode"], eligible_stocks=audit["eligible_stocks"],
                total_stocks=audit["total_stocks"])
     if audit["mode"] == "cross_source_warmup":
         row["record_type"] = "first_observed_cross_source_warmup"
+    row["lag_sessions_at_recording"] = status["lag_sessions"]
+    if status["lag_sessions"]:
+        row["record_type"] = "first_observed_delayed_" + audit["mode"]
     encoded = json.dumps(result, indent=2, ensure_ascii=False, allow_nan=False)
     breadth.tail(40).reset_index().to_csv(out.with_name("master_top_v218_breadth_tail.csv"), index=False)
     out.write_text(encoded + "\n", encoding="utf-8")
@@ -151,13 +187,13 @@ def main():
     previous = state / "previous.enc"
     saved = unseal(previous.read_bytes(), secret) if previous.exists() else None
     live = model.fetch_marketparquet_stock_history(api_key)
-    if saved is None or saved.date.nunique() + live.date.nunique() < FULL_WINDOW:
-        print("Checking historical inputs")
+    today = pd.Timestamp(datetime.now(ZoneInfo("America/New_York")).date())
+    live, prices, status = align_sessions(live, model.fetch_yahoo_close("^GSPC", years=6), today)
     stock, native, audit = prepare(live, saved)
     print("Source audit:", json.dumps(audit), flush=True)
     baseline = os.getenv("MASTER_TOP_BASELINE_TRIGGER", "").strip()
     out = Path(os.environ.get("MASTER_TOP_OUTPUT", "docs/data/master_top_v218.json"))
-    publish(stock, audit, float(baseline) if baseline else None, out)
+    publish(stock, audit, float(baseline) if baseline else None, out, (prices, status))
     (state / "native.enc").write_bytes(seal(native, pd.Timestamp(audit["api_first"]), secret))
 
 

@@ -83,3 +83,34 @@ class TestWarmup(unittest.TestCase):
             with self.assertRaisesRegex(ValueError,"Session gap"):
                 daily.publish(data[data.date != idx[-60]],audit,None,out)
             assert out.read_bytes() == saved
+
+    def test_delayed_vendor_is_explicit_and_newer_prices_cannot_leak(self):
+        api = self.live
+        today = self.dates[-18]
+        price = pd.Series(100.0,index=self.dates)
+        price.loc[self.dates[-19]] = 1000.0
+        with self.assertRaisesRegex(RuntimeError, "not aligned"):
+            daily.align_sessions(api.iloc[:-1],price,today)
+        data, observed, status = daily.align_sessions(api,price,today)
+        assert status["lag_sessions"] == 1
+        assert observed.index[-1] == api.date.max()
+        assert observed.iloc[-1] == 100.0
+        assert status["index_session"] == str(self.dates[-19].date())
+        merged, _, audit = daily.prepare(data,load_seed=lambda:self.old)
+        rates = pd.Series(2.0, index=self.dates)
+        with tempfile.TemporaryDirectory() as tmp, patch.object(model,"fetch_dgs2",return_value=rates):
+            out = Path(tmp)/"scores.json"
+            out.write_text(json.dumps({"version":model.VERSION,"history":[],"latest":{"asof":"2000-01-01"}}))
+            daily.publish(merged, audit, None, out, (observed,status))
+            log = json.loads(out.read_text())
+            assert log["latest"]["asof"] == str(api.date.max().date())
+            assert log["latest"]["price_60m_high"] == 100.0
+            assert log["feed_status"]["status"] == "waiting_for_stock_daily"
+            assert log["history"][0]["lag_sessions_at_recording"] == 1
+            data, observed, status = daily.align_sessions(self.raw.iloc[71:322],price,today)
+            assert status["lag_sessions"] == 0
+            merged, _, audit = daily.prepare(data,load_seed=lambda:self.old)
+            daily.publish(merged, audit, None, out, (observed,status))
+            final = json.loads(out.read_text())
+            assert final["feed_status"]["status"] == "aligned"
+            assert len(final["history"]) == 2 and final["history"][0] == log["history"][0]
