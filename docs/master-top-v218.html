@@ -30,20 +30,26 @@ Route = Policy × √(HL/100) × √TopProx
 Route = 0 unless TopRatio ≥ .95 and HL ≥ 75</div></div>
 <div class="card" style="margin-top:12px"><div class="label">Retrospective audit anchors</div><table><thead><tr><th>Episode</th><th>Route</th><th>12M MDD</th><th>Class</th></tr></thead><tbody id="audit"></tbody></table></div>
 <p class="warn">2026-09-10 的 signal inputs 在最终冻结前已经看见，因此不是纯净的 signal-generation OOS。2026-10-17 以后只允许累积 prospective evidence，不允许回头调参数。</p>
-<div class="card" style="margin-top:12px;overflow:auto"><div class="label">每日 Forward · 首次有效记录</div><table><thead><tr><th>交易日</th><th>评分</th><th>Policy</th><th>H/L</th><th>顶部比率</th><th>记录时间 UTC</th></tr></thead><tbody id="forward"></tbody></table><p class="muted">历史种子与首次记录分开标注；缺失交易日不补造。</p></div>
+<div class="card" style="margin-top:12px;overflow:auto"><div class="label">每日 Forward · 首次有效记录</div><table><thead><tr><th>交易日</th><th>评分</th><th>Policy</th><th>H/L</th><th>顶部比率</th><th>有效样本 / 当日股票</th><th>记录时间 UTC</th></tr></thead><tbody id="forward"></tbody></table><p class="muted">历史种子与首次记录分开标注；缺失交易日不补造。</p></div>
+<p class="muted" id="coverage"></p>
 <div class="footer" id="source"></div>
 </div>
 <script>
 (async()=>{const r=await fetch('./data/master_top_v218.json?'+Date.now());const d=await r.json();const x=d.latest||{};
 const f=n=>n!==null&&n!==undefined&&Number.isFinite(Number(n))?Number(n).toFixed(2):'—';
 const seed=!d.generated_at_utc||String(x.research_status||'').includes('seed');const age=(Date.now()-Date.parse((x.asof||'')+'T00:00:00Z'))/86400000;const validDate=Number.isFinite(age);const stale=seed||!validDate||age>4||age<0;document.querySelector('#freshness').textContent=seed?'历史种子，非正式 Forward；尚未获得有效新评分。':!validDate?'缺少有效数据日期。':stale?'数据过期，请检查 Actions；下方不是当前评分。':'最近有效交易日：'+x.asof+'（请核对是否为最近完整交易日）';
-const rows=(d.history||[]).slice().reverse();const tbody=document.querySelector('#forward');for(const a of rows){const tr=document.createElement('tr');for(const v of [a.asof,f(a.route),f(a.policy),f(a.hl_persistence),a.top_ratio==null?'—':f(a.top_ratio*100)+'%',a.recorded_at_utc||'历史种子/旧记录']){const td=document.createElement('td');td.textContent=v??'—';tr.appendChild(td)}tbody.appendChild(tr)}
+const rows=(d.history||[]).slice().reverse();const tbody=document.querySelector('#forward');for(const a of rows){const tr=document.createElement('tr');for(const v of [a.asof,f(a.route),f(a.policy),f(a.hl_persistence),a.top_ratio==null?'—':f(a.top_ratio*100)+'%',(a.total_stocks ? (a.source_mode==='cross_source_warmup'?'跨源预热 ':'原生 ')+a.eligible_stocks+' / '+a.total_stocks : '—'),a.recorded_at_utc||'历史种子/旧记录']){const td=document.createElement('td');td.textContent=v??'—';tr.appendChild(td)}tbody.appendChild(tr)}
 document.querySelector('#freeze').textContent='FROZEN '+d.freeze_date;
 document.querySelector('#route').textContent=f(x.supplemental_route);document.querySelector('#policy').textContent=f(x.policy);document.querySelector('#hl').textContent=f(x.hl_persistence);document.querySelector('#topratio').textContent=Number.isFinite(Number(x.top_ratio))?(Number(x.top_ratio)*100).toFixed(2)+'%':'—';
 document.querySelector('#fill').style.width=Math.min(100,Number(x.supplemental_route||0))+'%';
 const trig=Number(x.supplemental_route)>=55;document.querySelector('#state').innerHTML=`<div class="big ${trig?'ok':'safe'}">${stale?'NOT CURRENT':trig?'TRIGGERED':'NO TRIGGER'}</div><div class="row"><span>As of</span><b>${x.asof||'—'}</b></div><div class="row"><span>Threshold</span><b>55</b></div>`;
 const e=(d.events||[]).slice(-1)[0]||{};document.querySelector('#episode').innerHTML=`<div class="big">${e.status||'—'}</div><div class="row"><span>Start</span><b>${e.start_date||'—'}</b></div><div class="row"><span>Last trigger</span><b>${e.last_trigger_date||'—'}</b></div><div class="row"><span>Type</span><b>${e.type||'—'}</b></div>`;
 document.querySelector('#audit').innerHTML=(d.retrospective_audit||[]).map(a=>`<tr><td>${a.start_date}</td><td>${f(a.route)}</td><td>${f(a.mdd_12m_pct)}%</td><td>${a.class}</td></tr>`).join('');
+const u=x.input_audit;
+if (u) {
+  const mode=u.mode==='cross_source_warmup'?'跨源预热 · 历史股票覆盖不完整':'MarketParquet 日线';
+  document.querySelector('#coverage').textContent=mode+' · 具备 252 日历史的股票 '+u.eligible_stocks+' / '+u.total_stocks+'（'+f(100*u.coverage)+'%） · 最近 20 个交易日中有效宽度观测 '+u.valid_hl_days+' 天';
+}
 document.querySelector('#source').textContent=`Breadth: ${x.breadth_source||'—'} · Rates: ${x.rate_source||'—'} · Price: ${x.price_source||'—'}`;
 })().catch(e=>{document.querySelector('#state').textContent='Data load failed: '+e});
 </script></body></html>

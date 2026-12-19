@@ -3,49 +3,127 @@ name: MASTER TOP V2.1.8
 on:
   workflow_dispatch:
   push:
-    branches:
-      - main
+    branches: [main]
     paths:
       - 'master_top_v218.py'
+      - 'master_top_daily.py'
+      - 'master_top_warmup.py'
+      - 'master_top_warmup_manifest.json'
+      - 'tests/test_master_top_daily.py'
       - 'MASTER_TOP_V2_1_8_SPEC.md'
       - '.github/workflows/master_top_v218.yml'
+      - 'docs/master-top-v218.html'
   schedule:
     - cron: '35 10 * * 2-6'
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: master-top-v218
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   score:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 35
+    permissions:
+      actions: read
+      contents: write
+    env:
+      MASTER_TOP_WARMUP_PATH: .warmup/seed.csv.gz
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - name: Install dependencies
-        run: pip install pandas numpy requests pyarrow pytest
-      - name: Unit tests
-        run: pytest -q tests/test_master_top_v218.py
+        run: pip install pandas numpy requests pyarrow pytest cryptography duckdb
+      - name: Test the frozen scorer and the source adapter
+        run: python -m pytest -q tests/test_master_top_v218.py tests/test_master_top_daily.py
+      - name: Restore the authenticated native prefix from this repository
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/native"
+          id=$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=master-top-v218-native-v1&per_page=20" \
+            --jq '[.artifacts[] | select(.expired == false and .workflow_run.head_branch == "main" and .workflow_run.head_repository_id == .workflow_run.repository_id)] | max_by(.id).id // empty')
+          if [[ -n "$id" ]]; then
+            [[ "$id" =~ ^[0-9]+$ ]]
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "$RUNNER_TEMP/native.zip"
+            unzip -p "$RUNNER_TEMP/native.zip" native.enc > "$RUNNER_TEMP/native/previous.enc"
+            test -s "$RUNNER_TEMP/native/previous.enc"
+            echo "Restored sealed native prefix $id"
+          else
+            echo "Starting with verified legacy warmup"
+          fi
+      - uses: actions/cache@v4
+        id: seed
+        with:
+          path: .warmup
+          key: master-top-public-source-${{ hashFiles('master_top_warmup_manifest.json') }}
+      - name: Restore the public seed on a cold start
+        if: steps.seed.outputs.cache-hit != 'true'
+        run: |
+          if [[ ! -s "$RUNNER_TEMP/native/previous.enc" ]] || ! jq -e '(.latest.input_audit.native_sessions // 0) >= 272' docs/data/master_top_v218.json >/dev/null; then
+            python -u master_top_warmup.py
+          fi
       - name: Score frozen V2.1.8
         env:
           MARKETPARQUET_API_KEY: ${{ secrets.MARKETPARQUET_API_KEY }}
+          MASTER_TOP_STATE_KEY: ${{ secrets.MASTER_TOP_STATE_KEY }}
           MASTER_TOP_BASELINE_TRIGGER: ${{ vars.MASTER_TOP_BASELINE_TRIGGER }}
-        run: python master_top_v218.py
-      - name: Commit refreshed score
+          MASTER_TOP_STATE_DIR: ${{ runner.temp }}/native
+        run: python -u master_top_daily.py
+      - name: Retain the encrypted rolling input outside the public source tree
+        uses: actions/upload-artifact@v4
+        with:
+          name: master-top-v218-native-v1
+          path: ${{ runner.temp }}/native/native.enc
+          if-no-files-found: error
+          retention-days: 60
+          compression-level: 0
+      - name: Commit only refreshed aggregates
         run: |
+          set -euo pipefail
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add docs/data/master_top_v218.json
-          if [ -f docs/data/master_top_v218_breadth_tail.csv ]; then git add docs/data/master_top_v218_breadth_tail.csv; fi
-          if git diff --cached --quiet; then
-            echo 'No changes'
-          else
-            git commit -m 'data: refresh MASTER TOP V2.1.8'
-            git push
-          fi
+          git add -- docs/data/master_top_v218.json docs/data/master_top_v218_breadth_tail.csv
+          if git diff --cached --quiet; then echo 'No new session'; exit 0; fi
+          git commit -m 'data: refresh MASTER TOP V2.1.8'
+          for attempt in 1 2 3; do
+            git pull --rebase origin main
+            if git push origin HEAD:main; then exit 0; fi
+            sleep 3
+          done
+          exit 1
+
+  publish:
+    needs: score
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Check the dated score before deploying the existing dashboard
+        run: jq -e '.latest.asof and .latest.input_audit and (.latest.supplemental_route | type == "number")' docs/data/master_top_v218.json
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: docs
+      - id: deployment
+        uses: actions/deploy-pages@v5
