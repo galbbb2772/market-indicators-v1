@@ -1,0 +1,414 @@
+{
+  "version": "MASTER-TOP-10-45-45",
+  "record_type": "research_only_not_forward",
+  "anchors": [
+    {
+      "asof": "2026-09-10",
+      "weighted_score": 47.40749255424166,
+      "factors": {
+        "policy": 100.0,
+        "hl": 36.28594123164808,
+        "top": 46.841820000000034
+      }
+    },
+    {
+      "asof": "2026-10-09",
+      "weighted_score": 99.14935600000004,
+      "factors": {
+        "policy": 100.0,
+        "hl": 100.0,
+        "top": 98.10968000000008
+      }
+    }
+  ],
+  "replay_source": "master_top_v218_cross_source_research_20261215.json",
+  "replay": [
+    {
+      "asof": "2026-10-15",
+      "weighted_score": 87.314125,
+      "factors": {
+        "policy": 70.7107,
+        "hl": 97.4679,
+        "top": 80.85
+      }
+    },
+    {
+      "asof": "2026-10-16",
+      "weighted_score": 70.502355,
+      "factors": {
+        "policy": 0.0,
+        "hl": 97.4679,
+        "top": 59.204
+      }
+    },
+    {
+      "asof": "2026-10-19",
+      "weighted_score": 76.340225,
+      "factors": {
+        "policy": 22.3607,
+        "hl": 97.4679,
+        "top": 67.208
+      }
+    },
+    {
+      "asof": "2026-10-20",
+      "weighted_score": 79.321015,
+      "factors": {
+        "policy": 38.7298,
+        "hl": 94.8683,
+        "top": 72.794
+      }
+    },
+    {
+      "asof": "2026-10-21",
+      "weighted_score": 85.581635,
+      "factors": {
+        "policy": 50.0,
+        "hl": 94.8683,
+        "top": 84.202
+      }
+    },
+    {
+      "asof": "2026-10-22",
+      "weighted_score": 68.58873,
+      "factors": {
+        "policy": 0.0,
+        "hl": 92.1954,
+        "top": 60.224
+      }
+    },
+    {
+      "asof": "2026-10-23",
+      "weighted_score": 64.01403,
+      "factors": {
+        "policy": 0.0,
+        "hl": 92.1954,
+        "top": 50.058
+      }
+    },
+    {
+      "asof": "2026-10-26",
+      "weighted_score": 70.12413,
+      "factors": {
+        "policy": 0.0,
+        "hl": 92.1954,
+        "top": 63.636
+      }
+    },
+    {
+      "asof": "2026-10-27",
+      "weighted_score": 73.58634,
+      "factors": {
+        "policy": 0.0,
+        "hl": 88.1652,
+        "top": 75.36
+      }
+    },
+    {
+      "asof": "2026-10-28",
+      "weighted_score": 71.75205,
+      "factors": {
+        "policy": 0.0,
+        "hl": 78.621,
+        "top": 80.828
+      }
+    },
+    {
+      "asof": "2026-10-29",
+      "weighted_score": 63.76599,
+      "factors": {
+        "policy": 0.0,
+        "hl": 66.9082,
+        "top": 74.794
+      }
+    },
+    {
+      "asof": "2026-10-30",
+      "weighted_score": 46.207755,
+      "factors": {
+        "policy": 0.0,
+        "hl": 63.7819,
+        "top": 38.902
+      }
+    },
+    {
+      "asof": "2026-11-02",
+      "weighted_score": 38.574495,
+      "factors": {
+        "policy": 0.0,
+        "hl": 56.7111,
+        "top": 29.01
+      }
+    },
+    {
+      "asof": "2026-11-03",
+      "weighted_score": 41.57064,
+      "factors": {
+        "policy": 0.0,
+        "hl": 56.3292,
+        "top": 36.05
+      }
+    },
+    {
+      "asof": "2026-11-04",
+      "weighted_score": 47.907405,
+      "factors": {
+        "policy": 0.0,
+        "hl": 39.7929,
+        "top": 66.668
+      }
+    },
+    {
+      "asof": "2026-11-05",
+      "weighted_score": 19.38519,
+      "factors": {
+        "policy": 0.0,
+        "hl": 43.0782,
+        "top": 0.0
+      }
+    },
+    {
+      "asof": "2026-11-06",
+      "weighted_score": 19.7145,
+      "factors": {
+        "policy": 0.0,
+        "hl": 43.81,
+        "top": 0.0
+      }
+    },
+    {
+      "asof": "2026-11-09",
+      "weighted_score": 27.494595,
+      "factors": {
+        "policy": 0.0,
+        "hl": 29.9031,
+        "top": 31.196
+      }
+    },
+    {
+      "asof": "2026-11-10",
+      "weighted_score": 19.062765,
+      "factors": {
+        "policy": 0.0,
+        "hl": 18.5877,
+        "top": 23.774
+      }
+    },
+    {
+      "asof": "2026-11-11",
+      "weighted_score": 22.0311,
+      "factors": {
+        "policy": 0.0,
+        "hl": 0.0,
+        "top": 48.958
+      }
+    },
+    {
+      "asof": "2026-11-12",
+      "weighted_score": 30.816775,
+      "factors": {
+        "policy": 54.7723,
+        "hl": 14.2541,
+        "top": 42.056
+      }
+    },
+    {
+      "asof": "2026-11-13",
+      "weighted_score": 27.615425,
+      "factors": {
+        "policy": 67.082,
+        "hl": 12.2645,
+        "top": 34.196
+      }
+    },
+    {
+      "asof": "2026-11-16",
+      "weighted_score": 10.550615,
+      "factors": {
+        "policy": 67.082,
+        "hl": 8.5387,
+        "top": 0.0
+      }
+    },
+    {
+      "asof": "2026-11-17",
+      "weighted_score": 19.501705,
+      "factors": {
+        "policy": 54.7723,
+        "hl": 31.1655,
+        "top": 0.0
+      }
+    },
+    {
+      "asof": "2026-11-18",
+      "weighted_score": 23.30299,
+      "factors": {
+        "policy": 54.7723,
+        "hl": 39.6128,
+        "top": 0.0
+      }
+    },
+    {
+      "asof": "2026-11-19",
+      "weighted_score": 23.727375,
+      "factors": {
+        "policy": 0.0,
+        "hl": 52.7275,
+        "top": 0.0
+      }
+    },
+    {
+      "asof": "2026-11-20",
+      "weighted_score": 26.735535,
+      "factors": {
+        "policy": 0.0,
+        "hl": 59.4123,
+        "top": 0.0
+      }
+    },
+    {
+      "asof": "2026-11-23",
+      "weighted_score": 26.588565,
+      "factors": {
+        "policy": 0.0,
+        "hl": 59.0857,
+        "top": 0.0
+      }
+    },
+    {
+      "asof": "2026-11-24",
+      "weighted_score": 27.763605,
+      "factors": {
+        "policy": 0.0,
+        "hl": 61.6969,
+        "top": 0.0
+      }
+    },
+    {
+      "asof": "2026-11-25",
+      "weighted_score": 26.65233,
+      "factors": {
+        "policy": 0.0,
+        "hl": 59.2274,
+        "top": 0.0
+      }
+    },
+    {
+      "asof": "2026-11-27",
+      "weighted_score": 25.456275,
+      "factors": {
+        "policy": 0.0,
+        "hl": 56.5695,
+        "top": 0.0
+      }
+    },
+    {
+      "asof": "2026-11-30",
+      "weighted_score": 32.11571,
+      "factors": {
+        "policy": 94.8683,
+        "hl": 50.2864,
+        "top": 0.0
+      }
+    },
+    {
+      "asof": "2026-12-01",
+      "weighted_score": 32.266855,
+      "factors": {
+        "policy": 100.0,
+        "hl": 49.4819,
+        "top": 0.0
+      }
+    },
+    {
+      "asof": "2026-12-02",
+      "weighted_score": 29.282545,
+      "factors": {
+        "policy": 100.0,
+        "hl": 42.8501,
+        "top": 0.0
+      }
+    },
+    {
+      "asof": "2026-12-03",
+      "weighted_score": 31.339855,
+      "factors": {
+        "policy": 100.0,
+        "hl": 47.4219,
+        "top": 0.0
+      }
+    },
+    {
+      "asof": "2026-12-04",
+      "weighted_score": 27.710785,
+      "factors": {
+        "policy": 100.0,
+        "hl": 39.3573,
+        "top": 0.0
+      }
+    },
+    {
+      "asof": "2026-12-07",
+      "weighted_score": 27.546955,
+      "factors": {
+        "policy": 93.0949,
+        "hl": 40.5277,
+        "top": 0.0
+      }
+    },
+    {
+      "asof": "2026-12-08",
+      "weighted_score": 33.077705,
+      "factors": {
+        "policy": 98.3192,
+        "hl": 51.6573,
+        "top": 0.0
+      }
+    },
+    {
+      "asof": "2026-12-09",
+      "weighted_score": 35.75131,
+      "factors": {
+        "policy": 95.7427,
+        "hl": 58.1712,
+        "top": 0.0
+      }
+    },
+    {
+      "asof": "2026-12-10",
+      "weighted_score": 36.295735,
+      "factors": {
+        "policy": 47.8714,
+        "hl": 70.0191,
+        "top": 0.0
+      }
+    },
+    {
+      "asof": "2026-12-11",
+      "weighted_score": 34.548105,
+      "factors": {
+        "policy": 22.1736,
+        "hl": 71.8461,
+        "top": 0.0
+      }
+    },
+    {
+      "asof": "2026-12-14",
+      "weighted_score": 34.30053,
+      "factors": {
+        "policy": 0.0,
+        "hl": 76.2234,
+        "top": 0.0
+      }
+    },
+    {
+      "asof": "2026-12-15",
+      "weighted_score": 35.460135,
+      "factors": {
+        "policy": 0.0,
+        "hl": 78.8003,
+        "top": 0.0
+      }
+    }
+  ]
+}

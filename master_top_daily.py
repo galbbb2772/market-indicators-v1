@@ -16,6 +16,7 @@ from cryptography.hazmat.primitives.hashes import SHA256
 from cryptography.hazmat.primitives.kdf.hkdf import HKDF
 
 import master_top_v218 as model
+import master_top_104545 as weighted
 import master_top_warmup as legacy
 
 COLUMNS = ["date", "symbol", "close"]
@@ -154,6 +155,9 @@ def publish(stock, audit, baseline, out, aligned=None):
     if audit["mode"] == "cross_source_warmup":
         snapshot.breadth_source += " + verified US_DAILY prefix (partial symbol coverage)"
         snapshot.research_status = "frozen formula, observed daily with mixed-source warmup, not certified full-universe PIT"
+    # The old route may already have been observed before the new ledger began.
+    observation = weighted.current_observation(snapshot, breadth, prices, audit, status)
+    weighted.record(out.with_name(weighted.FILENAME), observation, status)
     if any(h["asof"] == snapshot.asof and h.get("recorded_at_utc") for h in old["history"]):
         if old.get("feed_status") != status:
             old["feed_status"] = status

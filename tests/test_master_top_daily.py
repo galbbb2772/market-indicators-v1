@@ -78,6 +78,13 @@ class TestWarmup(unittest.TestCase):
             assert payload["history"][0]["record_type"] == "first_observed_cross_source_warmup"
             daily.publish(data,audit,None,out)
             assert out.read_bytes() == saved
+            weighted_path = out.with_name(daily.weighted.FILENAME)
+            weighted = json.loads(weighted_path.read_text())
+            assert weighted["latest"]["weighted_score"] == 100 and len(weighted["history"]) == 1
+            weighted_path.unlink()  # migration: old route already has today's score
+            daily.publish(data,audit,None,out)
+            assert json.loads(weighted_path.read_text())["latest"]["weighted_score"] == 100
+            assert out.read_bytes() == saved
             with self.assertRaisesRegex(RuntimeError,"not aligned"):
                 daily.publish(data[data.date < idx[-1]],audit,None,out)
             with self.assertRaisesRegex(ValueError,"Session gap"):
@@ -114,6 +121,10 @@ class TestWarmup(unittest.TestCase):
             final = json.loads(out.read_text())
             assert final["feed_status"]["status"] == "aligned"
             assert len(final["history"]) == 2 and final["history"][0] == log["history"][0]
+            weighted = json.loads(out.with_name(daily.weighted.FILENAME).read_text())
+            assert [v["lag_sessions_at_recording"] for v in weighted["history"]] == [1,0]
+            assert weighted["history"][1]["weighted_score"] == 90
+            assert final["latest"]["supplemental_route"] == 0
 
     def test_official_dgs2_backup_preserves_units_and_rejects_proxies(self):
         archive = {"schema":"FRED-CANONICAL-V1","series_transport":{"DGS2":"fred_api"},
