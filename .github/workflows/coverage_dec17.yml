@@ -1,4 +1,4 @@
-name: MASTER TOP coverage reconciliation 2026-12-17
+name: MASTER TOP input alignment and exit audit
 on:
   push:
     branches: ['diagnostics/master-top-coverage-20261217']
@@ -30,7 +30,7 @@ jobs:
       - name: Reconstruct verified public seed on a cold cache
         if: steps.seed.outputs.cache-hit != 'true'
         run: python -u master_top_warmup.py
-      - name: Reconcile published breadth and measure input sensitivity (aggregate only)
+      - name: Inspect seam and daily membership (aggregate only)
         env:
           MARKETPARQUET_API_KEY: ${{ secrets.MARKETPARQUET_API_KEY }}
         run: python -u reconcile_coverage.py
