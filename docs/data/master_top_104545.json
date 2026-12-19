@@ -1,0 +1,84 @@
+{
+  "version": "MASTER-TOP-10-45-45",
+  "weights": {
+    "policy": 0.1,
+    "hl": 0.45,
+    "top": 0.45
+  },
+  "reference_threshold": 55.0,
+  "history": [
+    {
+      "asof": "2026-12-17",
+      "weighted_score": 36.084182186977685,
+      "factors": {
+        "policy": 20.615528128088073,
+        "hl": 75.60584305370863,
+        "top": 0.0
+      },
+      "alert": false,
+      "recorded_at_utc": "2026-12-19T11:17:41.787788+00:00",
+      "lag_sessions_at_recording": 1,
+      "mode": "cross_source_warmup",
+      "eligible_stocks": 2794,
+      "total_stocks": 6621
+    }
+  ],
+  "latest": {
+    "asof": "2026-12-17",
+    "factors": {
+      "policy": 20.615528128088073,
+      "hl": 75.60584305370863,
+      "top": 0.0
+    },
+    "contributions": {
+      "policy": 2.061552812808807,
+      "hl": 34.02262937416888,
+      "top": 0.0
+    },
+    "weighted_score": 36.084182186977685,
+    "alert": false,
+    "top_ratio": 0.920407259799731,
+    "sp500_close": 7196.6001,
+    "sp500_high_60m": 7818.9302,
+    "new_highs": 43,
+    "new_lows": 80,
+    "rate_source": "FRED DGS2 official API archive; latest observation 2026-12-17",
+    "price_source": "Yahoo Finance ^GSPC daily close",
+    "breadth_source": "MarketParquet stock_daily reconstructed 52-week H/L; 252 prior sessions; 20-session persistence + verified US_DAILY prefix (partial symbol coverage)",
+    "input_audit": {
+      "api_first": "2025-12-19",
+      "api_last": "2026-12-17",
+      "api_sessions": 250,
+      "prior_native_restored": true,
+      "native_prefix": {
+        "added_sessions": 0,
+        "added_symbols": 0
+      },
+      "native_sessions": 250,
+      "mode": "cross_source_warmup",
+      "legacy_prefix": {
+        "overlap_sessions": 69,
+        "matched_symbols": 6395,
+        "accepted_symbols": 3064,
+        "rejected_symbols": 3331,
+        "added_sessions": 98,
+        "added_symbols": 3014,
+        "added_rows": 281353
+      },
+      "seed_sha256": "15fca4c5911355f6348377108787b0eb12e1c92d6ef5689b3bed53d6213fe4f0",
+      "sessions": 348,
+      "eligible_stocks": 2794,
+      "total_stocks": 6621,
+      "coverage": 0.421991,
+      "valid_hl_days": 20
+    },
+    "lag_sessions_at_recording": 1,
+    "recorded_at_utc": "2026-12-19T11:17:41.787788+00:00"
+  },
+  "feed_status": {
+    "index_session": "2026-12-18",
+    "breadth_session": "2026-12-17",
+    "lag_sessions": 1,
+    "status": "waiting_for_stock_daily"
+  }
+}
