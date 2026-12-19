@@ -14,7 +14,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
-      MASTER_TOP_WARMUP_PATH: ${{ runner.temp }}/legacy/seed.csv.gz
+      MASTER_TOP_WARMUP_PATH: .warmup/seed.csv.gz
     steps:
       - uses: actions/checkout@v4
         with:
@@ -24,7 +24,7 @@ jobs:
           python-version: '3.12'
       - uses: actions/cache@v4
         with:
-          path: ${{ runner.temp }}/legacy
+          path: .warmup
           key: master-top-public-source-${{ hashFiles('master_top_warmup_manifest.json') }}
       - run: pip install pandas duckdb
       - name: Reproduce and verify the archived daily extract from public upstream
