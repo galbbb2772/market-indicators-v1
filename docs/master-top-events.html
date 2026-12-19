@@ -110,6 +110,7 @@ function detail(r){
   out+=miniChart(i-25,r.z[0].limit,-1,[[i,'信号']]);
   out+='<p class="sub">橙色为分数，蓝色为标普、绿色为纳综、紫色为道指。指数以图首收盘为基准。</p>';
   r.z.forEach(({p,q,dd,e,lead},c)=>{
+   if(r.z[c].limit===i){if(c===0)out+='<p>刚达线，等待下一交易日收盘。</p>';return}
    const v=closes[c];out+='<p><b style="color:'+color[c]+'">'+names[c]+'</b>　'+(e?signed(lead)+'　对应顶部 '+day(e.p)+' → '+day(e.q)+(e.r==null?'*':'')+'　整段 '+pct(e.dd)+'　信号收盘到谷底 '+pct(100*(v[e.q]/v[i]-1)):'无匹配的 10% 跌段')+'<br>信号后窗口最大回撤 '+pct(dd)+'，区间回撤高低点 '+day(p)+' → '+day(q)+'，回撤起点在信号后第 '+(p-i)+' 日。</p>'
   });return out;
  }
@@ -132,7 +133,7 @@ function render(){
   heads.push(...names.flatMap(k=>[k+'距峰','后'+n+'日回撤']),'实看天数');
   for(const r of list){
    r.z=names.map((k,c)=>mdd(r.i,c));
-   rows.push([...(group?['<b>'+(r.j+1)+'　'+day(r.b)+'</b>',day(r.e),r.e-r.b+1,day(r.m),'<b class="'+(r.sort>=80?'big':'')+'">'+num(r.sort)+'</b>']:[day(r.i),r.j+1,num(r.sort)]),...r.z.flatMap(o=>[signed(o.lead),loss(o.dd)]),r.z[0].limit-r.i+(r.i+n>=ds.length?'*':'')])
+   rows.push([...(group?['<b>'+(r.j+1)+'　'+day(r.b)+'</b>',day(r.e),r.e-r.b+1,day(r.m),'<b class="'+(r.sort>=80?'big':'')+'">'+num(r.sort)+'</b>']:[day(r.i),r.j+1,num(r.sort)]),...r.z.flatMap(o=>[signed(o.lead),o.limit===r.i?'待收盘':loss(o.dd)]),r.z[0].limit-r.i+(r.i+n>=ds.length?'*':'')])
   }
   note='起点为'+(group?(S.base?'每轮最高分日（事后可知）':'每轮首次达线日'):'每个高分日')+'。早 / 晚表示信号相对 10% 跌段顶部的位置。已在下跌中优先记晚，其他情况找之后 '+n+' 日内首个顶部。— 表示未匹配。回撤单独从信号收盘向后计算，* 表示观察不足。';
  }else if(t<5){

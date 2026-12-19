@@ -39,7 +39,7 @@ const el=k=>document.getElementById(k),labels=['标普','纳综','道指'],color
 let kind='first',sel=records.reduce((best,r,i)=>r.day>=records[best].day?i:best,0);
 const initial=records.filter(a=>a.first);
 el('tally').textContent='共 '+new Set(initial.map(a=>a.group)).size+' 轮、'+new Set(initial.map(a=>a.day)).size+' 个不同首穿日，首次达到 70 / 80 / 90 分分别有 '+[70,80,90].map(t=>initial.filter(a=>a.level===t).length).join(' / ')+' 次。';
-document.querySelectorAll('#tabs button').forEach((b,i)=>b.textContent+=' · '+[initial.length,records.length-initial.length,records.length][i]);
+document.querySelectorAll('#tabs button').forEach((b,i)=>b.textContent=['每轮首次','轮内再上穿','全部上穿'][i]+' · '+[initial.length,records.length-initial.length,records.length][i]);
 function fmt(x){return (x>0?'+':'')+x.toFixed(Math.abs(x)<.005&&x!==0?(Math.abs(x)<.001?4:3):2)+'%'}
 function val(v){return v==null?'—':'<span class="'+(v<0?'down':v>0?'up':'muted')+'">'+fmt(v)+'</span>'}
 function lead(a){return a==null?'—':a===0?'<b class="same">当天</b>':a>0?'<b class="up">早 '+a+' 日</b>':'<span class="late">晚 '+(-a)+' 日</span>'}
@@ -84,14 +84,17 @@ function chart(){
  for(const tr of el('grid').querySelectorAll('tr[data-id]'))tr.classList.toggle('chosen',+tr.dataset.id===sel);
  el('who').textContent='第 '+r.group+' 轮　'+r.prevDay+' 为 '+r.prev.toFixed(2)+' 分，'+r.day+' 为 '+r.score.toFixed(2)+' 分。实际观察 '+r.available+' 日，至 '+r.idx[0].observedEnd+'。';
  const vals=r.idx.flatMap(a=>a.path),step=Math.max(1,Math.ceil((Math.max(...vals)-Math.min(...vals))/6));
- const low=Math.floor(Math.min(...vals)/step)*step,hi=Math.ceil(Math.max(...vals)/step)*step;
- const x=i=>66+i/r.available*850,y=v=>244-(v-low)/(hi-low)*220;
+ const low=Math.min(-1,Math.floor(Math.min(...vals)/step)*step),hi=Math.max(1,Math.ceil(Math.max(...vals)/step)*step);
+ const x=i=>66+i/Math.max(1,r.available)*850,y=v=>244-(v-low)/(hi-low)*220;
  let svg='<svg viewBox="0 0 960 283" role="img" aria-label="达线后每日累计涨跌幅">';
  for(let v=low;v<=hi;v+=step)svg+='<path d="M66 '+y(v)+' H916" stroke="'+(v===0?'#6f8798':'#e5ebee')+'"/><text x="57" y="'+(y(v)+4)+'" fill="#58707d" font-size="13" text-anchor="end">'+v+'%</text>';
- for(const i of [0,5,10,21,r.available])svg+='<text x="'+x(i)+'" y="269" fill="#49697b" text-anchor="middle" font-size="13">'+(i?'+'+i:'达线')+'</text>';
+ const ticks=[0,...[5,10,21].filter(i=>i<r.available && x(r.available)-x(i)>=50)];
+ if(r.available)ticks.push(r.available);
+ for(const i of ticks)svg+='<text x="'+x(i)+'" y="269" fill="#49697b" text-anchor="middle" font-size="13">'+(i?'+'+i:'达线')+'</text>';
+ if(!r.available)svg+='<circle cx="66" cy="'+y(0)+'" r="5" fill="#285eba"/><text x="490" y="100" text-anchor="middle" fill="#49697b" font-size="18">今日达线，等待下一交易日收盘</text>';
  r.idx.forEach((a,c)=>{svg+='<polyline stroke="'+colors[c]+'" stroke-width="2.5" fill="none" points="'+a.path.map((q,j)=>x(j)+','+y(q)).join(' ')+'"/>'});
  el('chart').innerHTML=svg+'<path id="pin" stroke="#71889b" stroke-dasharray="3 4"/></svg>';
- const slider=el('slider');slider.max=r.available;slider.value=r.available;
+ const slider=el('slider');slider.max=r.available;slider.value=r.available;slider.disabled=!r.available;
  slider.oninput=()=>{const j=+slider.value;el('pin').setAttribute('d','M'+x(j)+' 16V245');
  el('readout').innerHTML='<b>'+days[days.indexOf(r.day)+j]+'　+'+j+' 日</b>'+r.idx.map((a,c)=>'<b style="color:'+colors[c]+'">'+labels[c]+' '+fmt(a.path[j])+'</b>').join('')};
  slider.oninput();

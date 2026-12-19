@@ -28,8 +28,23 @@ async function test(page){
     assert.equal(list.innerHTML.split('data-it=').length-1,data.groups.length);
   }else{
     assert.equal(list.innerHTML.split('data-id=').length-1,3*data.records.filter(x=>x.first).length);
-    assert.doesNotMatch(nodes.chart.innerHTML,/undefined|NaN/);
+    assert.doesNotMatch(nodes.chart.innerHTML,/undefined|NaN|Infinity/);
     assert.ok(nodes.readout.innerHTML.includes('标普'));
+    const fresh=structuredClone(data);
+    const hit=structuredClone(fresh.records.at(-1));
+    hit.day=fresh.ds.at(-1);
+    hit.available=0;
+    for(const ix of hit.idx){
+      ix.path=[0];ix.observedEnd=hit.day;ix.periods={5:null,10:null,21:null,63:null};
+    }
+    fresh.records.push(hit);
+    sandbox.openStudy(fresh);
+    assert.match(nodes.chart.innerHTML,/等待下一交易日/);
+    assert.doesNotMatch(nodes.chart.innerHTML,/undefined|NaN|Infinity/);
+    assert.equal(nodes.slider.disabled,true);
+    nodes.choice.value='0';
+    nodes.choice.onchange();
+    assert.equal(nodes.slider.disabled,false);
   }
   console.log(page, data.daily.asof, 'loaded');
 }

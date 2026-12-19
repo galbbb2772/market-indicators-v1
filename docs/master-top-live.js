@@ -9,6 +9,8 @@
   let lastRead=0, ticket=0, checked='';
   function show(d) {
     const change=d.score-d.previous;
+    const previousLabel=d.recent.length>1 && Math.abs(d.recent[1].score-d.previous)>.005
+      ? '较前日重算分 '+num(d.previous)+'　' : '较前日 ';
     const waiting=d.missingFrom || d.feed.status!=='aligned';
     const stale=Date.now()-Date.parse(d.checked)>30*3600000;
     const notice=[d.missingFrom?'三指数行情待补，历史统计截至 '+d.completeThrough:'',
@@ -16,7 +18,7 @@
       stale?'最近一次检查已超过 30 小时，请查看运行记录':''].filter(Boolean).join(' · ');
     const box=id('liveBox'), keep=id('pbDetails')?.open || location.hash==='#pbDetails';
     box.innerHTML='<div class="mt-title"><div class="mt-score"><b>'+d.asof+' · 美股收盘</b><strong>'+num(d.score)+
-      '</strong><small>三因子　较前日 '+(change>0?'+':'')+num(change)+'</small></div>'+
+      '</strong><small>三因子　'+previousLabel+(change>0?'+':'')+num(change)+'</small></div>'+
       '<div class="mt-score"><b>原版 PB　'+num(d.pb)+'</b><small>'+(d.pbTriggered?'已触发':'未触发')+
       '　广度覆盖 '+num(d.coverage*100)+'%</small></div></div>'+
       '<div class="mt-levels">'+d.levels.map(l=>'<div class="'+(l.above?'hit':'')+'"><b>'+l.level+
