@@ -1,6 +1,6 @@
 {
   "schema": "MARKET-FACTOR-MAP-V2",
-  "generated_at": "2026-12-20T10:05:39.182179+00:00",
+  "generated_at": "2026-12-21T11:45:54.035098+00:00",
   "research_only": true,
   "diagnostic_only": true,
   "production_effect": "none",
@@ -495,12 +495,12 @@
       "readiness_status": "ready",
       "canonical_ic10": -0.1842,
       "canonical_ic10_2022_present": -0.1877,
-      "canonical_partial_ic10": -0.1743,
-      "canonical_partial_ic10_2022_present": -0.1715,
+      "canonical_partial_ic10": -0.1744,
+      "canonical_partial_ic10_2022_present": -0.1714,
       "canonical_phase_same_sign_pct10": 100.0,
       "canonical_loyo_univariate_improvement_pct": -1.444,
-      "canonical_loyo_ablation_delta_pct": -0.118,
-      "canonical_snapshot_generated_at": "2026-12-20T10:03:53.054057+00:00",
+      "canonical_loyo_ablation_delta_pct": -0.114,
+      "canonical_snapshot_generated_at": "2026-12-21T11:43:39.364586+00:00",
       "source_stability": "official_canonical_snapshot",
       "interpretation": "Official-source readiness removes source uncertainty, but evidence status is still determined by robustness/LOYO rather than by source availability alone."
     },
@@ -518,9 +518,9 @@
       "canonical_partial_ic10": -0.0213,
       "canonical_partial_ic10_2022_present": 0.0002,
       "canonical_phase_same_sign_pct10": 90.0,
-      "canonical_loyo_univariate_improvement_pct": -0.586,
-      "canonical_loyo_ablation_delta_pct": -0.461,
-      "canonical_snapshot_generated_at": "2026-12-20T10:03:53.054057+00:00",
+      "canonical_loyo_univariate_improvement_pct": -0.585,
+      "canonical_loyo_ablation_delta_pct": -0.46,
+      "canonical_snapshot_generated_at": "2026-12-21T11:43:39.364586+00:00",
       "source_stability": "official_canonical_snapshot",
       "interpretation": "Official-source readiness removes source uncertainty, but evidence status is still determined by robustness/LOYO rather than by source availability alone."
     }
@@ -542,7 +542,7 @@
     "canonical_factor_map_available": true,
     "configured_count": 17,
     "canonical_nonempty_count": 17,
-    "canonical_snapshot_generated_at": "2026-12-20T10:03:53.054057+00:00"
+    "canonical_snapshot_generated_at": "2026-12-21T11:43:39.364586+00:00"
   },
   "status_counts": {
     "regime_or_descriptive": 21,
