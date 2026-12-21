@@ -21,6 +21,13 @@ async function test(page){
   assert.ok(nodes.liveBox.innerHTML.includes(data.daily.asof));
   assert.ok(nodes.liveBox.innerHTML.includes(data.daily.score.toFixed(2)));
   assert.ok(nodes.range.textContent.includes(data.daily.completeThrough));
+  const feed=data.daily.feed;
+  if(feed.target_session>data.daily.asof){
+    assert.ok(nodes.liveBox.innerHTML.includes(feed.target_session));
+    assert.ok(nodes.liveBox.innerHTML.includes('两版评分均待补'));
+    assert.equal(data.daily.recent[0].day,data.daily.asof);
+    assert.ok(!data.daily.recent.some(row=>row.day===feed.target_session));
+  }
   const list=page==='events'?nodes.tableArea:nodes.grid;
   assert.ok(list.innerHTML.includes('<tbody>'));
   assert.doesNotMatch(list.innerHTML,/undefined|NaN/);

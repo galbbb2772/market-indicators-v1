@@ -43,7 +43,7 @@
       '<details id="pbDetails"'+(keep?' open':'')+'><summary>原版 PB 触发条件与两版每日记录</summary>'+
       '<div style="margin:8px 0">PB 参考线 '+d.pbThreshold+' 分　·　指数距高点不超过 5% '+(d.topGate?'已满足':'未满足')+
       '　·　广度分 ≥75 '+(d.hlGate?'已满足':'未满足')+'。下方保留每日首次记录，延迟入库日单独标记。历史研究采用修订后序列。</div>'+
-      '<div class="mt-history">'+d.recent.map(r=>'<span>'+r.day+(r.kind?.includes('delayed')?'（延迟）':'')+
+      '<div class="mt-history">'+(d.feed.target_session>d.asof?'<span class="mt-warn">'+d.feed.target_session+'　两版评分均待补</span>':'')+d.recent.map(r=>'<span>'+r.day+(r.kind?.includes('delayed')?'（延迟）':'')+
       '<span style="min-width:0">三因子 '+num(r.score)+'　PB '+num(r.pb)+'</span></span>').join('')+'</div></details>';
     box.hidden=false;
   }

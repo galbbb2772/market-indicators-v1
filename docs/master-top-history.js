@@ -23,10 +23,10 @@
     }
     let best = -1;
     rows.forEach((r,i) => {if(ok(r[4]) && (best<0 || r[4]>rows[best][4])) best=i});
-    selection = best<0 || mode==='recent' ? rows.length-1 : best;
+    selection = best<0 || mode==='recent' || mode==='2026-08-03' || !ok(rows.at(-1)[4]) ? rows.length-1 : best;
     el('historySummary').textContent = rows[0][0]+' 至 '+rows.at(-1)[0]+'　'+rows.length.toLocaleString()+' 个交易日'
       +(best<0?'　暂无评分':'　区间最高 '+fmt(rows[best][4])+' 分 · '+rows[best][0])
-      +(rows.some(r=>!r.slice(1,5).every(ok))?'　缺数处断线':'');
+      +(!ok(rows.at(-1)[4])?'　末日评分待补':rows.some(r=>!r.slice(1,5).every(ok))?'　缺数处断线':'');
     draw();
   }
   function draw() {
@@ -87,10 +87,11 @@
       const node=document.createElement(kind);node.textContent=s;
       if(color)node.style.color=color;read.append(node);
     }
-    part('b',r[0]);part('b',fmt(r[4])+' 分',colors[4]);
+    part('b',r[0]);part('b',ok(r[4])?fmt(r[4])+' 分':'评分待补',colors[4]);
     part('span','原档 '+fmt(r[5]),colors[5]);
     ['标普','纳综','道指'].forEach((v,k)=>part('span',v+' '+fmt(r[k+1]),colors[k+1]));
-    part('small','政策 '+fmt(r[6])+' × 10%　广度 '+fmt(r[7])+' × 45%　顶部 '+fmt(r[8])+' × 45%　'+(r[0]>'2026-12-18'?'每日记录':'历史重算'));
+    if(!ok(r[4]))part('small','当日指数已收盘，等待完整行情后补算评分。');
+    else part('small','政策 '+fmt(r[6])+' × 10%　广度 '+fmt(r[7])+' × 45%　顶部 '+fmt(r[8])+' × 45%　'+(r[0]>'2026-12-18'?'每日记录':'历史重算'));
     svg.setAttribute('aria-valuenow',selection);svg.setAttribute('aria-valuetext',read.innerText);
   }
   function move(e) {
@@ -109,13 +110,19 @@
     if(Object.hasOwn(keys,e.key)){e.preventDefault();pick(keys[e.key])}
   });
   window.addEventListener('resize',draw);
-  window.refreshMasterTopChart=async(get,current)=>{
+  window.refreshMasterTopChart=async(get,current,feed={})=>{
     const n=++generation;
     try {
       const [hist,tail]=await Promise.all([get('master_top_index_history.json'),get('master_top_chart_forward.json')]);
       if(n!==generation)return;
       const list=hist.concat(tail);
       if(hist.length!==6782||list.some((r,i)=>!/^\d{4}-\d{2}-\d{2}$/.test(r[0])||r.length!==9||(i && r[0]<=list[i-1][0])))throw Error('dates');
+      // Pending closes are displayed only. They never become a ledger entry or a zero.
+      const quotes=feed.pending_prices;
+      if(quotes && feed.target_session>current && list.at(-1)[0]===current){
+        const values=['^GSPC','^IXIC','^DJI'].map(k=>ok(quotes[k])?quotes[k]:null);
+        if(values.some(ok))list.push([feed.target_session,...values,null,null,null,null,null]);
+      }
       all=list;
       start.min=stop.min=all[0][0];start.max=stop.max=all.at(-1)[0];
       choose(option);

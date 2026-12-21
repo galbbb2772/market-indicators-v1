@@ -123,7 +123,7 @@ footer{margin-top:20px}footer div{display:flex;gap:16px}
 </div>
 <footer><span>MASTER TOP · 10 / 45 / 45</span><div><a href="./data/master_top_104545.json">评分数据</a><a href="https://github.com/galbbb2772/market-indicators-v1/actions/workflows/master_top_v218.yml">更新日志</a></div></footer>
 </main>
-<script src="./master-top-history.js"></script>
+<script src="./master-top-history.js?v=2"></script>
 <script>
 'use strict';
 const $=id=>document.getElementById(id);
@@ -275,7 +275,7 @@ async function load(){
     $('replay').disabled=!archive.replay.length;if($('replay').disabled)showHistory=false;
     render();
     if(window.refreshDailyViews)window.refreshDailyViews(d.latest.asof);
-    if(window.refreshMasterTopChart)window.refreshMasterTopChart(get,d.latest.asof);
+    if(window.refreshMasterTopChart)window.refreshMasterTopChart(get,d.latest.asof,d.feed_status);
   }catch(e){$('body').hidden=true;$('status').className='error';put('status','暂时无法读取 10/45/45 评分，请稍后刷新或查看更新日志。');put('date','')}
   finally{$('refresh').disabled=false}
 }
