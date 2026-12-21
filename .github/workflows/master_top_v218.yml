@@ -7,6 +7,8 @@ on:
     paths:
       - 'master_top_v218.py'
       - 'master_top_daily.py'
+      - 'master_top_sessions.py'
+      - 'tests/test_master_top_sessions.py'
       - 'master_top_bridge.py'
       - 'master_top_seed_adjustments.json'
       - 'tests/test_master_top_bridge.py'
@@ -31,10 +33,12 @@ on:
       - 'docs/master-top-live.js'
       - 'docs/master-top-live.css'
   schedule:
-    # Every calendar day at 18:35 Shanghai. Keep the last exchange session on closures.
+    # Observe after the US close and again before the morning in Shanghai.
+    - cron: '27 20,21,23 * * 1-5'
+    # Check around midnight ET and beyond for the vendor's end-of-day release.
+    - cron: '17 2,4,5,6,8,13,16 * * 2-6'
+    # Every calendar day including weekends at 18:35 Shanghai.
     - cron: '35 10 * * *'
-    # A later observation catches stock_daily releases after the first poll.
-    - cron: '35 20 * * 2-6'
 
 permissions:
   contents: read
@@ -59,20 +63,15 @@ jobs:
         run: |
           set -euo pipefail
           refresh=yes
-          if [[ "$POLL" == '35 20 * * 2-6' ]]; then
-            target=$(python - <<'PY'
-          from datetime import datetime, timedelta
-          from zoneinfo import ZoneInfo
-          day = datetime.now(ZoneInfo('America/New_York')).date() - timedelta(days=1)
-          while day.weekday() >= 5:
-              day -= timedelta(days=1)
-          print(day)
-          PY
-            )
-            aligned=$(gh api -H 'Accept: application/vnd.github.raw+json' \
-              "repos/$GITHUB_REPOSITORY/contents/docs/data/master_top_views.json?ref=main" | \
-              jq -r 'if .daily.feed.status == "aligned" and .daily.asof == .daily.completeThrough then .daily.asof else "pending" end')
-            if [[ "$aligned" == "$target" ]]; then refresh=no; fi
+          if [[ -n "$POLL" && "$POLL" != '35 10 * * *' ]]; then
+            if gh api -H 'Accept: application/vnd.github.raw+json' \
+              "repos/$GITHUB_REPOSITORY/contents/docs/data/master_top_views.json?ref=main" > "$RUNNER_TEMP/views.json" && \
+              jq -e '.daily | .feed.status == "aligned" and .asof == .completeThrough and
+                .asof == .feed.target_session and
+                ((.feed.next_check_utc | sub("[+]00:00$";"Z") | fromdateiso8601) > now)' "$RUNNER_TEMP/views.json" >/dev/null
+            then
+              refresh=no
+            fi
           fi
           echo "refresh=$refresh" >> "$GITHUB_OUTPUT"
 
@@ -95,9 +94,9 @@ jobs:
         with:
           python-version: '3.12'
       - name: Install dependencies
-        run: pip install pandas numpy requests pyarrow pytest cryptography duckdb
+        run: pip install pandas numpy requests pyarrow pytest cryptography duckdb "exchange-calendars>=4.5,<5"
       - name: Verify 10/45/45, legacy scoring and feed alignment
-        run: python -m pytest -q tests/test_master_top_v218.py tests/test_master_top_daily.py tests/test_master_top_bridge.py tests/test_master_top_104545.py tests/test_master_top_chart.py tests/test_master_top_views.py
+        run: python -m pytest -q tests/test_master_top_v218.py tests/test_master_top_daily.py tests/test_master_top_bridge.py tests/test_master_top_104545.py tests/test_master_top_chart.py tests/test_master_top_views.py tests/test_master_top_sessions.py
       - name: Restore the authenticated native prefix from this repository
         env:
           GH_TOKEN: ${{ github.token }}

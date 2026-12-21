@@ -139,10 +139,11 @@ function validRow(r){
 }
 function render(){
   const x=ledger.latest,u=x.input_audit,s=ledger.feed_status;
-  const lag=s.lag_sessions>0, stale=(Date.now()-Date.parse(x.asof+'T00:00:00Z'))/86400000>4;
+  const pending=window.masterTopPending?.(s,x.asof)||'';
+  const lag=!!pending||s.lag_sessions>0, stale=(Date.now()-Date.parse(x.asof+'T00:00:00Z'))/86400000>4;
   put('date','评分日期  '+x.asof+' · 美股收盘');
   $('status').className=lag||stale?'wait':'';
-  const state=lag?'待更新 · '+s.index_session+' 股票日线尚未到齐，当前显示 '+x.asof+' 的评分。':stale?'记录已超过四天，请查看更新日志。':'股票与指数日期已对齐 · '+x.asof;
+  const state=lag?(pending||'等待最新行情，当前显示 '+x.asof+' 的评分。'):stale?'记录已超过四天，请查看更新日志。':'股票与指数日期已对齐 · '+x.asof;
   put('status',state+(u.mode==='cross_source_warmup'?'  广度覆盖率 '+fmt(u.coverage*100)+'%。':''));
   put('mainScore',fmt(x.weighted_score));const sm=document.createElement('small');sm.textContent='/ 100';$('mainScore').append(sm);
   $('fill').style.width=x.weighted_score+'%';

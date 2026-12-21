@@ -5,9 +5,8 @@ import gzip
 import io
 import json
 import os
-from datetime import datetime
 from pathlib import Path
-from zoneinfo import ZoneInfo
+from master_top_sessions import release_window
 
 import numpy as np
 import pandas as pd
@@ -105,7 +104,7 @@ def align_sessions(live, prices, today):
     if completed.empty or (today - completed.index[-1]).days > 5:
         raise RuntimeError("Index feed is stale or missing")
     expected = completed.index[-1]
-    # The frozen scorer considers only sessions before today's NY date.
+    # 'today' is the exclusive upper bound after the exchange cutoff.
     live = live.loc[live.date < today]
     if live.empty or live.date.max() not in completed.index[-2:]:
         raise RuntimeError("Stock and index sessions not aligned, or stock feed over one session behind")
@@ -116,6 +115,40 @@ def align_sessions(live, prices, today):
     if lag:
         print(f"::warning::Awaiting stock_daily for {expected.date()}. Latest complete inputs: {asof.date()}.")
     return live, completed.loc[:asof], status
+
+
+def closed_inputs(live, prices, window):
+    """Record separate dates for the exchange and both incoming data streams."""
+    target = pd.Timestamp(window["target_session"])
+    cutoff = target + pd.Timedelta(days=1)
+    quoted = prices.loc[prices.index < cutoff]
+    stocks = live.loc[live.date < cutoff]
+    if quoted.empty or stocks.empty:
+        raise RuntimeError("No closed prices or breadth")
+    latest_index, latest_stock = quoted.index[-1], stocks.date.max()
+    # Index delivery can also lag stocks. Never mix prices from two dates.
+    common = stocks.loc[stocks.date <= latest_index]
+    usable, observed, status = align_sessions(common, quoted, cutoff)
+    status.update(window, stock_session=str(latest_stock.date()))
+    if latest_index < target:
+        status["status"] = "waiting_for_index"
+        status["lag_sessions"] += 1
+    if status["status"] != "aligned":
+        # Show new closes separately. Never mix them into the last scored day.
+        points = {}
+        for symbol in ("^GSPC", "^IXIC", "^DJI"):
+            try:
+                data = quoted if symbol == "^GSPC" else model.fetch_yahoo_close(symbol, years=1)
+                if target in data.index and np.isfinite(data.loc[target]) and data.loc[target] > 0:
+                    points[symbol] = round(float(data.loc[target]), 2)
+            except Exception as exc:
+                print("::warning::Waiting for", symbol, type(exc).__name__)
+        status["pending_prices"] = points
+        print("::warning::Pending close", window["target_session"], "index", latest_index.date(),
+              "stock_daily", latest_stock.date(), "score", status["breadth_session"])
+    print("Exchange target", window["target_session"], "index", latest_index.date(),
+          "stock_daily", latest_stock.date(), "usable", status["breadth_session"])
+    return usable, observed, status
 
 
 def publish(stock, audit, baseline, out, aligned=None):
@@ -217,8 +250,7 @@ def main():
         live = model.fetch_marketparquet_stock_history(api_key)
     except Exception as error:
         raise RuntimeError("Cannot retrieve stock sessions: "+type(error).__name__) from None
-    today = pd.Timestamp(datetime.now(ZoneInfo("America/New_York")).date())
-    live, prices, status = align_sessions(live, model.fetch_yahoo_close("^GSPC", years=6), today)
+    live, prices, status = closed_inputs(live, model.fetch_yahoo_close("^GSPC", years=6), release_window())
     baseline = os.getenv("MASTER_TOP_BASELINE_TRIGGER", "").strip()
     out = Path(os.environ.get("MASTER_TOP_OUTPUT", "docs/data/master_top_v218.json"))
     native, audit = publish_sessions(live, saved, prices, status, float(baseline) if baseline else None, out)

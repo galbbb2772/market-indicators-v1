@@ -304,7 +304,12 @@ def build_snapshot_from_prices(stock, baseline_trigger, price):
     b = valid.loc[score_date]
 
     ny_today = pd.Timestamp(datetime.now(ZoneInfo("America/New_York")).date())
-    completed = price.loc[price.index < ny_today]
+    # Only the input cutoff changes. Admit today's date after the exchange close.
+    if not price.empty and price.index[-1] >= ny_today:
+        from master_top_sessions import release_window
+        completed = price.loc[price.index <= pd.Timestamp(release_window()["target_session"])]
+    else:
+        completed = price.loc[price.index < ny_today]
     if completed.empty:
         raise RuntimeError("No completed index session available")
     expected = completed.index[-1]
