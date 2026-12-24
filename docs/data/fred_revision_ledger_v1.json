@@ -22016,7 +22016,147 @@
       "old_value": 20157.9655,
       "new_value": 20174.7144,
       "detected_at": "2026-12-19T09:59:06.738408+00:00"
+    },
+    {
+      "source_id": "NFCI",
+      "observation_date": "2015-11-27",
+      "old_value": -0.441,
+      "new_value": -0.44,
+      "detected_at": "2026-12-24T11:24:41.389279+00:00"
+    },
+    {
+      "source_id": "NFCI",
+      "observation_date": "2016-04-29",
+      "old_value": -0.383,
+      "new_value": -0.382,
+      "detected_at": "2026-12-24T11:24:41.389279+00:00"
+    },
+    {
+      "source_id": "NFCI",
+      "observation_date": "2016-05-27",
+      "old_value": -0.371,
+      "new_value": -0.37,
+      "detected_at": "2026-12-24T11:24:41.389279+00:00"
+    },
+    {
+      "source_id": "NFCI",
+      "observation_date": "2017-12-08",
+      "old_value": -0.604,
+      "new_value": -0.603,
+      "detected_at": "2026-12-24T11:24:41.389279+00:00"
+    },
+    {
+      "source_id": "NFCI",
+      "observation_date": "2019-11-01",
+      "old_value": -0.561,
+      "new_value": -0.56,
+      "detected_at": "2026-12-24T11:24:41.389279+00:00"
+    },
+    {
+      "source_id": "NFCI",
+      "observation_date": "2020-05-15",
+      "old_value": -0.126,
+      "new_value": -0.125,
+      "detected_at": "2026-12-24T11:24:41.389279+00:00"
+    },
+    {
+      "source_id": "NFCI",
+      "observation_date": "2020-07-17",
+      "old_value": -0.438,
+      "new_value": -0.437,
+      "detected_at": "2026-12-24T11:24:41.389279+00:00"
+    },
+    {
+      "source_id": "NFCI",
+      "observation_date": "2021-01-29",
+      "old_value": -0.618,
+      "new_value": -0.617,
+      "detected_at": "2026-12-24T11:24:41.389279+00:00"
+    },
+    {
+      "source_id": "NFCI",
+      "observation_date": "2021-02-12",
+      "old_value": -0.622,
+      "new_value": -0.621,
+      "detected_at": "2026-12-24T11:24:41.389279+00:00"
+    },
+    {
+      "source_id": "NFCI",
+      "observation_date": "2021-02-19",
+      "old_value": -0.624,
+      "new_value": -0.623,
+      "detected_at": "2026-12-24T11:24:41.389279+00:00"
+    },
+    {
+      "source_id": "NFCI",
+      "observation_date": "2022-03-11",
+      "old_value": -0.392,
+      "new_value": -0.391,
+      "detected_at": "2026-12-24T11:24:41.389279+00:00"
+    },
+    {
+      "source_id": "NFCI",
+      "observation_date": "2023-02-24",
+      "old_value": -0.27,
+      "new_value": -0.269,
+      "detected_at": "2026-12-24T11:24:41.389279+00:00"
+    },
+    {
+      "source_id": "NFCI",
+      "observation_date": "2023-05-05",
+      "old_value": -0.198,
+      "new_value": -0.197,
+      "detected_at": "2026-12-24T11:24:41.389279+00:00"
+    },
+    {
+      "source_id": "NFCI",
+      "observation_date": "2024-01-19",
+      "old_value": -0.389,
+      "new_value": -0.388,
+      "detected_at": "2026-12-24T11:24:41.389279+00:00"
+    },
+    {
+      "source_id": "NFCI",
+      "observation_date": "2024-08-23",
+      "old_value": -0.381,
+      "new_value": -0.38,
+      "detected_at": "2026-12-24T11:24:41.389279+00:00"
+    },
+    {
+      "source_id": "NFCI",
+      "observation_date": "2024-09-13",
+      "old_value": -0.414,
+      "new_value": -0.413,
+      "detected_at": "2026-12-24T11:24:41.389279+00:00"
+    },
+    {
+      "source_id": "NFCI",
+      "observation_date": "2024-12-06",
+      "old_value": -0.479,
+      "new_value": -0.478,
+      "detected_at": "2026-12-24T11:24:41.389279+00:00"
+    },
+    {
+      "source_id": "NFCI",
+      "observation_date": "2024-12-20",
+      "old_value": -0.482,
+      "new_value": -0.481,
+      "detected_at": "2026-12-24T11:24:41.389279+00:00"
+    },
+    {
+      "source_id": "NFCI",
+      "observation_date": "2025-09-05",
+      "old_value": -0.527,
+      "new_value": -0.526,
+      "detected_at": "2026-12-24T11:24:41.389279+00:00"
+    },
+    {
+      "source_id": "NFCI",
+      "observation_date": "2026-02-27",
+      "old_value": -0.508,
+      "new_value": -0.507,
+      "detected_at": "2026-12-24T11:24:41.389279+00:00"
     }
   ],
-  "updated_at": "2026-12-23T11:24:42.540263+00:00"
+  "updated_at": "2026-12-24T11:24:41.389279+00:00"
 }
