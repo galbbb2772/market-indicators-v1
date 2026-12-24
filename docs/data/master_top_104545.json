@@ -326,13 +326,18 @@
     ]
   },
   "feed_status": {
-    "index_session": "2026-12-23",
+    "index_session": "2026-12-24",
     "breadth_session": "2026-12-23",
-    "lag_sessions": 0,
-    "status": "aligned",
-    "target_session": "2026-12-23",
-    "next_session": "2026-12-24",
-    "next_check_utc": "2026-12-24T18:20:00+00:00",
-    "stock_session": "2026-12-23"
+    "lag_sessions": 1,
+    "status": "waiting_for_stock_daily",
+    "target_session": "2026-12-24",
+    "next_session": "2026-12-28",
+    "next_check_utc": "2026-12-28T21:20:00+00:00",
+    "stock_session": "2026-12-23",
+    "pending_prices": {
+      "^GSPC": 7430.93,
+      "^IXIC": 25187.15,
+      "^DJI": 50539.15
+    }
   }
 }
