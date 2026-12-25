@@ -81,115 +81,123 @@
       "mode": "cross_source_warmup",
       "eligible_stocks": 5701,
       "total_stocks": 6550
+    },
+    {
+      "asof": "2026-12-24",
+      "weighted_score": 54.19973321536271,
+      "factors": {
+        "policy": 100.0,
+        "hl": 97.46794344808963,
+        "top": 0.7536859193830736
+      },
+      "alert": false,
+      "recorded_at_utc": "2026-12-25T09:04:36.858269+00:00",
+      "lag_sessions_at_recording": 0,
+      "mode": "cross_source_warmup",
+      "eligible_stocks": 5716,
+      "total_stocks": 6427
     }
   ],
   "latest": {
-    "asof": "2026-12-23",
+    "asof": "2026-12-24",
     "factors": {
-      "policy": 99.16316520429007,
+      "policy": 100.0,
       "hl": 97.46794344808963,
-      "top": 0.0
+      "top": 0.7536859193830736
     },
     "contributions": {
-      "policy": 9.916316520429007,
+      "policy": 10.0,
       "hl": 43.86057455164033,
-      "top": 0.0
+      "top": 0.3391586637223831
     },
-    "weighted_score": 53.77689107206934,
+    "weighted_score": 54.19973321536271,
     "alert": false,
-    "top_ratio": 0.943663618363111,
-    "sp500_close": 7378.4399,
+    "top_ratio": 0.9503768429596915,
+    "sp500_close": 7430.9302,
     "sp500_high_60m": 7818.9302,
-    "new_highs": 74,
-    "new_lows": 303,
+    "new_highs": 99,
+    "new_lows": 165,
     "rate_source": "FRED DGS2 public CSV; latest observation 2026-12-22",
     "price_source": "Yahoo Finance ^GSPC daily close",
     "breadth_source": "MarketParquet stock_daily reconstructed 52-week H/L; 252 prior sessions; 20-session persistence + split-aligned US_DAILY prefix, verified overlap; observed trading-day universe",
     "input_audit": {
       "bridge_version": "verified-split-bridge-v2",
-      "api_first": "2025-12-24",
-      "api_last": "2026-12-23",
+      "api_first": "2025-12-26",
+      "api_last": "2026-12-24",
       "api_sessions": 251,
       "prior_native_restored": true,
       "native_prefix": {
         "overlap_sessions": 65,
         "matched_symbols": 7446,
-        "accepted_symbols": 7260,
-        "rejected_symbols": 186,
-        "added_sessions": 3,
-        "added_symbols": 7026,
-        "added_rows": 20543,
+        "accepted_symbols": 7259,
+        "rejected_symbols": 187,
+        "added_sessions": 4,
+        "added_symbols": 7033,
+        "added_rows": 27225,
         "verified_aliases": 0,
         "robust_only": 0
       },
-      "native_sessions": 254,
+      "native_sessions": 255,
       "mode": "cross_source_warmup",
       "legacy_split_steps": 528,
       "legacy_prefix": {
         "overlap_sessions": 69,
-        "matched_symbols": 6946,
-        "accepted_symbols": 5833,
-        "rejected_symbols": 1113,
+        "matched_symbols": 6945,
+        "accepted_symbols": 5830,
+        "rejected_symbols": 1115,
         "added_sessions": 98,
-        "added_symbols": 5833,
-        "added_rows": 540257,
-        "verified_aliases": 372,
+        "added_symbols": 5830,
+        "added_rows": 539963,
+        "verified_aliases": 369,
         "robust_only": 2657,
         "today": {
-          "native": 5401,
-          "restored": 300,
+          "native": 5479,
+          "restored": 237,
           "aliases": 0,
-          "block_verified": 44,
-          "no_match": 409,
-          "short_overlap": 36,
-          "quality": 202,
-          "short_history": 202
+          "block_verified": 36,
+          "no_match": 354,
+          "short_overlap": 30,
+          "quality": 170,
+          "short_history": 157
         }
       },
       "seed_sha256": "15fca4c5911355f6348377108787b0eb12e1c92d6ef5689b3bed53d6213fe4f0",
-      "sessions": 352,
-      "eligible_stocks": 5701,
-      "total_stocks": 6550,
-      "coverage": 0.870382,
+      "sessions": 353,
+      "eligible_stocks": 5716,
+      "total_stocks": 6427,
+      "coverage": 0.889373,
       "valid_hl_days": 20,
       "membership": {
-        "period_start": "2026-11-25",
-        "period_end": "2026-12-23",
-        "unique_codes": 7099,
+        "period_start": "2026-11-27",
+        "period_end": "2026-12-24",
+        "unique_codes": 7098,
         "marked": {
           "codes": 51,
-          "present_today": 3,
+          "present_today": 4,
           "eligible_today": 0,
           "eligible_codes": 14,
-          "eligible_days": 72,
-          "highs": 7,
-          "lows": 22,
-          "score_without": 53.77689107206934,
+          "eligible_days": 58,
+          "highs": 6,
+          "lows": 19,
+          "score_without": 54.19973321536271,
           "effect": 0.0
         },
         "absent_at_end": {
-          "codes": 549,
+          "codes": 671,
           "present_today": 0,
           "eligible_today": 0,
-          "eligible_codes": 73,
-          "eligible_days": 791,
-          "highs": 74,
-          "lows": 78,
-          "score_without": 53.77689107206934,
+          "eligible_codes": 109,
+          "eligible_days": 1349,
+          "highs": 96,
+          "lows": 90,
+          "score_without": 54.19973321536271,
           "effect": 0.0
         }
       }
     },
     "lag_sessions_at_recording": 0,
-    "recorded_at_utc": "2026-12-24T17:26:36.826644+00:00",
+    "recorded_at_utc": "2026-12-25T09:04:36.858269+00:00",
     "breadth_20d": [
-      {
-        "date": "2026-11-25",
-        "issues": 6605,
-        "eligible": 5071,
-        "new_highs": 93,
-        "new_lows": 245
-      },
       {
         "date": "2026-11-27",
         "issues": 6485,
@@ -322,22 +330,24 @@
         "eligible": 5701,
         "new_highs": 74,
         "new_lows": 303
+      },
+      {
+        "date": "2026-12-24",
+        "issues": 6427,
+        "eligible": 5716,
+        "new_highs": 99,
+        "new_lows": 165
       }
     ]
   },
   "feed_status": {
     "index_session": "2026-12-24",
-    "breadth_session": "2026-12-23",
-    "lag_sessions": 1,
-    "status": "waiting_for_stock_daily",
+    "breadth_session": "2026-12-24",
+    "lag_sessions": 0,
+    "status": "aligned",
     "target_session": "2026-12-24",
     "next_session": "2026-12-28",
     "next_check_utc": "2026-12-28T21:20:00+00:00",
-    "stock_session": "2026-12-23",
-    "pending_prices": {
-      "^GSPC": 7430.93,
-      "^IXIC": 25187.15,
-      "^DJI": 50539.15
-    }
+    "stock_session": "2026-12-24"
   }
 }
