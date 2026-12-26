@@ -1,6 +1,6 @@
 {
   "schema": "FRED-OFFICIAL-READINESS-V1",
-  "generated_at": "2026-12-25T11:28:31.017427+00:00",
+  "generated_at": "2026-12-26T10:55:53.481926+00:00",
   "research_only": true,
   "diagnostic_only": true,
   "production_effect": "none",
@@ -17,8 +17,8 @@
   "empty_canonical_ids": [],
   "missing_transport_ids": [],
   "revision_ledger_count": 3165,
-  "source_provenance_generated_at": "2026-12-25T11:28:27.218418+00:00",
-  "canonical_generated_at": "2026-12-25T11:28:27.218418+00:00",
+  "source_provenance_generated_at": "2026-12-26T10:55:49.976747+00:00",
+  "canonical_generated_at": "2026-12-26T10:55:49.976747+00:00",
   "next_action": "Run Canonical FRED Factor Map V1/V2.",
   "guardrails": {
     "may_change_production": false,
