@@ -96,263 +96,273 @@
       "mode": "cross_source_warmup",
       "eligible_stocks": 5716,
       "total_stocks": 6427
+    },
+    {
+      "asof": "2026-12-28",
+      "weighted_score": 53.94427190999914,
+      "factors": {
+        "policy": 89.44271909999138,
+        "hl": 100.0,
+        "top": 0.0
+      },
+      "alert": false,
+      "recorded_at_utc": "2026-12-29T09:41:21.619986+00:00",
+      "lag_sessions_at_recording": 0,
+      "mode": "cross_source_warmup",
+      "eligible_stocks": 5766,
+      "total_stocks": 6479
     }
   ],
   "latest": {
-    "asof": "2026-12-24",
+    "asof": "2026-12-28",
     "factors": {
-      "policy": 100.0,
-      "hl": 97.46794344808963,
-      "top": 0.7536859193830736
+      "policy": 89.44271909999138,
+      "hl": 100.0,
+      "top": 0.0
     },
     "contributions": {
-      "policy": 10.0,
-      "hl": 43.86057455164033,
-      "top": 0.3391586637223831
+      "policy": 8.944271909999138,
+      "hl": 45.0,
+      "top": 0.0
     },
-    "weighted_score": 54.19973321536271,
+    "weighted_score": 53.94427190999914,
     "alert": false,
-    "top_ratio": 0.9503768429596915,
-    "sp500_close": 7430.9302,
+    "top_ratio": 0.9488472269292855,
+    "sp500_close": 7418.9702,
     "sp500_high_60m": 7818.9302,
-    "new_highs": 99,
-    "new_lows": 165,
-    "rate_source": "FRED DGS2 public CSV; latest observation 2026-12-22",
+    "new_highs": 77,
+    "new_lows": 273,
+    "rate_source": "FRED DGS2 public CSV; latest observation 2026-12-24",
     "price_source": "Yahoo Finance ^GSPC daily close",
     "breadth_source": "MarketParquet stock_daily reconstructed 52-week H/L; 252 prior sessions; 20-session persistence + split-aligned US_DAILY prefix, verified overlap; observed trading-day universe",
     "input_audit": {
       "bridge_version": "verified-split-bridge-v2",
-      "api_first": "2025-12-26",
-      "api_last": "2026-12-24",
+      "api_first": "2025-12-29",
+      "api_last": "2026-12-28",
       "api_sessions": 251,
       "prior_native_restored": true,
       "native_prefix": {
         "overlap_sessions": 65,
         "matched_symbols": 7446,
-        "accepted_symbols": 7259,
-        "rejected_symbols": 187,
-        "added_sessions": 4,
-        "added_symbols": 7033,
-        "added_rows": 27225,
+        "accepted_symbols": 7258,
+        "rejected_symbols": 188,
+        "added_sessions": 5,
+        "added_symbols": 7050,
+        "added_rows": 33999,
         "verified_aliases": 0,
         "robust_only": 0
       },
-      "native_sessions": 255,
+      "native_sessions": 256,
       "mode": "cross_source_warmup",
       "legacy_split_steps": 528,
       "legacy_prefix": {
         "overlap_sessions": 69,
-        "matched_symbols": 6945,
-        "accepted_symbols": 5830,
-        "rejected_symbols": 1115,
+        "matched_symbols": 6939,
+        "accepted_symbols": 5827,
+        "rejected_symbols": 1112,
         "added_sessions": 98,
-        "added_symbols": 5830,
-        "added_rows": 539963,
-        "verified_aliases": 369,
-        "robust_only": 2657,
+        "added_symbols": 5827,
+        "added_rows": 539670,
+        "verified_aliases": 376,
+        "robust_only": 2656,
         "today": {
-          "native": 5479,
-          "restored": 237,
+          "native": 5522,
+          "restored": 244,
           "aliases": 0,
-          "block_verified": 36,
-          "no_match": 354,
-          "short_overlap": 30,
-          "quality": 170,
-          "short_history": 157
+          "block_verified": 35,
+          "no_match": 287,
+          "short_overlap": 32,
+          "quality": 185,
+          "short_history": 209
         }
       },
       "seed_sha256": "15fca4c5911355f6348377108787b0eb12e1c92d6ef5689b3bed53d6213fe4f0",
-      "sessions": 353,
-      "eligible_stocks": 5716,
-      "total_stocks": 6427,
-      "coverage": 0.889373,
+      "sessions": 354,
+      "eligible_stocks": 5766,
+      "total_stocks": 6479,
+      "coverage": 0.889952,
       "valid_hl_days": 20,
       "membership": {
-        "period_start": "2026-11-27",
-        "period_end": "2026-12-24",
-        "unique_codes": 7098,
+        "period_start": "2026-11-30",
+        "period_end": "2026-12-28",
+        "unique_codes": 7089,
         "marked": {
-          "codes": 51,
-          "present_today": 4,
+          "codes": 54,
+          "present_today": 0,
           "eligible_today": 0,
-          "eligible_codes": 14,
-          "eligible_days": 58,
-          "highs": 6,
-          "lows": 19,
-          "score_without": 54.19973321536271,
+          "eligible_codes": 20,
+          "eligible_days": 170,
+          "highs": 10,
+          "lows": 24,
+          "score_without": 53.94427190999914,
           "effect": 0.0
         },
         "absent_at_end": {
-          "codes": 671,
+          "codes": 610,
           "present_today": 0,
           "eligible_today": 0,
-          "eligible_codes": 109,
-          "eligible_days": 1349,
-          "highs": 96,
-          "lows": 90,
-          "score_without": 54.19973321536271,
+          "eligible_codes": 76,
+          "eligible_days": 830,
+          "highs": 43,
+          "lows": 72,
+          "score_without": 53.94427190999914,
           "effect": 0.0
         }
       }
     },
     "lag_sessions_at_recording": 0,
-    "recorded_at_utc": "2026-12-25T09:04:36.858269+00:00",
+    "recorded_at_utc": "2026-12-29T09:41:21.619986+00:00",
     "breadth_20d": [
-      {
-        "date": "2026-11-27",
-        "issues": 6485,
-        "eligible": 5047,
-        "new_highs": 132,
-        "new_lows": 119
-      },
       {
         "date": "2026-11-30",
         "issues": 6650,
-        "eligible": 5073,
+        "eligible": 5072,
         "new_highs": 72,
         "new_lows": 162
       },
       {
         "date": "2026-12-01",
         "issues": 6621,
-        "eligible": 5072,
+        "eligible": 5071,
         "new_highs": 82,
         "new_lows": 121
       },
       {
         "date": "2026-12-02",
         "issues": 6638,
-        "eligible": 5061,
+        "eligible": 5060,
         "new_highs": 125,
         "new_lows": 147
       },
       {
         "date": "2026-12-03",
         "issues": 6642,
-        "eligible": 5062,
+        "eligible": 5061,
         "new_highs": 113,
         "new_lows": 210
       },
       {
         "date": "2026-12-04",
         "issues": 6579,
-        "eligible": 5061,
+        "eligible": 5060,
         "new_highs": 146,
         "new_lows": 267
       },
       {
         "date": "2026-12-07",
         "issues": 6622,
-        "eligible": 5066,
+        "eligible": 5065,
         "new_highs": 88,
         "new_lows": 422
       },
       {
         "date": "2026-12-08",
         "issues": 6615,
-        "eligible": 5070,
+        "eligible": 5069,
         "new_highs": 102,
-        "new_lows": 450
+        "new_lows": 449
       },
       {
         "date": "2026-12-09",
         "issues": 6594,
-        "eligible": 5060,
+        "eligible": 5059,
         "new_highs": 69,
         "new_lows": 267
       },
       {
         "date": "2026-12-10",
-        "issues": 6594,
-        "eligible": 5062,
+        "issues": 6595,
+        "eligible": 5061,
         "new_highs": 33,
-        "new_lows": 577
+        "new_lows": 576
       },
       {
         "date": "2026-12-11",
         "issues": 6587,
-        "eligible": 5061,
+        "eligible": 5060,
         "new_highs": 45,
         "new_lows": 514
       },
       {
         "date": "2026-12-14",
-        "issues": 6601,
-        "eligible": 5063,
+        "issues": 6602,
+        "eligible": 5062,
         "new_highs": 29,
         "new_lows": 573
       },
       {
         "date": "2026-12-15",
-        "issues": 6627,
-        "eligible": 5065,
+        "issues": 6628,
+        "eligible": 5064,
         "new_highs": 40,
         "new_lows": 793
       },
       {
         "date": "2026-12-16",
-        "issues": 6607,
-        "eligible": 5075,
+        "issues": 6608,
+        "eligible": 5074,
         "new_highs": 53,
         "new_lows": 655
       },
       {
         "date": "2026-12-17",
-        "issues": 6630,
-        "eligible": 5072,
+        "issues": 6631,
+        "eligible": 5071,
         "new_highs": 75,
         "new_lows": 225
       },
       {
         "date": "2026-12-18",
-        "issues": 6606,
-        "eligible": 5078,
+        "issues": 6604,
+        "eligible": 5077,
         "new_highs": 89,
         "new_lows": 182
       },
       {
         "date": "2026-12-21",
-        "issues": 6690,
+        "issues": 6691,
         "eligible": 5073,
-        "new_highs": 100,
-        "new_lows": 209
+        "new_highs": 99,
+        "new_lows": 215
       },
       {
         "date": "2026-12-22",
         "issues": 6576,
-        "eligible": 5658,
-        "new_highs": 78,
-        "new_lows": 331
+        "eligible": 5657,
+        "new_highs": 76,
+        "new_lows": 338
       },
       {
         "date": "2026-12-23",
         "issues": 6550,
-        "eligible": 5701,
-        "new_highs": 74,
-        "new_lows": 303
+        "eligible": 5700,
+        "new_highs": 72,
+        "new_lows": 307
       },
       {
         "date": "2026-12-24",
-        "issues": 6427,
-        "eligible": 5716,
-        "new_highs": 99,
-        "new_lows": 165
+        "issues": 6428,
+        "eligible": 5715,
+        "new_highs": 96,
+        "new_lows": 170
+      },
+      {
+        "date": "2026-12-28",
+        "issues": 6479,
+        "eligible": 5766,
+        "new_highs": 77,
+        "new_lows": 273
       }
     ]
   },
   "feed_status": {
     "index_session": "2026-12-28",
-    "breadth_session": "2026-12-24",
-    "lag_sessions": 1,
-    "status": "waiting_for_stock_daily",
+    "breadth_session": "2026-12-28",
+    "lag_sessions": 0,
+    "status": "aligned",
     "target_session": "2026-12-28",
     "next_session": "2026-12-29",
     "next_check_utc": "2026-12-29T21:20:00+00:00",
-    "stock_session": "2026-12-24",
-    "pending_prices": {
-      "^GSPC": 7418.97,
-      "^IXIC": 25090.63,
-      "^DJI": 50481.92
-    }
+    "stock_session": "2026-12-28"
   }
 }
