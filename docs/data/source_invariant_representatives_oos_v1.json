@@ -1,6 +1,6 @@
 {
   "schema": "SOURCE-INVARIANT-REPRESENTATIVES-OOS-V1",
-  "generated_at": "2027-01-01T03:53:59.910880+00:00",
+  "generated_at": "2027-01-02T03:35:49.578291+00:00",
   "research_only": true,
   "observation_only": true,
   "production_effect": "none",
@@ -2648,6 +2648,12 @@
           "stored_score": 9.391534391534378,
           "recomputed_score": 10.229276895943556,
           "detected_at": "2026-11-24T07:00:36.908181+00:00"
+        },
+        {
+          "market_date": "2026-12-31",
+          "stored_score": 55.64373897707231,
+          "recomputed_score": 57.27513227513227,
+          "detected_at": "2027-01-02T03:35:49.578291+00:00"
         }
       ]
     }
@@ -2689,7 +2695,7 @@
         "matured_10d_count": 52,
         "first_forward_market_date": "2026-10-05",
         "latest_forward_market_date": "2026-12-31",
-        "discrepancy_count": 33
+        "discrepancy_count": 34
       }
     },
     "minimum_matured_count_across_candidates": 52,
@@ -2700,14 +2706,14 @@
   },
   "last_run_changes": {
     "new_observations": {
-      "fear_volatility::c15": 1,
-      "fear_volatility::c10": 1,
-      "sentiment_event::c2": 1
+      "fear_volatility::c15": 0,
+      "fear_volatility::c10": 0,
+      "sentiment_event::c2": 0
     },
     "newly_matured_10d": {
-      "fear_volatility::c15": 1,
-      "fear_volatility::c10": 1,
-      "sentiment_event::c2": 1
+      "fear_volatility::c15": 0,
+      "fear_volatility::c10": 0,
+      "sentiment_event::c2": 0
     }
   }
 }
